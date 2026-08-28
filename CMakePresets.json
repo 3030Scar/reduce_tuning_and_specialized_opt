@@ -1,0 +1,41 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-sm89-release",
+      "displayName": "Windows SM89 Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-sm89-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_ARCHITECTURES": "89",
+        "CMAKE_CUDA_FLAGS": "-allow-unsupported-compiler -Xcompiler=/utf-8"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-sm89-release",
+      "configurePreset": "windows-sm89-release",
+      "targets": [
+        "reduce_project_bench",
+        "reduce_correctness_probe",
+        "reduce_smoke"
+      ]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-sm89-release",
+      "configurePreset": "windows-sm89-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

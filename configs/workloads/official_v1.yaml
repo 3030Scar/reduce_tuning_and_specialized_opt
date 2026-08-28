@@ -1,0 +1,8 @@
+{
+  "name": "official_v1",
+  "description": "Pinned CCCL Reduce SUM official anchors.",
+  "sizes": [65536, 1048576, 16777216, 268435456],
+  "datatype": "FP32",
+  "operator": "SUM",
+  "suite_tags": ["official_anchor"]
+}

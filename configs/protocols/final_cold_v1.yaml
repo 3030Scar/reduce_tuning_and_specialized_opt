@@ -1,0 +1,17 @@
+{
+  "name": "final_cold_v1",
+  "measurement_engine": "NVBench",
+  "timing": "GPU",
+  "cache_state": "cold",
+  "no_batch": true,
+  "stopping_criterion": "sample-count",
+  "samples_per_state_per_round": 100,
+  "independent_rounds": 9,
+  "randomized_order": true,
+  "interleaved_paired_design": true,
+  "preconditioning_duration_seconds": "P1_PENDING",
+  "preconditioning_stability_rule": "P1_PENDING",
+  "environment_validity_rule": "P1_PENDING",
+  "fp32_rtol": "P1_PENDING",
+  "fp32_atol": "P1_PENDING"
+}

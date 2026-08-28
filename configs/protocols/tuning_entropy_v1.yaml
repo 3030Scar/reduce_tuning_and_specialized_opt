@@ -1,0 +1,11 @@
+{
+  "name": "tuning_entropy_v1",
+  "purpose": "candidate discovery only",
+  "measurement_engine": "NVBench",
+  "timing": "GPU",
+  "cache_state": "cold",
+  "no_batch": true,
+  "stopping_criterion": "entropy",
+  "allocation_in_timed_region": false,
+  "correctness_in_timed_region": false
+}

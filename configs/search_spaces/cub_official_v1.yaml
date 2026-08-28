@@ -1,0 +1,16 @@
+{
+  "name": "cub_official_v1",
+  "stage": "Official-Space",
+  "source": "third_party/cccl/cub/benchmarks/bench/reduce/sum.cu@592fafa3d5e579339318b0aeef0e138833eac2b6",
+  "parameters": {
+    "items_per_thread": {"min": 7, "max": 24, "step": 1, "count": 18},
+    "threads_per_block": {"min": 128, "max": 1024, "step": 32, "count": 29},
+    "items_per_vec_load_pow2": {"min": 1, "max": 2, "step": 1, "values": [1, 2]},
+    "vec_size": [2, 4],
+    "reduce_algorithm": ["BLOCK_REDUCE_WARP_REDUCTIONS"],
+    "load_modifier": ["LOAD_DEFAULT"]
+  },
+  "relationships": ["multi_tile == single_tile"],
+  "nominal_variant_count": 1044,
+  "verified_at_p0": true
+}

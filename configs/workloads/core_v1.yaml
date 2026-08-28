@@ -1,0 +1,14 @@
+{
+  "name": "core_v1",
+  "description": "Frozen 11-point logarithmic Core Tuning Set; P0 smoke may override with a subset.",
+  "sizes": [256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456],
+  "datatype": "FP32",
+  "operator": "SUM",
+  "init": 0.0,
+  "layout": "1D_CONTIGUOUS",
+  "input_residence": "DEVICE",
+  "output_residence": "DEVICE_SCALAR",
+  "offset_type": "INT32",
+  "determinism": "run_to_run",
+  "suite_tags": ["core"]
+}
