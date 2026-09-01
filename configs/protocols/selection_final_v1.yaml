@@ -1,0 +1,16 @@
+name: selection_final_v1
+purpose: B/index3 selection/demo confirmation only
+measurement_engine: NVBench
+timing: cold GPU no_batch
+stopping_criterion: sample-count
+samples_per_state_per_round: 50
+independent_rounds: 3
+randomized_interleaved: true
+precondition: adaptive_thermal_v2
+performance_validity: anchor_guard_v1
+correctness:
+  rtol: 1.0e-5
+  atol: 1.0e-4
+notes:
+  - This is selection-grade evidence, not publication-grade final evidence.
+  - Only CUB Default, Official leader, and the selected Fast-Track Strong CUB run.

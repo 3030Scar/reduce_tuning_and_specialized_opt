@@ -1,0 +1,24 @@
+version: tuning_entropy_v3
+scope: B_strong_cub/index2 Official-Space protocol repair and resume only
+nvbench:
+  stopping_criterion: entropy
+  no_batch: true
+  throttle_threshold: 0
+thermal_readiness:
+  protocol: adaptive_thermal_v2
+  fixed_workload_only: true
+  telemetry_hz: 1
+performance_environment_validity:
+  version: anchor_guard_v1
+  measurement_segment_size: 16
+  default_anchor: Core-11 before and after each segment
+  mixed_workload_power_spread: diagnostic_only
+  invalid_retry_count: 2
+correctness:
+  datatype: FP32
+  operator: SUM
+  rtol: 1.0e-5
+  atol: 1.0e-4
+notes:
+  - The inherited official nominal manifest and shuffle are immutable.
+  - final_cold_v2 is not modified.

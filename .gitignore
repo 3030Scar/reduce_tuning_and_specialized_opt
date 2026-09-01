@@ -32,3 +32,4 @@ Thumbs.db
 # others
 experiments/
 /docs/GPU_Reduce_多阶段实验与决策工作流.md
+.ignore/

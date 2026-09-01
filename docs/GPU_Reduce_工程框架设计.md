@@ -3,6 +3,30 @@
 > **文档定位**：本文件规定项目代码结构、模块职责、第三方依赖边界、配置规范、数据存储、实验目录、工程约束与 Codex Agent 的实现规则。  
 > 研究思想与实验方法以《GPU_Reduce_统一评估框架设计思路.md》为准；多阶段推进与 `decision → result → next decision` 机制以《GPU_Reduce_多阶段实验与决策工作流.md》为准。
 
+## 0.1 目标纠偏后的工程最高原则（2026-09-01）
+
+工程框架继续完整保留原有 CMake、Runner、SQLite、NVBench、telemetry、External/Specialized adapter、C1–C5 历史 runner 与 reproducibility 设计。
+
+新增的 primary engineering objective 是支持：
+
+```text
+Device + Workload
+    ↓
+Offline CUB Autotuning / Retained Evidence
+    ↓
+Per-Workload Candidate Selection
+    ↓
+Independent Confirmation
+    ↓
+Runtime Policy Dispatch
+```
+
+当前 Primary FP32 SUM V1 可先以 `N` 作为 selector key，允许每个 Core N 对应不同 CUB policy；未知/未确认 workload 必须 fallback CUB Default。
+
+重要：**工程上要可迁移的是 autotuning + dispatch pipeline，不是把当前 RTX 4060 的固定 policy table 写死为跨 GPU 通用表。**
+
+原有 `external/`、`specialized/`、Nsight Compute 与 Specialized re-tuning 工程接口全部继续保留，作为 workload-aware CUB 之后可以继续扩展的优化层，不得删除。
+
 ---
 
 ## 1. 总体工程原则
@@ -24,6 +48,7 @@
 - config / workload / policy / search-space abstraction；
 - research benchmark adapters；
 - Extended / Pass-Aware CUB policy selector；
+- per-workload / per-N candidate ranking 与 runtime CUB policy dispatch；
 - correctness；
 - telemetry；
 - randomization / interleaving；
@@ -214,27 +239,16 @@ GPU-Reduce-Optimization/
 
 ## 3. 阶段交互目录规范
 
-以：
-
-```text
-/experiments/A_pilot/index1/
-```
-
-为例：
+以任意当前轮次为例：
 
 ```text
 /experiments/A_pilot/
-└── index1/
+└── indexN/
     ├── decision.md
     └── result/
         ├── summary.md
-        ├── changes.md
-        ├── environment.json
-        ├── config_snapshot.json
         ├── metrics.json
-        ├── artifact_index.md
-        ├── issues.md
-        └── ...
+        └── issues.md        # optional，仅有重要 blocker 时
 ```
 
 规则：
@@ -244,6 +258,17 @@ GPU-Reduce-Optimization/
 - 完成后必须写入 `result/` 并停止；
 - 不自动创建下一轮 `decision.md`；
 - 下一轮由网页端 GPT 根据结果决定。
+- `result/` 默认只保存网页端科研决策所需的 compact handoff：`summary.md + metrics.json`；
+- stage-specific CSV/plot 仅在直接影响下一步 decision 时增加；
+- 网页端 GPT 可读性不等于把每个 canonical artifact 复制到 `result/`。
+
+完整 raw/canonical evidence 仍保存在：
+
+```text
+results/
+```
+
+精简 handoff 不得减少 raw retention、SQLite、resolved manifest、telemetry raw data、dependency/reproducibility metadata、binary/log/hash records 或失败 attempt。精简的只是 GPT ↔ Agent 交接文件，不是科研证据本身。
 
 详细机制见多阶段实验文档。
 
@@ -583,11 +608,13 @@ manifest.json
 3. Do not run the next experimental stage without a new decision.md.
 4. Preserve raw evidence; never overwrite previous runs.
 5. Do not change workload/protocol/search-space definitions silently.
-6. Do not rename CUB Tuned as global/theoretical optimum.
+6. Do not rename CUB Tuned as global/theoretical optimum; do not assume one global policy is the final project objective. Per-workload / exact-N dispatch is explicitly allowed when independently confirmed.
 7. Do not mix profiler timing with NVBench timing.
 8. Do not treat derived speedup as raw measurement.
 9. Every experiment must emit readable result summaries for web GPT review.
 10. If blocked, stop and report the blocker instead of inventing a workaround that violates research semantics.
+11. Do not discard a real positive result only because the same policy regresses on another workload; let each workload select its own confirmed policy or fall back to CUB Default.
+12. The primary generality claim is method portability (re-run tuning/selection/dispatch on a new GPU), not portability of the current GPU's exact policy table.
 ```
 
 ---
@@ -702,7 +729,10 @@ V1 支持：
 
 - per-N time；
 - per-N speedup；
-- project global GM；
+- project global GM（Best Single Global Policy 辅助指标）；
+- per-N / per-workload Top-K；
+- Workload-Aware GM；
+- confirmed policy map / dispatch gain；
 - NVIDIA native score；
 - worst / median speedup；
 - per-N Oracle；
@@ -711,7 +741,17 @@ V1 支持：
 - bootstrap interval；
 - A/A noise analysis。
 
-弱点检测在 Strong CUB 数据后再实现最终规则，可先保留接口。
+弱点检测已在 Strong CUB 数据后由 `C_weak_regime/index1` 实现 selection-oriented 版本；后续若 profiling evidence 改变研究 gate，必须用新的 analysis/protocol version，不能覆盖本轮定义。
+
+`C_weak_regime/index1` 已增加 `runner/reduce_harness/c1.py` 与 `scripts/run_c1.py`：只读取 B/index2/B/index3 retained evidence 构造 Core-11 `FullObservedOracle`，验证并复用 inherited exact-policy binary，然后执行冻结的 26-workload、最多 8-policy diagnostic protocol。完整 per-policy matrix、guard calibration、失败/invalid attempt 与 binary provenance 留在 canonical `results/experiments/<experiment_id>/`；`experiments/C_weak_regime/index1/result/` 只保留 compact `summary.md + metrics.json`。该 runner 不具备 tuning、NCU、external 或 specialized 实现入口。
+
+`C_weak_regime/index2` 增加 `runner/reduce_harness/c2.py` 与 `scripts/run_c2.py`：仅从 retained C/index1/B/index3 evidence 验证并复用 Default、冻结 Fast-Track 与一个 exact FullObservedOracle binary，执行 `N=2^20` / `2^20+1` 的 same-protocol Oracle gate。它固定每 state 100 cold/no_batch samples、先 5 后最多 9 个有效 round、Adaptive Thermal V2、anchor_guard_v1 与 inherited A/A envelope；所有 raw state、thermal/anchor record、invalid attempt、binary SHA-256 与 compact gate analysis 仍分别留在 canonical `results/` 和当前 `index/result/`。该 runner 不具备 tuning、policy generation、NCU、external、dispatch 或 specialized 实现入口。
+
+`C_weak_regime/index3` 增加 `runner/reduce_harness/c3.py` 与 `scripts/run_c3.py`：它是 analysis-only closure runner，只验证 C/index1 fixed-policy matrix 完整性，再枚举 2-policy/3-policy contiguous-N partition，并从 C/index2 JSONBIN raw sidecar 审计 timing granularity。它不调用 GPU、不创建 binary、不新增 policy，也不实现 runtime dispatch；material gate 成立时只写 canonical derived analysis 与 compact handoff 并 early-stop。这样连续 selector、round-level stable-regression 检查与 raw-timing-step audit 可复验，同时不把 derived dispatch speedup 混入 raw NVBench measurement。
+
+`C_weak_regime/index4` 增加 `runner/reduce_harness/c4.py`、`scripts/run_c4.py` 与 `c4_dispatch_bench`：runner 只能从 C/index1/B/index3 canonical provenance 解析冻结 tuple，再构建 Default、Fast-Track、D2、D3 四个 project-side exact dispatch binary；D2/D3 的 selector 只依赖 `N`，每个 raw state 记录 requested implementation、selected policy 与 selected branch。它按 Core-11 加六个冻结 transition probe 执行 Adaptive Thermal V2、`anchor_guard_v1`、randomized/interleaved independent rounds，5 round 后只在 decision 的灰区规则满足时扩至 9；不会生成 policy、重设 threshold、运行 profiler 或实现 external/specialized path。D2/D3 任一未通过时只保留 append-only evidence 和 `DISPATCH_POTENTIAL_NOT_CONFIRMED` handoff，不自动补救。
+
+`C_weak_regime/index5` 增加 `runner/reduce_harness/c5.py`、`scripts/run_c5.py` 与 `c5_alignment_bench`：它提供最小可复用的 input-offset benchmark capability，分配 `N+3` 个 FP32 element，固定 logical Reduce length 为 `N`，仅将 device input pointer 按 `0..3` 个 FP32 element 偏移；allocation、pointer setup、传输和正确性检查均在 timed region 外。runner 只构建 Default 与冻结 Fast-Track 的 exact project-side adapter binary，执行固定 alignment matrix、confirmation 与 raw-timing granularity audit；不提供 tuning、dispatch retuning、NCU、external 或 specialized 实现入口。
 
 ---
 
@@ -767,6 +807,124 @@ Readable result package
 - project directory；
 - upstream dependency；
 
-必须由 `decision.md` 明确授权，并在 `result/changes.md` 中说明。
+必须由 `decision.md` 明确授权，并在 compact `result/summary.md` 中说明；结构化配置与状态写入 `metrics.json`，完整 diff/config identity 留在 canonical `results/`。
 
 Codex 可以在当前 decision 范围内自行 debug 和完善代码，但不得自行改变研究问题。
+
+---
+
+## 18. P2 runner 最小能力
+
+P2 runner 只增加当前 feasibility pilot 所需能力：official tuner subset/shard 包装与能力审计、compile/run/import wall-clock、cache/resume 实测、版本化 stratified manifest、两次 exploratory pass、small-N public-policy probe、Adaptive Thermal Protocol V2 gate，以及 compact handoff。不得借此提前实现 Stage B/C 全搜索或 specialized path。
+
+P2 candidate 应在性能测量前完成预编译；运行时将 NVBench/CUPTI 所需 DLL 路径显式加入 runner 环境。项目侧 policy adapter 必须通过公开 `cuda::execution::tune` 接口表达，输入初始化和 correctness 在 timed region 外。请求的 Vec 与实际 vector memory instruction path必须分开记录；没有静态/公开证据时只写 `eligibility_unknown`，不得把 nominal Vec 当成已发生 vectorization。
+
+Stage handoff 继续只交付 `summary.md + metrics.json`（重要 blocker 时才增加 `issues.md`）；完整 NVBench manifests/sidecars、telemetry、失败日志、resolved manifest、dependency identity、binary identity 和 hash index 留在 append-only canonical `results/experiments/<experiment_id>/`。
+
+---
+
+## 19. Official-Space full-search orchestration
+
+`B_strong_cub/index1` / `index2` 新增的工程能力只服务于已授权的 official 1044-space：
+
+- 从 pinned SUM source / generated `cccl_meta_bench.csv` 读取 exact nominal labels并验证 count/hash；
+- 固定 seed shuffle，64 candidates/shard，resume 时复用同一 manifest；
+- completion SQLite 在 build 前跳过 terminal label，build/measurement attempts 追加保存；
+- build-tree generated policy header 驱动单 exact-policy target，按 shard snapshot binaries，先编译全部 pending policy 再测量；
+- official FP32 selector复用 pinned `cub::detail::scale_mem_bound`，同时保存 requested/resolved TPB/IPT/Vec；
+- 每个 16-candidate performance segment 使用 Default before/after anchors 与 `anchor_guard_v1`；Thermal V2 只在 shard 首段、compile/interruption 后或 invalid recovery 前执行；
+- mixed-workload power spread 继续保存为 diagnostic telemetry，不单独作废 segment；
+- shard-1 parent binary snapshot 仅在 label、resolved policy、source/CCCL、build flags、SM arch、binary SHA-256 与 benchmark semantics 均有 provenance 时跨 experiment 复用；
+- correctness validity 与 performance-environment validity 分别存储，旧协议的 invalid timing 绝不重标为 valid；
+- 只有 environment valid 且 correctness 通过的 Core-11 measurement 才允许进入 ranking；
+- pass1 完整后按 decision 的 A–F union 生成 competitive pool，pass2 使用独立 seed。
+
+当前实现已通过 candidate-count 1044 与三-policy cross-path preflight。`index1` 的混合工作负载功耗误判已由 `index2` 的版本化协议修复；full-search 结论仍必须等待当前新实验的 valid pass1 与 independent pass2。
+
+---
+
+## 20. Workload-Aware CUB Autotuning / Dispatch 工程扩展（2026-09-01）
+
+本节是在原工程框架上新增能力，**不替换**前述任何模块。
+
+### 20.1 Per-Workload Candidate Mining
+
+应允许从已有 canonical evidence：
+
+```text
+B/index2 Official 1044-space
+B/index3 Extended / Pass-Aware
+C/index1 FullObservedOracle
+C/index2 exact Oracle verification
+```
+
+重新按 workload 查询候选。
+
+建议新增或等价实现：
+
+```text
+analysis/per_workload_topk.py
+analysis/workload_aware_score.py
+runner/reduce_harness/dispatch_builder.py
+```
+
+历史 derived analysis 不覆盖；新分析必须带新的 analysis version。
+
+### 20.2 Policy Map
+
+最终 selector artifact 至少表达：
+
+```text
+WorkloadKey
+requested_policy
+resolved_policy
+origin_experiment
+confirmation_experiment
+confirmed_speedup_vs_default
+fallback
+```
+
+当前 V1：
+
+```text
+WorkloadKey = N
+```
+
+未来如扩展 datatype / operator / alignment，可扩展 key schema，而不需要推翻 dispatch abstraction。
+
+### 20.3 Runtime Dispatch
+
+必须真实实现并 benchmark selector，而不是只在 Python 中计算 theoretical Oracle。
+
+每个 raw state 至少记录：
+
+```text
+requested implementation
+workload key
+selected policy
+selected branch
+fallback_used
+```
+
+未知 workload：
+
+```text
+CUB Default
+```
+
+### 20.4 Search 与 Confirmation 分离
+
+历史 search evidence 用于选择候选；最终 per-workload winner 必须通过 same-protocol independent confirmation。
+
+这条规则保留实验真实性，但不设置统一的“至少 3%/5% 才值得采用”门槛。
+
+### 20.5 与 External / Specialized 的衔接
+
+若之后进入 Specialized：
+
+- Specialized implementation 继续放 `src/implementations/specialized/`；
+- Specialized 自己重新 tuning；
+- 若只在某些 workload 获胜，它同样可以作为 workload-aware selector 的一个分支；
+- 因此最终 selector 将来可以从“CUB policy dispatch”自然扩展为“implementation + policy dispatch”。
+
+这保持了原工程中 External/Specialized Adapter 的全部价值。

@@ -1,0 +1,35 @@
+{
+  "name": "p1_measurement_v1",
+  "status": "P1_ONLY_NOT_FINAL_PROTOCOL",
+  "preconditioning": {
+    "implementation": "CUB_DEFAULT",
+    "datatype": "FP32",
+    "operator": "SUM",
+    "N": 67108864,
+    "telemetry_hz_approx": 1
+  },
+  "thermal": {
+    "independent_traces": 3,
+    "max_seconds_per_trace": 120,
+    "bin_seconds": 10
+  },
+  "aa": {
+    "sizes": [256, 4095, 4096, 4097, 1048576, 67108864],
+    "labels": ["A", "A_prime"],
+    "identical_policy": "CUB_DEFAULT",
+    "measurement_engine": "NVBench",
+    "cache_state": "cold",
+    "no_batch": true,
+    "stopping_criterion": "sample-count",
+    "samples_per_state": 100,
+    "independent_rounds": 9,
+    "randomized_paired_interleaved": true
+  },
+  "correctness": {
+    "sizes": [256, 4095, 4096, 4097, 65536, 1048576, 16777216],
+    "seeds": [1701, 2903, 4139],
+    "distributions": ["uniform_positive", "uniform_signed", "signed_mixed_magnitude"],
+    "provisional_rtol": 0.0001,
+    "provisional_atol": 0.001
+  }
+}

@@ -4,6 +4,44 @@
 > **不负责**：具体代码目录、类/模块实现、构建命令、部署步骤、某一轮实验的临时执行命令。工程实现请见《GPU_Reduce_工程框架设计.md》，阶段推进请见《GPU_Reduce_多阶段实验与决策工作流.md》。  
 > **重要原则**：本文件中的“已拍板”内容默认持续有效；只有后续真实实验数据、上游依赖版本变化或新的研究证据足以推翻时才修改。对于必须依赖 Pilot/前序实验才能决定的数值，本文件明确标记为“待实验拍板”，不提前拍脑袋固定。
 
+## 0. 最高优先级研究目标：Device/Workload-Specific CUB Optimization（2026-09-01 纠偏）
+
+> **本节是对项目目标的澄清，不删除后文既有研究细节。若后文某些历史表述与本节冲突，应按本节重新解释或在对应位置修正；历史实验事实本身继续保留。**
+
+本项目当前首先要优化的不是“一条能够在所有 GPU、所有 N、所有 workload 上普适超过 CUB Default 的统一策略”，而是：
+
+> **在当前 RTX 4060 Laptop GPU 与预先冻结的 workload suite 上，充分利用 CUB 官方/公开 tuning 能力、扩展 policy search、per-workload selection 与 runtime dispatch，使 CUB 在这台设备和这些 workload 上达到尽可能强的 Best Observed Performance。**
+
+因此：
+
+- 允许不同 workload 使用不同 CUB policy；
+- 在当前 Primary FP32 SUM V1 中，workload 的主要变化轴是 `N`，因此允许 exact per-N policy dispatch；
+- 极端情况下，Core-11 的 11 个 N 可以对应 11 个不同 policy；
+- 某个 policy 在 workload A 上快、在 workload B 上慢，不应因此整体否定；正确做法是 A 选该 policy、B 选 Default 或 B 自己的更优 policy；
+- CUB Default 永远是安全候选；未知或尚未确认的 workload 默认回退 CUB Default；
+- `Project Global Score` 与“Best Single Global Policy”继续保留，但它们是重要的辅助评价，不再是唯一或最高级最终优化目标；
+- 任何 correctness、环境有效性和公平 benchmark 前提下真实可重复的正收益，无论 `+0.5%`、`+1%`、`+2%` 或更高，都应按实际幅度作为优化成果记录，不再设置统一的 3%/5% 门槛决定“算不算优化”。
+
+本项目要证明的“可推广性”也不是：
+
+> 把 RTX 4060 上找到的一组具体 policy 参数原样搬到所有 GPU。
+
+而是：
+
+> **证明一套 Hardware/Workload-Aware Autotuning → Per-Workload Selection → Independent Confirmation → Runtime Dispatch 的优化方法。换 GPU 或换 workload 后，重新运行同一套方法，生成适合新设备/新 workload 的 policy map。**
+
+因此，**可迁移的是优化思路与工作流，不是具体 policy 参数。**
+
+同时，原有的 Nsight Compute、External Research Baseline / SOTA、Specialized Reduce Kernel / Path 路线继续保留。它们的正确定位调整为：
+
+1. 当前优先把 CUB tuning + workload-aware dispatch 做到目标设备/目标 suite 的最好；
+2. 若之后仍存在有价值的性能现象、时间允许或答辩需要进一步结构性成果，再进入 profiling；
+3. 根据 profiling 现象定向寻找 SOTA / 强实现；
+4. 必要时设计 Specialized Kernel / Path，并对新结构重新 tuning；
+5. Specialized 可以进一步成为 workload-aware dispatch 的一个分支。
+
+也就是说，**Specialization 是后续可继续深入的第二层优化，不再是证明 CUB tuning 成果成立的必要条件，也绝不会从项目文档中删除。**
+
 ---
 
 ## 1. 研究主线与课题定位
@@ -17,12 +55,14 @@
 
 1. 以 NVIDIA CUB DeviceReduce 作为工业级强基线；
 2. 先通过 CUB 官方/公开 policy tuning 能力尽可能排除 **default policy mismatch**；
-3. 在统一 workload suite 上寻找 **CUB Tuned 仍稳定存在的 weak regime**；
-4. 通过 Nsight Compute 等工具判断该 weak regime 是 policy 选择问题、runtime regime mismatch，还是现有 CUB kernel structure 无法解决的结构性瓶颈；
-5. weak regime 明确后再定向调研同类论文 / SOTA / 强实现；
-6. 在外部强基线与 profiling 证据基础上形成自己的 optimization hypothesis；
-7. 实现独立的 Specialized Reduce Kernel / Path，并在结构改变后重新 tuning；
-8. 最终将收益拆分为 default、policy tuning、pass-aware tuning、structural specialization 等不同来源。
+3. 不再强制所有 workload 共用一条 tuned policy：对冻结 workload suite 做 per-workload / per-N candidate selection 与 independent confirmation，并实现 runtime dispatch，构建当前目标 GPU + workload suite 上的 **Workload-Aware Tuned CUB**；
+4. 同时保留 Best Single Global Policy 作为重要辅助 baseline，用于量化“统一策略折中”与“workload-aware selection”之间的差距；
+5. 在 workload-aware tuned CUB 基础上继续寻找 **tuning / dispatch 后仍稳定存在的 weak regime**；
+6. 通过 Nsight Compute 等工具判断该 weak regime 是 policy 选择问题、runtime regime mismatch，还是现有 CUB kernel structure 无法解决的结构性瓶颈；
+7. weak regime 明确后再定向调研同类论文 / SOTA / 强实现；
+8. 在外部强基线与 profiling 证据基础上形成自己的 optimization hypothesis；
+9. 实现独立的 Specialized Reduce Kernel / Path，并在结构改变后重新 tuning；
+10. 最终将收益拆分为 default、global-policy tuning、per-workload selection/dispatch、pass-aware tuning、structural specialization 等不同来源。
 
 因此，正确叙事是：
 
@@ -31,7 +71,13 @@ CUB Default
     ↓
 CUB Policy Tuning
     ↓
-Strong CUB Baseline
+Per-Workload Candidate Selection
+    ↓
+Independent Confirmation
+    ↓
+Workload-Aware Tuned CUB Dispatch
+    ↓
+Best Single Global Policy（辅助对照）
     ↓
 Workload Sweep
     ↓
@@ -46,6 +92,8 @@ Our Optimization Hypothesis
 Specialized Kernel / Path
     ↓
 Specialized Re-Tuning
+    ↓
+必要时纳入 Workload-Aware Dispatch
     ↓
 Final Fair Comparison
 ```
@@ -214,7 +262,7 @@ INT32 可作为 secondary exact-check / sanity track；FP64、MAX、MIN 等不�
 
 ### 5.1 Core Tuning Set：固定 11 个点
 
-主 Global tuning objective 使用固定 logarithmic sweep：
+Core-11 使用固定 logarithmic sweep。它继续用于 Best Single Global Policy 的 Project Global Score，同时也是 Workload-Aware Tuned CUB 的固定 per-workload optimization/evaluation suite：
 
 ```text
 2^8, 2^10, 2^12, 2^14, 2^16, 2^18,
@@ -229,7 +277,8 @@ INT32 可作为 secondary exact-check / sanity track；FP64、MAX、MIN 等不�
 - 不依赖 candidate policy；
 - 从 tiny latency regime 覆盖到 large streaming regime；
 - 相邻点规模 4×；
-- 用于 Project Global Score；
+- 用于 Project Global Score（评价单一 global policy）；
+- 同时用于逐 N 的 candidate ranking、independent confirmation 与最终 workload-aware dispatch；
 - 不因为某一区域多放 probe 就提高其无意权重。
 
 ### 5.2 Official Anchor Set
@@ -284,14 +333,16 @@ k ∈ {16, 20, 24, 28}
 1. **CUB Default**；
 2. **CUB Tuned / Official-Space**；
 3. **CUB Tuned / Extended-Space**；
-4. **CUB Tuned / Pass-Aware** —— 最终 Strong CUB Baseline；
-5. **CUB Per-N Oracle** —— 仅诊断，不是 deployable baseline；
-6. 可选 **CUB Tuned / Regime-Aware Dispatch** —— 如果 Oracle 明显优于单一 global policy，且实现 runtime dispatch。
+4. **CUB Tuned / Pass-Aware**；
+5. **Best Single Global CUB Tuned** —— 一条 policy 覆盖完整 Core-11 的辅助强基线；
+6. **CUB Per-N Oracle / Per-Workload Oracle** —— discovery/selection 候选来源；若仅由同一批 search data 计算，则不是 final deployable result；
+7. **Confirmed Workload-Aware CUB Tuned / Dispatch** —— 每个 workload winner 经独立确认后实际实现 runtime dispatch；这是当前目标 GPU + 冻结 workload suite 上的 primary optimized CUB。
 
 解释逻辑：
 
-- Global policy 弱、Per-N Oracle 快：优先怀疑 **policy-selection / runtime-regime mismatch**；
-- Global 与 Oracle 都弱，且 NCU 支持：结构性 weakness 证据才变强。
+- Global policy 弱、Per-N Oracle 快：优先怀疑 **policy-selection / runtime-regime mismatch**，并优先把 Oracle 候选通过独立确认转化为 workload-aware dispatch；
+- 某个 policy 只在部分 workload 快：保留其局部价值，只让这些 workload 选择它；
+- Workload-Aware Tuned CUB 之后某些 workload 仍弱，且 NCU 支持：结构性 weakness 证据才变强。
 
 ---
 
@@ -420,7 +471,7 @@ TPB/IPT 候选区域由：
 
 ### 8.3 Stage C — `CUB Tuned / Pass-Aware`
 
-最终 Strong CUB Baseline 必须允许：
+对于 Best Single Global CUB Tuned，Pass-Aware 搜索必须允许：
 
 ```text
 multi_tile != single_tile
@@ -444,7 +495,9 @@ multi_tile != single_tile
 
 最终名称：
 
-> **CUB Tuned / Pass-Aware — Strong CUB Baseline**
+> **CUB Tuned / Pass-Aware — Best Single Global Strong CUB Candidate**
+
+目标纠偏后，这一候选不再自动等于最终 primary optimized CUB；最终 primary optimized CUB 可以是多个 Official / Extended / Pass-Aware per-workload winner 组合成的 Workload-Aware Dispatch。
 
 ### 8.4 Search boundary expansion rule
 
@@ -471,9 +524,46 @@ multi_tile != single_tile
 
 ## 9. Tuning Objective / Scoring Protocol
 
-### 9.1 Project Global Score
 
-Primary Global Policy 以 Core Tuning Set 11 个 workload 的 **等权 geometric-mean speedup** 排序：
+### 9.0 Primary Workload-Aware Objective（2026-09-01 目标纠偏）
+
+从本次目标纠偏起，最终 primary optimized CUB 的目标函数定义为：
+
+```text
+SelectedPolicy(w)
+=
+fastest independently confirmed valid CUB policy for workload w
+```
+
+```text
+WorkloadAwareScore
+=
+geometric mean [
+  T_CUB_Default(w) / T_SelectedPolicy(w)
+]
+for w in frozen Core-11
+```
+
+当前 Primary FP32 SUM V1 中 workload 的主要变化轴是 `N`，因此允许：
+
+```text
+SelectedPolicy(N)
+```
+
+以及 exact per-N runtime dispatch。
+
+CUB Default 本身永远属于候选集合；若某个 workload 没有 confirmed positive tuned policy，则该 workload 选择 Default。
+
+重要含义：
+
+- 不要求某一条 tuned policy 在所有 N 上都获胜；
+- 某 policy 在 A 上快、B 上慢，只影响 B 不选它，不会抹掉 A 上的优化；
+- discovery Per-N Oracle 可以作为候选来源，但最终 selector 必须通过 independent same-protocol confirmation；
+- Best Single Global Policy、Project Global Score、NVIDIA Native Score全部继续保留，用于辅助比较和历史兼容，但不再是唯一 primary objective。
+
+### 9.1 Project Global Score（Best Single Global Policy 的辅助指标）
+
+当评价“一条 policy 覆盖整个 Core-11”时，Primary Global Policy 仍以 Core Tuning Set 11 个 workload 的 **等权 geometric-mean speedup** 排序：
 
 ```text
 speedup(N) = T_CUB_Default(N) / T_policy(N)
@@ -542,7 +632,7 @@ Policy B 在 B 自己的 threshold±1 上打分
 
 ### 9.6 Regression Guardrail
 
-Global Winner 不只看 aggregate score，还必须通过：
+Best Single Global Winner 不只看 aggregate score，还必须通过：
 
 - correctness；
 - noise-aware regression guardrail。
@@ -551,7 +641,7 @@ Global Winner 不只看 aggregate score，还必须通过：
 
 最终判定依据 A/A Pilot 得到的 empirical noise band 与 independent-round evidence。
 
-若某 Core workload 被可靠分类为真实 `SLOW`，则该 policy 不应作为 global Strong Baseline winner。
+若某 Core workload 被可靠分类为真实 `SLOW`，则该 policy 不应作为 **Best Single Global Strong Baseline winner**。但这不否定该 policy 在其他 confirmed-positive workload 上的局部价值；Workload-Aware selector 可以只在受益 workload 选择它。
 
 若仅 `AMBG`，需要增加验证，不自动判死刑。
 
@@ -567,9 +657,9 @@ Global Winner 不只看 aggregate score，还必须通过：
 Oracle(N) = fastest observed CUB policy at N
 ```
 
-用途：诊断 global policy 与 per-N potential 的差距。
+用途：诊断 global policy 与 per-N potential 的差距，并为最终 workload-aware selector 提供候选。
 
-它不是 deployable baseline，除非我们显式实现 runtime dispatch。
+仅由 discovery/search 数据得到的 Oracle 本身不是 final deployable baseline；**但 Oracle 中的 per-N winner 一旦经过独立 same-protocol confirmation，并被显式实现为 runtime dispatch，就可以转化为本项目的 primary Workload-Aware CUB Tuned baseline。**
 
 ---
 
@@ -601,12 +691,11 @@ Primary benchmark 使用：
 
 > 正式 run 前持续执行代表性 GPU workload，直到 temperature / clock / power 进入稳定工作区间。
 
-但以下具体值必须由 Pilot 决定：
+正式性能实验使用 Adaptive Thermal Protocol V2：最短 60 s、最长 180 s、约 1 Hz telemetry、10 s bin。最近 3 个完整 bin 必须同时满足 P0 占比不低于 90%、SM clock median spread 不超过 30 MHz、memory clock median spread 不超过 50 MHz、power median 相对 spread不超过 3%、temperature median spread不超过 1.0 C，且无明确 non-idle throttle reason。180 s 未满足则该 performance segment 为 `INVALID_ENVIRONMENT`。
 
-- 预热时长；
-- 稳定判据；
-- 温度允许漂移；
-- clock / power 允许漂移。
+`B_strong_cub/index1` 的真实阻塞确认了两类控制不能混用：Thermal V2 的固定 CUB Default 负载仍以 power spread ≤3% 判断 thermal readiness；但 randomized heterogeneous Core-11 的跨 workload power spread 仅作为诊断 telemetry。该 performance period 的有效性改由 `anchor_guard_v1` 判断：同一 fixed Default Core-11 在 segment 前后测量，只有 global anchor 越出 guard envelope，且至少 3 个同方向越界 N（其中至少一个 Medium/Large）同时成立时，才作废该 16-candidate segment。一次 invalid 最多重试两次；tiny-N 的量化 `[1,1]` 不单独作废 segment。
+
+Official-Space 结果同时保留 nominal policy 与 resolved policy。nominal label 用于忠实复现 pinned 1044-space；实际执行的 TPB/IPT/Vec、algorithm、load 与 single/multi pass policy 用于解释 alias、boundary 与后续 Extended-Space 边界。不得把 requested boundary 或 nominal Vec 直接解释为实际执行边界或已发生 vectorization。
 
 ### 10.4 Laptop 环境控制
 
@@ -645,9 +734,7 @@ stopping criterion = sample-count
 9 independent rounds
 ```
 
-这是 Final Results Protocol 的初始冻结值。
-
-但如果 Pilot 证明 tiny-N 等区域在该设置下仍无法可靠分类，可增加 samples / rounds；**只允许向更可靠方向调整，调整必须写入新的 protocol version。**
+这是 `final_cold_v2` 的冻结默认值。影响 winner、regression 或 gate 的 `AMBG` 从 9 rounds 定向扩展到 15 rounds；15 rounds 后仍不明确则保留 `AMBG`。不得自动把该加码扩大到全部 candidate；任何其他改变都需要新的 protocol version。
 
 ### 10.7 Randomized + interleaved paired design
 
@@ -698,6 +785,10 @@ speedup 使用 log-space 聚合；最终可对 independent-round log-speedup 做
 
 > **NVBench 找现象，Nsight Compute 解释现象。**
 
+### 10.11 短周期 selection-grade 执行约束（2026-08-31）
+
+本项目当前服务于短周期超算队选拔展示，而不是论文投稿。探索/选择阶段可由网页端 decision 明确采用 **selection-grade** 方案：缩小声明搜索空间、限制 finalist 数、减少 independent rounds、使用 adaptive early stop，或在收益已明显不足时停止 refinement。它必须与 publication-grade final confirmation 明确区分，且不能放宽 correctness、baseline semantics、raw evidence retention、失败记录保留、性能真实性或 pinned/clean `third_party` 的底线；不稳定结果也不得宣传为稳定结论。
+
 ---
 
 ## 11. Correctness 与 Determinism
@@ -715,15 +806,14 @@ Exact check。
 - 所有实现相同 correctness requirement；
 - correctness 不计入性能 timing。
 
-**FP32 `rtol/atol` 具体值待 Pilot 数据拍板。**
+Primary FP32 SUM correctness V1 已冻结为：
 
-Pilot 需覆盖：
+```text
+rtol = 1e-5
+atol = 1e-4
+```
 
-- 多个 N；
-- 多个输入 seed / distribution；
-- 至少 CUB Default 与若干合法不同 policy；
-- 高精度 host/reference result；
-- 记录 abs/rel error envelope。
+该 tolerance 已由多 N、多 seed、多 distribution、CUB Default 与合法 alternate policy 的高精度 reference envelope 支持。后续新实现不得自动放宽。
 
 ### 11.3 Determinism
 
@@ -886,16 +976,18 @@ Final experiment 至少记录：
 CUB Default
 → Official-Space Tuned
 → Extended-Space Tuned
-→ Pass-Aware Strong CUB
-→ Per-N Oracle Diagnostic
-→ repeated measurement
+→ Pass-Aware / Per-Workload Candidate Pool
+→ Per-N Oracle / Per-Workload Selection
+→ Independent Confirmation
+→ Confirmed Workload-Aware CUB Dispatch
+→ remaining weak-regime repeated measurement
 → Nsight Compute explanation
 ```
 
 若只是：
 
 - Default 弱，Tuned 快：是 default mismatch；
-- Global Tuned 弱，Oracle 快：优先考虑 regime-aware policy / dispatch；
+- Global Tuned 弱，Oracle 快：优先把对应 workload 的 Oracle candidate 做 independent confirmation，并转化为 per-workload / exact-N dispatch；这属于可正式采用的 tuning 优化路径，而不仅是 diagnostic；
 - Stress point 单点异常但不稳定：不直接 structural claim；
 - 未超过 noise：不算 weak regime。
 
@@ -1050,24 +1142,17 @@ weak regime 出现后才决定：
 
 | 项目 | 何时决定 |
 |---|---|
-| pinned CCCL / NVBench 实际版本 | P0 |
-| 当前 commit 的 Default resolved policy | P0 |
-| preconditioning 时长/稳定判据 | P1 |
-| thermal / clock invalid threshold | P1 |
-| empirical noise band | P1 |
-| FP32 rtol / atol | P1 |
-| 100 samples × 9 rounds 是否需要加码 | P1 |
-| Stage A 是否完整 1044 exhaustive | P2 |
-| Stage B regime-aware candidate 数量 | P2 |
-| small-N single_tile TPB/IPT 下探数值 | P2 |
-| search-space boundary 外扩具体范围 | P2/正式 tuning |
-| weak-regime threshold | Strong CUB 数据后 |
-| 是否需要 regime-aware dispatch | Global vs Oracle 后 |
-| NCU representative cases | Weak-regime 后 |
-| External SOTA | Profiling + 定向文献调研后 |
-| Specialized Kernel 结构 | Profiling + SOTA 后 |
-| Specialized tuning space | Kernel 实现后 |
+| `N=2^20` 是否能升级为 structural-weakness candidate | C/index2 Oracle conflict 已 `ORACLE_CONFLICT_UNRESOLVED`；C/index3 已据此转向 dispatch recovery，当前不进入 NCU |
+| 是否需要 workload-aware dispatch | C/index4 只否定了冻结的 D2/D3 **粗粒度 contiguous-range selector**，不能外推为 per-workload / exact-N dispatch 无效；目标纠偏后允许新 decision 从 retained evidence 重挖 per-N winner、补必要 targeted tuning，并独立确认 exact dispatch |
+| NCU profiling protocol、metrics 与执行范围 | C/index5 alignment fallback 未产生 profiling candidate；当前 Primary V1 不进入 NCU |
+| External SOTA | 当前未授权；仅能由新的网页端 decision 在接受 negative closure 或版本化扩展语义后决定 |
+| Specialized Kernel 结构 | 当前未授权；不得从 Primary V1 negative closure 自动推导 |
+| Specialized tuning space | 当前未授权；Kernel 实现后才可由新 decision 定义 |
 | portability 是否开展 | 主线完成且时间允许后 |
+
+B/index3 已关闭 Extended/Pass-Aware tuning、categorical knob、small-N single-tile 与 search-boundary 继续外扩等旧待定项；C/index1 已冻结 selection-oriented classification threshold。C/index2 已完成 same-protocol Oracle gate，但结果为 `ORACLE_CONFLICT_UNRESOLVED`；C/index3 随后完成 analysis-only dispatch recovery，C/index4 独立验证的 D2/D3 都未通过 gate。C/index5 已执行预注册 alignment fallback，唯一确认候选未通过 material slowdown 与 policy-resistant gate，正式形成 `PRIMARY_V1_NO_ACTIONABLE_WEAK_REGIME`。不得自动重启 tuning、运行 NCU、重设 dispatch、扩展 alignment、external SOTA 或 specialization。
+
+**2026-09-01 目标纠偏解释**：上述关闭/禁止项仍对“旧 global-policy refinement、D2/D3 range dispatch、structural weak-regime 自动推进”有效；但用户已显式更正 primary objective，因此新的网页端 decision 可以有控制地重开 **per-workload candidate re-mining、targeted recovery tuning 与 exact per-N dispatch**。这不是删除历史 negative result，而是更换最终优化目标函数。External SOTA、NCU、Specialized 仍保留为后续研究层，不得自动执行，但也不得从文档中删除或宣告永久取消。
 
 ---
 
@@ -1093,7 +1178,7 @@ weak regime 出现后才决定：
 
 ## 19. 当前状态
 
-截至本版：
+截至 2026-08-31：
 
 - 研究主线已冻结；
 - Primary Reduce Semantics V1 已冻结；
@@ -1103,7 +1188,58 @@ weak regime 出现后才决定：
 - Measurement / noise protocol 框架已冻结；
 - Experiment identity / result architecture 已冻结；
 - 第三方 CCCL 只读复用原则已冻结；
-- Pilot 采用 staged pilot 已冻结。
+- Pilot 采用 staged pilot 已冻结；
+- P0/P1/P2 已完成并关闭；Stage A 与旧目标下的 Stage B 已完成并保留 canonical evidence。2026-09-01 用户目标纠偏后，允许通过新的显式 decision 重开 per-workload evidence re-mining / targeted recovery，而不是从零重跑旧 Stage B；
+- `B_strong_cub/index1` 的旧 mixed-workload power blocker 保留为历史 evidence；index2 Official-Space 与 index3 bounded Extended/Pass-Aware closure 均已 `PASS`；
+- `C_weak_regime/index2` 已 `PASS`：已直接复测 C/index1 遗漏的 B/index3/E1 FullObservedOracle exact policy；9 个有效 round 后为 `ORACLE_CONFLICT_UNRESOLVED`，不得将 `N=2^20` 称为 tuning-resistant 或 structural weakness。
+- `C_weak_regime/index5` 已 `PASS`：预注册 alignment fallback 完成 `24/24` discovery states 和一个 `3×50` confirmation；未出现 `ALIGNMENT_PROFILING_CANDIDATE`，Stage C 正式为 `PRIMARY_V1_NO_ACTIONABLE_WEAK_REGIME`。
 
-因此项目已经具备正式进入 **Harness V1 工程实现 + P0 Pilot** 的条件。
+当前 Fast-Track policy 只能称 B/index3 声明空间内的 best observed **single-policy** candidate；C/index3 已按后续 historical decision 完成 dispatch recovery 和 raw timing audit，且没有因为 Oracle 冲突继续扩 `N=2^20` 证据或运行 NCU。目标纠偏后，最终 primary optimized CUB 不再要求由 Fast-Track 一条 policy 覆盖全部 workload，而允许从 retained/new candidate 中为每个 workload独立选择。
 
+---
+
+## 20. P1 冻结项与 P2 定位（2026-08-30）
+
+P1 已通过，后续正式性能实验采用 Adaptive Thermal Protocol V2：CUB Default、FP32 SUM、`N=2^26`，最短 60 s、最长 180 s、约 1 Hz telemetry、10 s bin；最近 3 个完整 bin 同时满足 P0 占比不低于 90%、SM clock median spread 不超过 30 MHz、memory clock median spread 不超过 50 MHz、power median 相对 spread 不超过 3%、temperature median spread 不超过 1.0 C，且无明确非 idle throttle reason 时才进入测量。180 s 未满足则该性能 shard 为 `INVALID_ENVIRONMENT`。
+
+A/A 噪声不再使用全局百分比。每个已校准 N 使用 independent-round paired log-speedup 的 95% bootstrap ratio interval 作为 `AAEnvelope(N)`。候选 CI 下界高于 `max(1, AAEnvelope.upper)` 才是 `FAST`；上界低于 `min(1, AAEnvelope.lower)` 才是 `SLOW`；完全落在经验噪声区间内才是 `SAME`，其余为 `AMBG`。影响 winner、regression 或 gate 的 `AMBG` 从 9 rounds 定向扩展到 15 rounds，15 rounds 后仍不明确则如实保留。
+
+Final confirmation 保留每个 state 100 个 cold/no_batch samples，以 9 independent rounds 为默认统计单位。Primary FP32 SUM correctness V1 冻结为 `rtol=1e-5, atol=1e-4`，不得针对新实现自动放宽。
+
+P2 只验证 official tuner 的 compile/run/cache/resume 可行性与成本、少量 official-space regime sensitivity、small-N TPB/IPT 下探边界及 Vec eligibility 可观测性。P2 sampled ranking 不是 Strong CUB winner，不触发 weak-regime、profiling、SOTA 或 specialization 结论。
+
+---
+
+## 21. B_strong_cub/index1/index2 Official-Space 状态（2026-08-31）
+
+网页端 decision 已拍板：Official-Space 必须完整覆盖 pinned SUM nominal 1044-space，使用固定 seed、64 candidates/shard、compile-before-measure、Adaptive Thermal V2、Core-11 Project Global Score、official-4 NVIDIA-compatible score，以及 deterministic competitive-pool second pass。
+
+工程侧已从 pinned source 生成并确认 1044 labels，三组低/中/高 representative 的 native exact path 与 project exact-policy path preflight 通过；其中 nominal `ipt_24.tpb_1024.ipv_2` 正确解析为 FP32 effective TPB 512，说明 requested 与 resolved policy 已分开记录。
+
+`B_strong_cub/index1` 的历史正式状态仍为 `BLOCKED: REPEATED_INVALID_ENVIRONMENT_SHARD_1`：连续三个 segment 虽通过 fixed-load Thermal V2 ready，但旧协议把 mixed Core-11 的 workload-induced power spread 错作环境失效；这些 v2 timing 永不导入后续 ranking。
+
+`B_strong_cub/index2` 已把 fixed-load thermal readiness 与 performance validity 分离：Thermal V2 保持不变，随机 mixed period 采用同一 Default workload 的前后 timing `anchor_guard_v1`。在继承的 immutable 1044 nominal manifest 上，9-round guard calibration、1044 个有效 pass1、86-label competitive pass2 与 ranking stability 均已完成，正式 handoff 状态为 `PASS`。resolved-policy audit 得到 804 个 unique resolved policy；alias equivalence 未获支持，故 pass2 仍按 nominal labels 独立执行，resolved view 仅作解释而不作 collapse。
+
+这只允许报告 Official-Space 的 best-observed/competitive-pool evidence，仍不等于 Final Strong CUB。网页端 GPT 随后以 `B_strong_cub/index3/decision.md` 授权 bounded selection-grade Fast-Track：指定 E1 categorical screen、有限 E2 与小型 Pass-Aware closure。
+
+`B_strong_cub/index3` 已在 retained canonical evidence `results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000` 上正式 `PASS`：120 个 E1 candidate、10 个 E2 finalist、15 个 Pass-Aware screen candidate、4 个 Pass-Aware finalist 与 3×50 selection/demo confirmation 均完成，correctness 无 unresolved failure。两遍 Extended best 为 `IPT=8, TPB=512, Vec=1, RAKING_COMMUTATIVE_ONLY, LOAD_DEFAULT` 的 tied policy，Project Global score 为 `1.022014`，仅比 Official leader 高约 `0.190` percentage point，未触发 material Extended/regime gain；Pass-Aware 相对最佳 tied policy 反而低约 `0.147` percentage point，故不保留。该 policy 成为本 decision 声明范围内的 Fast-Track Strong CUB；selection/demo confirmation 的 Global speedup 为 `1.011013`。这不是 publication-grade 结论，也不授权继续 CUB tuning 或自动进入 weak-regime/profiling；下一步仍由网页端 GPT 决定。
+
+---
+
+## 22. C_weak_regime/index1–index5 状态（2026-09-01）
+
+在当时“寻找单一 global Strong CUB 并进入 structural weak-regime”的 historical objective 下，Stage B 已正式关闭，禁止无目标地继续扩大 CUB tuning。`C_weak_regime/index1` 已在 `results/experiments/exp_5c14c62bf38fd6e0/` 完成 Existing-Evidence Oracle Audit 与 fixed-policy diagnostic sweep：复用 B/index2 + B/index3 valid evidence 构造 Core-11 `FullObservedOracle`，并对 26 个冻结 diagnostic workload、7 个去重 inherited fixed policy 执行 `3×50` cold/no_batch、Adaptive Thermal V2、`anchor_guard_v1` 的 randomized/interleaved measurement。9-pair guard calibration 与 3/3 diagnostic rounds 均有效，correctness 0 unresolved failure，6 个 inherited exact-policy binary 加 Default 全部复用，0 rebuild。
+
+本轮 selection-oriented 分类得到：10 个 `POLICY_SENSITIVE`、1 个 `TUNING_RESISTANT_CANDIDATE`（`N=2^20`）与 15 个 `ALREADY_GOOD_OR_LOW_PRIORITY`。`N=2^20` 的 Fast-Track speedup 三轮均低于 1，fixed-policy Diagnostic Oracle 仍约为 1.0；`N=2^20+1` 作为 low-priority paired boundary control 被选入下一轮候选。Large workload 没有出现三轮一致的 tuning-resistant regression，整体当前较低优先级；个别 large tail 的收益属于 policy-sensitive，不是 structural evidence。
+
+`C_weak_regime/index2` 随后在 `results/experiments/exp_15b9c493f331effa/` 完成 same-protocol Oracle verification gate：只测 `N=2^20` 与 `2^20+1`，只比较 CUB Default、冻结 Fast-Track 与 C/index1 遗漏的 B/index3/E1 exact FullObservedOracle policy（`IPT=8, TPB=512, Vec=2, WARP_REDUCTIONS, LOAD_LDG` tied）。该 exact policy、E1 raw source 和已物化 binary SHA-256 均已核验；C/index1 fixed-policy set 确认未包含它。9 个有效 round（另有 1 个 append-only invalid attempt）均通过 correctness 与环境 gate，0 rebuild。
+
+center `N=2^20` 的 same-protocol Oracle geometric-mean speedup 为 `1.012677`，95% ratio interval 为 `[0.997688, 1.025831]`，按 inherited per-N A/A envelope 属于 `AMBG`；Fast-Track 为 `0.998467`，同样 `AMBG`。`N=2^20+1` control 的两种 policy 均为约 `0.999851`，只作方向报告。故正式 outcome 为 `ORACLE_CONFLICT_UNRESOLVED`：不能继续称 `N=2^20` 为 tuning-resistant candidate、policy-sensitive confirmed 或 structural weakness；未具备自动进入 NCU 的条件。C/index3 随后按新 decision 完成 dispatch recovery；external SOTA 与 specialization 仍未拍板。
+
+`C_weak_regime/index3` 已在 retained canonical analysis `results/experiments/exp_cf629fe8bd04a482/` 完成 Stage-C closure。C/index1 没有既有 dispatch artifact，故只从其完整 same-protocol `26 N × 7 policy × 3 round` matrix 重建 2-policy 与 3-policy contiguous-N selector；未重跑 benchmark、未新增 policy 或 build。最佳 2-policy selector 为 `N<=2^10 -> Extended_large_best`、`N>2^10 -> CUB_Default`，Core-11 相对 Fast-Track GM `1.021895×`、排除 `2^10` 后 `1.016521×`；`N=2^16` 的 aggregated worst 值虽为 `0.928318×`，但 round ratios 为 `1.0, 0.8, 1.0`，不是三轮稳定 regression。它满足冻结 material gate，故优先于更高 GM 的 3-policy selector，正式 outcome 是 `DISPATCH_PATH_PREFERRED`。
+
+同轮直接审计 C/index2 `N=2^20` 的 27 个成功 state、2700 个 raw NVBench samples：56 个 raw timing level、minimum positive delta `3.19978426e-08 s`；历史 `1.033333×` 与同协议 `1.012677×` effect 分别约为 31.7 与 12.3 个 raw step，`timing_granularity_status=OK`、`two_p20_precision_limited=false`。但 dispatch material gate 已成立，按 decision 必须 early-stop：没有 alignment fallback、runtime dispatch、NCU、external SOTA 或 specialization。后续是否实现并独立验证 minimal dispatch，仍只能由新的网页端 `decision.md` 决定。
+
+`C_weak_regime/index4` 随后在 `results/experiments/exp_b37d421f45727523/` 对 C/index3 的冻结 D2/D3 做了真正的 project-side N-only runtime dispatch independent validation。它从 C/index1/B/index3 provenance 精确核验 Default、Fast-Track、Extended_large_best 与 Official_leader，使用 Core-11 + `1023/1025/2048/4095/4097/8192` transition probes、Adaptive Thermal V2、`anchor_guard_v1`、randomized/interleaved `9×50` cold/no_batch measurement；correctness 无 unresolved failure，CCCL pin clean。D2 Core-11 GM 相对 Fast-Track 为 `0.998450×`（排除 `2^10` 为 `1.004253×`），D3 分别为 `0.993931×` 与 `0.993412×`，均未达到 material gate。D2 在 `N=1025` 相对 Fast-Track 出现 `9/9` 的稳定 >1% regression cliff，D3 另在 `N=2048` 出现 `7/9` 稳定回归；两者均未通过 transition robustness。故正式 outcome 为 `DISPATCH_POTENTIAL_NOT_CONFIRMED`：C/index3 仅保留 diagnostic selection value，不保留 deployable dispatch interpretation；不得在本轮后自行调 boundary、追加 policy、运行 NCU、external SOTA 或 specialization。
+
+`C_weak_regime/index5` 随后在 `results/experiments/exp_01e00ff04b0a3184/` 完成 C/index3 预注册、此前因 dispatch early-stop 未执行的 alignment fallback。adapter 分配 `N+3` 个 FP32 element、逻辑 Reduce 长度固定为 `N`，只改变 device input pointer 的 element offset；`N=2^20/2^24/2^28`、offset `0/1/2/3` 与 Default/Fast-Track 完成 `24/24` discovery states。唯一确认候选为 `N=2^28, offset=1`，在 3 个有效 independent round、每 state 50 个 cold/no_batch samples 下，Default/Fast-Track alignment slowdown GM 为 `1.001088×` / `1.003148×`，correctness 0 unresolved failure、environment valid。它满足 policy-sensitive diagnostic，却未满足 >=3% material slowdown 或 policy-resistant gate；raw NVBench audit 的 106 个 timing levels、最小正 delta `3.166496753692627e-08 s` 给出 LOW quantization risk。故没有 `ALIGNMENT_PROFILING_CANDIDATE`，Stage C 正式关闭为 `PRIMARY_V1_NO_ACTIONABLE_WEAK_REGIME`，`D_profile_sota` 继续 `NOT AUTHORIZED`。

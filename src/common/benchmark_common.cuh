@@ -11,8 +11,8 @@ inline CorrectnessResult evaluate_correctness(
     std::size_t n,
     float observed,
     double reference,
-    double atol = 1.0e-3,
-    double rtol = 1.0e-4) {
+    double atol = 1.0e-4,
+    double rtol = 1.0e-5) {
   CorrectnessResult result;
   result.n = n;
   result.reference = reference;

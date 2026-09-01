@@ -1,0 +1,21 @@
+version: tuning_entropy_v2
+scope: B_strong_cub/index1 discovery only
+nvbench:
+  stopping_criterion: entropy
+  no_batch: true
+  throttle_threshold: 0
+thermal_validity:
+  protocol: adaptive_thermal_v2
+  telemetry_hz: 1
+  continuous_during_performance: true
+timeouts_seconds:
+  compile_exact_variant: 180
+  benchmark_candidate_pass: 180
+correctness:
+  datatype: FP32
+  operator: SUM
+  rtol: 1.0e-5
+  atol: 1.0e-4
+notes:
+  - throttle_threshold_0_is_versioned_discovery_semantics
+  - final_cold_v2_is_not_modified

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
+import struct
 import subprocess
 from pathlib import Path
 from typing import Any, Iterable
@@ -16,9 +17,26 @@ GPU_TIME_TAGS = (
 )
 
 
-def run_nvbench(binary: Path, output_path: Path, sizes: Iterable[int]) -> subprocess.CompletedProcess[str]:
+def run_nvbench(
+    binary: Path,
+    output_path: Path,
+    sizes: Iterable[int],
+    *,
+    stopping_criterion: str | None = None,
+    target_samples: int | None = None,
+    no_batch: bool = False,
+    throttle_threshold: int | None = None,
+) -> subprocess.CompletedProcess[str]:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     command = [str(binary), "--jsonbin", str(output_path)]
+    if stopping_criterion is not None:
+        command.extend(["--stopping-criterion", stopping_criterion])
+    if target_samples is not None:
+        command.extend(["--target-samples", str(target_samples), "--min-samples", str(target_samples)])
+    if no_batch:
+        command.append("--no-batch")
+    if throttle_threshold is not None:
+        command.extend(["--throttle-threshold", str(throttle_threshold)])
     size_list = [str(size) for size in sizes]
     if size_list:
         command.extend(["--axis", f"N=[{','.join(size_list)}]"])
@@ -78,7 +96,7 @@ def _axis_n(state: dict[str, Any]) -> int | None:
             if not isinstance(axis, dict):
                 continue
             name = str(axis.get("name", axis.get("key", "")))
-            if name == "N":
+            if name == "N" or name.startswith("Elements"):
                 value = axis.get("value", axis.get("int64_value", axis.get("data")))
                 try:
                     return int(value)
@@ -157,3 +175,48 @@ def extract_measurements(document: dict[str, Any]) -> list[dict[str, Any]]:
         )
         seen.add(n)
     return sorted(measurements, key=lambda row: row["N"])
+
+
+def _summary_data(state: dict[str, Any], tag: str) -> dict[str, Any] | None:
+    summaries = state.get("summaries") or state.get("summary") or []
+    if not isinstance(summaries, list):
+        return None
+    for item in summaries:
+        if not isinstance(item, dict) or item.get("tag") != tag:
+            continue
+        data = item.get("data")
+        if not isinstance(data, list):
+            return None
+        result: dict[str, Any] = {}
+        for entry in data:
+            if isinstance(entry, dict) and "name" in entry:
+                result[str(entry["name"])] = entry.get("value")
+        return result
+    return None
+
+
+def extract_sample_records(document: dict[str, Any], manifest_path: Path) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    seen: set[int] = set()
+    for item in _walk(document):
+        if not isinstance(item, dict):
+            continue
+        n = _axis_n(item)
+        if n is None or n in seen:
+            continue
+        metadata = _summary_data(item, "nv/json/bin:nv/cold/sample_times")
+        if not metadata or "filename" not in metadata:
+            continue
+        relative = Path(str(metadata["filename"]).replace("\\", "/"))
+        sidecar = manifest_path.parent / relative
+        count = int(metadata.get("size", 0))
+        raw = sidecar.read_bytes()
+        expected_bytes = count * 4
+        if len(raw) != expected_bytes:
+            raise ValueError(
+                f"NVBench sidecar size mismatch for N={n}: expected {expected_bytes}, got {len(raw)}"
+            )
+        samples = list(struct.unpack(f"<{count}f", raw)) if count else []
+        records.append({"N": n, "samples": samples, "sidecar_path": sidecar})
+        seen.add(n)
+    return sorted(records, key=lambda row: row["N"])

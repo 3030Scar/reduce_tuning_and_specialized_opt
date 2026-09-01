@@ -13,10 +13,10 @@ struct CorrectnessResult {
   float observed{};
   double abs_error{};
   double rel_error{};
-  double atol{1.0e-3};
-  double rtol{1.0e-4};
+  double atol{1.0e-4};
+  double rtol{1.0e-5};
   bool pass{};
-  std::string tolerance_status{"P1_PENDING"};
+  std::string tolerance_status{"FP32_SUM_V1_FROZEN"};
 };
 
 inline std::vector<float> make_input(std::size_t n) {

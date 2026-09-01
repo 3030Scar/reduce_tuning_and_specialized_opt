@@ -1,0 +1,6 @@
+name: final_cold_v3_evidence_closure
+measurement: {samples_per_state: 100, mode: cold_no_batch, randomized_interleaved: true}
+rounds: {baseline_valid_rounds: 9, ambiguous_extension_total_valid_rounds: 15}
+environment: {thermal: adaptive_thermal_v2, guard: anchor_guard_v1}
+correctness: {semantics: Primary_FP32_SUM_V1, rtol: 1.0e-5, atol: 1.0e-4}
+scope: {new_policy_search_count: 0}

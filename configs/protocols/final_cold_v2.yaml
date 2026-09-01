@@ -1,0 +1,8 @@
+{
+  "name": "final_cold_v2",
+  "purpose": "P2 and later performance preconditioning",
+  "precondition": {"implementation": "CUB Default", "N": 67108864, "minimum_seconds": 60, "maximum_seconds": 180, "telemetry_hz_approx": 1, "bin_seconds": 10},
+  "ready_rule": {"pstate": "P0", "pstate_fraction_min": 0.9, "window_seconds": 30, "sm_clock_spread_mhz_max": 30, "memory_clock_spread_mhz_max": 50, "power_relative_spread_max": 0.03, "temperature_spread_c_max": 1.0},
+  "timing": "NVBench cold GPU no_batch",
+  "correctness": {"rtol": 1e-5, "atol": 1e-4}
+}
