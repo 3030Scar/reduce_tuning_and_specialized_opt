@@ -2,27 +2,91 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import statistics
 import subprocess
 from pathlib import Path
 from typing import Any, Iterable
 
 
-GPU_TIME_TAGS = (
+GPU_TIME_MEDIAN_TAGS = (
     "nv/cold/time/gpu/median",
-    "nv/cold/time/gpu/mean",
     "nv/time/gpu/median",
+)
+
+GPU_TIME_MEAN_TAGS = (
+    "nv/cold/time/gpu/mean",
     "nv/time/gpu/mean",
 )
 
 
-def run_nvbench(binary: Path, output_path: Path, sizes: Iterable[int]) -> subprocess.CompletedProcess[str]:
+def _build_child_env(binary: Path) -> dict[str, str]:
+    """Augment the child PATH so the Windows loader resolves all runtime deps.
+
+    ``nvbench.dll`` statically imports the versioned CUPTI runtime
+    (``cupti64_*.dll``), which lives under the CUDA toolkit's
+    ``extras/CUPTI/lib64`` — a directory that is not normally on PATH. If it is
+    missing the loader fails to load ``nvbench.dll`` and the process aborts with
+    ``STATUS_CONTROL_C_EXIT`` (0xC000013A). We therefore prepend, in order:
+    the executable's own directory, its ``bin/`` sidecar directory, the CUDA
+    ``bin``, and every CUDA ``extras/CUPTI/lib64`` we can find.
+    """
+    env = dict(os.environ)
+    extra: list[str] = []
+
+    exe_dir = binary.parent
+    bin_dir = exe_dir / "bin"
+    candidates = [exe_dir, bin_dir]
+
+    root = Path(r"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA")
+    if root.is_dir():
+        for cuda_version in sorted(root.iterdir(), reverse=True):
+            cuda_bin = cuda_version / "bin"
+            cupti_lib = cuda_version / "extras" / "CUPTI" / "lib64"
+            if cuda_bin.is_dir():
+                candidates.append(cuda_bin)
+            if cupti_lib.is_dir():
+                candidates.append(cupti_lib)
+
+    for path in candidates:
+        if path.is_dir():
+            extra.append(str(path))
+
+    if extra:
+        existing = env.get("PATH", "")
+        env["PATH"] = os.pathsep.join(extra) + os.pathsep + existing
+
+    return env
+
+
+def run_nvbench(
+    binary: Path,
+    output_path: Path,
+    sizes: Iterable[int],
+    *,
+    variant_axes: dict[str, int] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """Run one NVBench invocation with optional variant-axis narrowing.
+
+    ``variant_axes`` maps an axis name (TPB, IPT, VEC) to a single int64 value;
+    each becomes an ``--axis <name>=[<value>]`` argument so the benchmark's
+    50-instantiation grid is narrowed to that configuration.
+    """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     command = [str(binary), "--jsonbin", str(output_path)]
     size_list = [str(size) for size in sizes]
     if size_list:
         command.extend(["--axis", f"N=[{','.join(size_list)}]"])
-    return subprocess.run(command, capture_output=True, text=True, check=False)
+    if variant_axes:
+        for axis_name, axis_value in variant_axes.items():
+            command.extend(["--axis", f"{axis_name}=[{int(axis_value)}]"])
+    return subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=_build_child_env(binary),
+    )
 
 
 def _decode_jsonbin(path: Path) -> dict[str, Any]:
@@ -132,10 +196,13 @@ def extract_measurements(document: dict[str, Any]) -> list[dict[str, Any]]:
         if n is None or n in seen:
             continue
         summaries = _summary_map(item)
-        gpu_time = next((_number(summaries.get(tag)) for tag in GPU_TIME_TAGS if tag in summaries), None)
+        gpu_time = next((_number(summaries.get(tag)) for tag in GPU_TIME_MEDIAN_TAGS if tag in summaries), None)
+        gpu_time_mean = next(
+            (_number(summaries.get(tag)) for tag in GPU_TIME_MEAN_TAGS if tag in summaries), None
+        )
         if gpu_time is None:
             for tag, value in summaries.items():
-                if "time/gpu" in tag.lower():
+                if "time/gpu" in tag.lower() and "median" in tag.lower():
                     gpu_time = _number(value)
                     if gpu_time is not None:
                         break
@@ -151,6 +218,7 @@ def extract_measurements(document: dict[str, Any]) -> list[dict[str, Any]]:
             {
                 "N": n,
                 "median_gpu_time_s": gpu_time,
+                "mean_gpu_time_s": gpu_time_mean,
                 "sample_count": sample_count,
                 "status": "SUCCESS" if gpu_time is not None else "PARSED_NO_GPU_TIME",
             }

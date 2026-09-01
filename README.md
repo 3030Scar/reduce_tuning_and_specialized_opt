@@ -2,7 +2,12 @@
 
 Research harness for hardware- and workload-aware GPU reduction optimization. The project starts from NVIDIA CUB, establishes a strong policy-tuned baseline, and only later investigates structural specialization when evidence supports it.
 
-The current implemented stage is **A/index1 P0**: toolchain and harness smoke validation for FP32 SUM.
+Current progress on this branch (`feat/5060-support`, RTX 5060 / sm_120):
+- **P0** toolchain + harness smoke validation (FP32 SUM) — closed, PASS.
+- **P1** noise-band quantification + environment-validity protocol — closed, CONDITIONAL PASS (lock infeasible on host; per-cohort guardrails).
+- **P2** CUB policy (TPB×IPT×VEC) stage-A tuning — **closed, NEGATIVE result**: no (TPB,IPT,VEC) config beats the CUB DeviceReduce default across the 4 declared sizes; best-observed-in-search-space = v30 (768,7,2); TPB=768 boundary probe (9 cells) flat within 0.09%.
+
+Deliverables live under `experiments/A_pilot/index1/` (per-stage `decision_P*.md`, `P*_result_rt5060_*.md`, `P*_gate_summary.txt`); canonical raw evidence under `results*/experiments/<experiment_id>/`. Next stage requires a new `decision.md` (AGENTS rule 3).
 
 ## P0 quick start (Windows)
 

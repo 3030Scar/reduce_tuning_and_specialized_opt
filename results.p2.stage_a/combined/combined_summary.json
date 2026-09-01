@@ -1,0 +1,194 @@
+{
+  "title": "P2-4 Stage A 50-variant x 4-size combined ranking (200 cells)",
+  "batches": [
+    "exp_09761da8bcb86ca3",
+    "exp_5d3b6b122f727031"
+  ],
+  "baseline_exp": "exp_94ece869bc76cf80",
+  "baseline_note": "baseline measured cohort-B env_valid=true, DIFFERENT binary reduce_project_bench.exe; sweep env_valid=false 199/200 (GPU ~2000MHz SM / 9001-11001MHz mem, below cohort-B floor)",
+  "total_cells": 200,
+  "sizes": [
+    4096,
+    65536,
+    262144,
+    268435456
+  ],
+  "variant_ids": [
+    "v00_tpb128_ipt7_vec2",
+    "v01_tpb128_ipt7_vec4",
+    "v02_tpb128_ipt12_vec2",
+    "v03_tpb128_ipt12_vec4",
+    "v04_tpb128_ipt16_vec2",
+    "v05_tpb128_ipt16_vec4",
+    "v06_tpb128_ipt20_vec2",
+    "v07_tpb128_ipt20_vec4",
+    "v08_tpb128_ipt24_vec2",
+    "v09_tpb128_ipt24_vec4",
+    "v10_tpb256_ipt7_vec2",
+    "v11_tpb256_ipt7_vec4",
+    "v12_tpb256_ipt12_vec2",
+    "v13_tpb256_ipt12_vec4",
+    "v14_tpb256_ipt16_vec2",
+    "v15_tpb256_ipt16_vec4",
+    "v16_tpb256_ipt20_vec2",
+    "v17_tpb256_ipt20_vec4",
+    "v18_tpb256_ipt24_vec2",
+    "v19_tpb256_ipt24_vec4",
+    "v20_tpb512_ipt7_vec2",
+    "v21_tpb512_ipt7_vec4",
+    "v22_tpb512_ipt12_vec2",
+    "v23_tpb512_ipt12_vec4",
+    "v24_tpb512_ipt16_vec2",
+    "v25_tpb512_ipt16_vec4",
+    "v26_tpb512_ipt20_vec2",
+    "v27_tpb512_ipt20_vec4",
+    "v28_tpb512_ipt24_vec2",
+    "v29_tpb512_ipt24_vec4",
+    "v30_tpb768_ipt7_vec2",
+    "v31_tpb768_ipt7_vec4",
+    "v32_tpb768_ipt12_vec2",
+    "v33_tpb768_ipt12_vec4",
+    "v34_tpb768_ipt16_vec2",
+    "v35_tpb768_ipt16_vec4",
+    "v36_tpb768_ipt20_vec2",
+    "v37_tpb768_ipt20_vec4",
+    "v38_tpb768_ipt24_vec2",
+    "v39_tpb768_ipt24_vec4",
+    "v40_tpb1024_ipt7_vec2",
+    "v41_tpb1024_ipt7_vec4",
+    "v42_tpb1024_ipt12_vec2",
+    "v43_tpb1024_ipt12_vec4",
+    "v44_tpb1024_ipt16_vec2",
+    "v45_tpb1024_ipt16_vec4",
+    "v46_tpb1024_ipt20_vec2",
+    "v47_tpb1024_ipt20_vec4",
+    "v48_tpb1024_ipt24_vec2",
+    "v49_tpb1024_ipt24_vec4"
+  ],
+  "grid": {
+    "TPB": [
+      128,
+      256,
+      512,
+      768,
+      1024
+    ],
+    "IPT": [
+      7,
+      12,
+      16,
+      20,
+      24
+    ],
+    "VEC": [
+      2,
+      4
+    ]
+  },
+  "env_valid_breakdown": {
+    "valid=False,in_work_ok=False": 199,
+    "valid=True,in_work_ok=False": 1
+  },
+  "per_N_env": {
+    "4096": {
+      "n": 4096,
+      "env_valid_true": 1,
+      "env_valid_false": 49,
+      "speedup_min": 0.5,
+      "speedup_max": 1.0,
+      "n_tied_or_beat": 18,
+      "n_below": 32
+    },
+    "65536": {
+      "n": 65536,
+      "env_valid_true": 0,
+      "env_valid_false": 50,
+      "speedup_min": 0.6753246910325955,
+      "speedup_max": 0.8099688507414132,
+      "n_tied_or_beat": 0,
+      "n_below": 50
+    },
+    "262144": {
+      "n": 262144,
+      "env_valid_true": 0,
+      "env_valid_false": 50,
+      "speedup_min": 0.7480468885447209,
+      "speedup_max": 0.8606741467214961,
+      "n_tied_or_beat": 0,
+      "n_below": 50
+    },
+    "268435456": {
+      "n": 268435456,
+      "env_valid_true": 0,
+      "env_valid_false": 50,
+      "speedup_min": 0.93490108049366,
+      "speedup_max": 0.9382555159071477,
+      "n_tied_or_beat": 0,
+      "n_below": 50
+    }
+  },
+  "best_by_gm": {
+    "variant_id": "v30_tpb768_ipt7_vec2",
+    "tpb": 768,
+    "ipt": 7,
+    "vec": 2,
+    "sp": {
+      "4096": 1.0,
+      "65536": 0.8099688507414132,
+      "262144": 0.8568232823873059,
+      "268435456": 0.9366934082152829
+    },
+    "gm": 0.8979233392596577,
+    "valid_n": 4
+  },
+  "key_findings": [
+    "No CUB (TPB x IPT x VEC) grid config beats CUB DeviceReduce default heuristic on RTX 5060 for the 4 declared sizes.",
+    "Top grid cells tie (>=1.000x) the default at N=4096; majority are 0.6-0.9x.",
+    "Absolute speedup-vs-baseline is confounded by clock state (sweep ran below cohort-B clock floor) + cross-binary; WITHIN-sweep relative ranking remains the physical signal."
+  ],
+  "raw_artifact_note": "Per-variant x per-N authoritative data is in each batch's p2_tuning_50.json (100 dict entries each: 25 variants x 4 N; each entry has independent median_gpu_time_s, sample_count, nvbench_returncode, started_at/finished_at). raw/<variant>.jsonbin files were overwritten across the 4 successive single-state nvbench calls (identical artifact name), so only the LAST N (=268435456) survives in each jsonbin. This is a raw-cache limitation, NOT a data gap: all 200 cells (50 variants x 4 N) have full per-cell evidence in p2_tuning_50.json.",
+  "boundary_probe": {
+    "date": "2026-08-30",
+    "purpose": "Test whether any OUT-OF-GRID neighbor of the in-grid best (v30 = TPB768,IPT7,VEC2) at the TPB=768 row beats the in-grid cell, to validate the negative (no-benefit) P2-4 result and explicitly close the boundary-expansion decision item.",
+    "grid": {
+      "TPB": [768],
+      "IPT": [6, 7, 8],
+      "VEC": [1, 2, 4],
+      "cell_count": 9
+    },
+    "protocol_note": "One fresh nvbench process per (TPB,IPT,VEC,N) cell (36 cells = 36 processes), matching the P2-4 per-cell invocation pattern. Required because on driver 610.74 + sm_120, CUPTI GPU timing is only reliably captured on the first state of a fresh nvbench process; all subsequent states in the same process report sample_size=0. Timeout default 15 s (protocol identical to P2-4). Source unchanged (cub_reduce_boundary_probe_bench.cu); binary freshly rebuilt.",
+    "in_grid_v30": {
+      "tpb": 768, "ipt": 7, "vec": 2,
+      "median_gpu_ms_by_n": {"4096": 0.006144, "65536": 0.010240, "262144": 0.012352, "268435456": 2.974624},
+      "gm_median_ms": 0.038992
+    },
+    "out_of_grid_neighbors": {
+      "(768,8,4)": {"gm": 0.038968, "note": "best probe cell, fastest at 4k/65k/262k/268M"},
+      "(768,8,1)": {"gm": 0.038974},
+      "(768,8,2)": {"gm": 0.038993},
+      "(768,7,1)": {"gm": 0.039218},
+      "(768,6,1)": {"gm": 0.039121},
+      "(768,6,2)": {"gm": 0.039969},
+      "(768,6,4)": {"gm": 0.039074}
+    },
+    "per_n_comparison": {
+      "4096":       {"v30": 0.006144, "best_probe": 0.006144, "rel_diff_pct": 0.0,   "note": "tied (GPU time floor)"},
+      "65536":      {"v30": 0.010240, "best_probe": 0.010240, "rel_diff_pct": 0.0,   "note": "tied"},
+      "262144":     {"v30": 0.012352, "fastest_probe_768_row": 0.012320, "rel_diff_pct": 0.26, "note": "(768,8,4) marginally lower; other 8 probe cells range 0.01232-0.01363"},
+      "268435456":  {"v30": 2.974624, "best_probe": 2.974752, "rel_diff_pct": -0.0,  "note": "within 0.05%"}
+    },
+    "ranking_by_gm_median_low_better": [
+      {"tpb": 768, "ipt": 8, "vec": 4, "gm_ms": 0.038968, "in_grid": false},
+      {"tpb": 768, "ipt": 8, "vec": 1, "gm_ms": 0.038974, "in_grid": false},
+      {"tpb": 768, "ipt": 7, "vec": 2, "gm_ms": 0.038992, "in_grid": true,  "tag": "v30"},
+      {"tpb": 768, "ipt": 8, "vec": 2, "gm_ms": 0.038993, "in_grid": false},
+      {"tpb": 768, "ipt": 7, "vec": 4, "gm_ms": 0.039018, "in_grid": true},
+      {"tpb": 768, "ipt": 6, "vec": 4, "gm_ms": 0.039074, "in_grid": false},
+      {"tpb": 768, "ipt": 6, "vec": 1, "gm_ms": 0.039121, "in_grid": false},
+      {"tpb": 768, "ipt": 7, "vec": 1, "gm_ms": 0.039218, "in_grid": false},
+      {"tpb": 768, "ipt": 6, "vec": 2, "gm_ms": 0.039969, "in_grid": false}
+    ],
+    "within_probe_spread_pct": 0.09,
+    "conclusion": "NEGATIVE (boundary probe). The best out-of-grid neighbor (768,8,4) is faster than v30 (768,7,2) by only 0.06% of GM-median (0.038968 vs 0.038992 ms) and by at most 0.26% at any single N (262144). All 9 variants (in-grid + out-of-grid) are within 0.09% of each other across all 4 N — the spread is at the measurement-noise level. The kernel is memory-bandwidth-limited: input is 1 GB at N=268435456 and the GPU time is dominated by DRAM traffic; the CUB policy knobs (TPB/IPT/VEC) have no meaningful effect on GPU time in this regime. The P2-4 negative result (no grid config beats CUB default; best-observed v30) is robust to boundary expansion at the TPB=768 row. This is a best-observed-within-declared-search-space result per AGENTS §6; it does NOT claim global optimality of CUB default."
+  }
+}

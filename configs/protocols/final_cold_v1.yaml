@@ -9,9 +9,27 @@
   "independent_rounds": 9,
   "randomized_order": true,
   "interleaved_paired_design": true,
-  "preconditioning_duration_seconds": "P1_PENDING",
-  "preconditioning_stability_rule": "P1_PENDING",
-  "environment_validity_rule": "P1_PENDING",
-  "fp32_rtol": "P1_PENDING",
-  "fp32_atol": "P1_PENDING"
+  "preconditioning_duration_seconds": 5,
+  "preconditioning_stability_rule": "3 consecutive samples at 1s interval with temperature.gpu delta <= 2C, max_wait=120s",
+  "environment_validity_rule": {
+    "max_temperature_gpu_c": 80,
+    "throttle_allowed": [
+      "0x0000000000000000",
+      "0x0000000000000004"
+    ],
+    "cohort_rule": "single-cohort per experiment; A (pstate=P0, sm~2610-2700) OR B (pstate=P2, sm~2017); MUST NOT mix A/B within one tuning run",
+    "pstate_baseline": "P0",
+    "pstate_rule": "lock to first-round pstate for this experiment; within-experiment A->B drift is invalid",
+    "sm_clock_p0_range_mhz": [2610, 2700],
+    "sm_clock_p2_range_mhz": [2017, 225],
+    "sm_clock_rule": "primary signal; must match declared pstate; reject >5% out-of-range deviation",
+    "memory_clock_p0_baseline_mhz": 12001,
+    "memory_clock_p2_baseline_mhz": 11001,
+    "memory_clock_rule": "secondary signal; consistent with declared pstate; reject >5% out-of-range deviation",
+    "lock_infeasible_on_host": true,
+    "lock_note": "nvidia-smi -lgc/-lmc: 'permission denied' on RTX 5060 Laptop (persistence_mode=N/A, isAdmin=False). P2 must use per-cohort guard, not a locked-single-regime."
+  },
+  "fp32_rtol": 1e-4,
+  "fp32_atol": 1e-3,
+  "p1_backfill_source": "experiments/A_pilot/index1/P1_result_rt5060_20260830.md (exp_94ece869bc76cf80)"
 }

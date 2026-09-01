@@ -1,0 +1,21 @@
+{
+  "name": "p2_tuning_v1",
+  "inherits": "final_cold_v1",
+  "measurement_engine": "NVBench",
+  "timing": "GPU",
+  "cache_state": "cold",
+  "no_batch": true,
+  "stopping_criterion": "sample-count",
+  "samples_per_state_per_round": 100,
+  "independent_rounds": 1,
+  "randomized_order": false,
+  "interleaved_paired_design": false,
+  "preconditioning_duration_seconds": 5,
+  "sizes": [4096, 65536, 262144, 268435456],
+  "variant_source": "p2_variants.yaml",
+  "variant_count": 50,
+  "correctness_input": "random_mt19937_seed_0x12345678",
+  "fp32_rtol": 5e-05,
+  "baseline_ref": "exp_94ece869bc76cf80",
+  "notes": "P2-4 Stage A tuning protocol (decision_P2.md section 9.4). 1 NVBench round per (variant, N); NVBench internally samples. Fixed variant order for resumability. 262144 retained per P2-3 backfill (guard=10%, 4 refsuted hypotheses); 268435456 retained in frozen P1 grid. fp32_rtol=5e-5 per decision section 5.3 (P2-5 deferred verification)."
+}
