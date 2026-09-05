@@ -1,0 +1,481 @@
+{
+  "binary_provenance": {
+    "binary_reuse_count": 2,
+    "build_wall_time": 0.0,
+    "default_binary": {
+      "path": "build/windows-sm89-release/reduce_project_bench.exe",
+      "resolved_policy": "CUB_Default native path; no project-side policy override",
+      "sha256": "1405b4fa5a2956b57ad1c1318d644a0c508259f88828ff6c15d7f38bbad3688e"
+    },
+    "exact_rebuild_count": 0,
+    "records": [
+      {
+        "candidate": {
+          "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "multi_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 8,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 1
+          },
+          "origin": "C1_inherited_fixed_policy",
+          "policy_id": "05e630b314979d1d78699b2bab9eb5f34662b06ecd2fb639306a6a440f912a56",
+          "single_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 8,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 1
+          }
+        },
+        "kind": "B3_materialized_exact_binary",
+        "name": "Fast_Track_Strong_CUB",
+        "reused_by": "C2",
+        "roles": [
+          "Fast-Track Strong CUB",
+          "Extended medium regime best"
+        ],
+        "sha256": "6067493caf16d0549aab5d8820c4228855410699e5e5654e037102e832858bc8",
+        "source_artifact": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000/working/binaries/05e630b314979d1d.exe",
+        "status": "PASS"
+      },
+      {
+        "candidate": {
+          "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg__single.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg",
+          "multi_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 8,
+            "load": "LOAD_LDG",
+            "tpb": 512,
+            "vec": 2
+          },
+          "origin": "B/index3_E1_full_observed_oracle",
+          "policy_id": "59bfb75bbb5adcb4e2f4dde0d197c18bb5d55c241e8f37e044e68eb78cfbf489",
+          "single_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 8,
+            "load": "LOAD_LDG",
+            "tpb": 512,
+            "vec": 2
+          }
+        },
+        "kind": "exact_failed_attempt_binary_reuse",
+        "name": "FullObservedOracle_2p20",
+        "provenance_checks": [
+          "exact serialized policy",
+          "source and materialized binary SHA-256",
+          "same pinned CCCL",
+          "same project benchmark source",
+          "same build directory"
+        ],
+        "reused_by": "C2",
+        "sha256": "baf19e43cc4d147b619a58501142217ac9b04fac26d8d6dbc2925f69670acdb0",
+        "source_artifact": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000/working/binaries/59bfb75bbb5adcb4.exe",
+        "source_experiment": "results/experiments/exp_b1e903c028bdf21d",
+        "status": "PASS"
+      }
+    ]
+  },
+  "blockers": [],
+  "canonical_paths": {
+    "b2_parent": "results/experiments/exp_3ddcd44ce15a0dc7",
+    "b3_parent": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000",
+    "c1_parent": "results/experiments/exp_5c14c62bf38fd6e0",
+    "experiment": "results/experiments/exp_15b9c493f331effa"
+  },
+  "correctness": {
+    "basis": "all target NVBench states completed benchmark post-timed-region validation",
+    "unresolved_failures": 0
+  },
+  "cost": {
+    "measurement_wall_time": 671.5940000000119,
+    "total_wall_time": 674.375
+  },
+  "environment_validity": {
+    "guard_source": "results/experiments/exp_5c14c62bf38fd6e0/raw/guard_calibration/guard_calibration.json",
+    "guard_status": "PASS",
+    "invalid_round_blockers": [],
+    "required_initial_rounds": 5,
+    "valid_rounds": 9
+  },
+  "gate_outcome": "ORACLE_CONFLICT_UNRESOLVED",
+  "historical_evidence": {
+    "c1_fixed_policy_labels": [
+      "multi.ipt_10.tpb_448.vec_2.warp_reductions.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+      "multi.ipt_12.tpb_896.vec_4.warp_reductions.load_default__single.ipt_12.tpb_896.vec_4.warp_reductions.load_default",
+      "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+      "multi.ipt_20.tpb_192.vec_2.warp_reductions.load_default__single.ipt_20.tpb_192.vec_2.warp_reductions.load_default",
+      "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+      "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default"
+    ],
+    "c1_fixed_policy_omitted_oracle": true,
+    "historical_cross_protocol_caution": "B/index2 discovery and B/index3 selection-grade protocols differ; basis-point differences are not stable claims",
+    "oracle_policy": {
+      "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg__single.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg",
+      "multi_tile": {
+        "algorithm": "WARP_REDUCTIONS",
+        "ipt": 8,
+        "load": "LOAD_LDG",
+        "tpb": 512,
+        "vec": 2
+      },
+      "origin": "B/index3_E1_full_observed_oracle",
+      "policy_id": "59bfb75bbb5adcb4e2f4dde0d197c18bb5d55c241e8f37e044e68eb78cfbf489",
+      "single_tile": {
+        "algorithm": "WARP_REDUCTIONS",
+        "ipt": 8,
+        "load": "LOAD_LDG",
+        "tpb": 512,
+        "vec": 2
+      }
+    },
+    "oracle_speedup": 1.0333333454599296,
+    "source": {
+      "experiment": "exp_b1e903c028bdf21d_attempt_20260831T170000",
+      "protocol": "tuning_entropy_v3",
+      "raw_manifest": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000/raw/E1/segment_01/attempt_01/candidates/59bfb75bbb5adcb4/result.jsonbin",
+      "round_or_phase": "E1"
+    }
+  },
+  "gate_analysis": {
+    "historical_oracle_speedup": 1.0333333454599296,
+    "historical_vs_same_protocol_delta": -0.020656303121036706,
+    "same_protocol_oracle_speedup": 1.0126770423388929
+  },
+  "per_n": {
+    "1048576": {
+      "N": 1048576,
+      "default_time": 3.1444275203107975e-05,
+      "fast_track_class": "AMBG",
+      "fast_track_speedup": 0.9984672816314066,
+      "oracle_candidate_class": "AMBG",
+      "oracle_candidate_speedup": 1.0126770423388929,
+      "per_round_speedups": {
+        "fast_track": [
+          1.000520827843897,
+          1.0,
+          1.0333333372807931,
+          0.982358885062145,
+          0.9094669267949747,
+          1.0,
+          1.0333333372807931,
+          1.0333333372807931,
+          1.0
+        ],
+        "oracle_candidate": [
+          1.000520827843897,
+          0.9677419317869783,
+          1.0020201806770959,
+          1.0151041851087053,
+          0.997479865281093,
+          1.0333333372807931,
+          1.0333333372807931,
+          1.0333333372807931,
+          1.0333333372807931
+        ]
+      },
+      "states": {
+        "CUB_Default": {
+          "per_round_speedups": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "round_times_s": [
+            3.073599873459898e-05,
+            3.071999890380539e-05,
+            3.174399898853153e-05,
+            3.118399945378769e-05,
+            3.166399983456358e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05
+          ],
+          "speedup": 1.0,
+          "time_s": 3.1444275203107975e-05
+        },
+        "Fast_Track_Strong_CUB": {
+          "noise_aware": {
+            "aa_envelope": [
+              1.0013464725524963,
+              1.0162933454900538
+            ],
+            "aa_envelope_basis": "C1_per_N_AAEnvelope",
+            "bootstrap_log_mean_interval_95": [
+              -0.029850811151861733,
+              0.01833227974842974
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.970590324000131,
+              1.0185013475412763
+            ],
+            "class": "AMBG",
+            "geometric_mean_ratio": 0.9984672816314066,
+            "max_ratio": 1.0333333372807931,
+            "median_ratio": 1.0,
+            "min_ratio": 0.9094669267949747,
+            "round_to_round_log_stdev": 0.039570785405787366,
+            "worst_absolute_deviation_from_1": 0.09053307320502535
+          },
+          "per_round_speedups": [
+            1.000520827843897,
+            1.0,
+            1.0333333372807931,
+            0.982358885062145,
+            0.9094669267949747,
+            1.0,
+            1.0333333372807931,
+            1.0333333372807931,
+            1.0
+          ],
+          "round_times_s": [
+            3.071999890380539e-05,
+            3.071999890380539e-05,
+            3.071999890380539e-05,
+            3.174399898853153e-05,
+            3.481599924270995e-05,
+            3.174399898853153e-05,
+            3.071999890380539e-05,
+            3.071999890380539e-05,
+            3.174399898853153e-05
+          ],
+          "speedup": 0.9984672816314066,
+          "time_s": 3.149254440439032e-05
+        },
+        "FullObservedOracle_2p20": {
+          "noise_aware": {
+            "aa_envelope": [
+              1.0013464725524963,
+              1.0162933454900538
+            ],
+            "aa_envelope_basis": "C1_per_N_AAEnvelope",
+            "bootstrap_log_mean_interval_95": [
+              -0.0023149069427012645,
+              0.025503198500199185
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.9976877703880531,
+              1.0258311873864543
+            ],
+            "class": "AMBG",
+            "geometric_mean_ratio": 1.0126770423388929,
+            "max_ratio": 1.0333333372807931,
+            "median_ratio": 1.0151041851087053,
+            "min_ratio": 0.9677419317869783,
+            "round_to_round_log_stdev": 0.022866653777206977,
+            "worst_absolute_deviation_from_1": 0.03333333728079313
+          },
+          "per_round_speedups": [
+            1.000520827843897,
+            0.9677419317869783,
+            1.0020201806770959,
+            1.0151041851087053,
+            0.997479865281093,
+            1.0333333372807931,
+            1.0333333372807931,
+            1.0333333372807931,
+            1.0333333372807931
+          ],
+          "round_times_s": [
+            3.071999890380539e-05,
+            3.174399898853153e-05,
+            3.167999966535717e-05,
+            3.071999890380539e-05,
+            3.174399898853153e-05,
+            3.071999890380539e-05,
+            3.071999890380539e-05,
+            3.071999890380539e-05,
+            3.071999890380539e-05
+          ],
+          "speedup": 1.0126770423388929,
+          "time_s": 3.105064486352318e-05
+        }
+      },
+      "valid_rounds": 9
+    },
+    "1048577": {
+      "N": 1048577,
+      "default_time": 3.2170160574433096e-05,
+      "fast_track_class": "AMBG",
+      "fast_track_speedup": 0.999851103397128,
+      "oracle_candidate_class": "AMBG",
+      "oracle_candidate_speedup": 0.999851103397128,
+      "per_round_speedups": {
+        "fast_track": [
+          1.0,
+          1.0,
+          1.0,
+          0.998660728424065,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oracle_candidate": [
+          1.0,
+          1.0,
+          1.0,
+          0.998660728424065,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "states": {
+        "CUB_Default": {
+          "per_round_speedups": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "round_times_s": [
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.579199983505532e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05
+          ],
+          "speedup": 1.0,
+          "time_s": 3.2170160574433096e-05
+        },
+        "Fast_Track_Strong_CUB": {
+          "noise_aware": {
+            "aa_envelope": [
+              1.0001121423211008,
+              1.0016651760213868
+            ],
+            "aa_envelope_basis": "C1_global_AAEnvelope_for_non_core_control",
+            "bootstrap_log_mean_interval_95": [
+              -0.000446723067214894,
+              0.0
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.999553376698678,
+              1.0
+            ],
+            "class": "AMBG",
+            "geometric_mean_ratio": 0.999851103397128,
+            "max_ratio": 1.0,
+            "median_ratio": 1.0,
+            "min_ratio": 0.998660728424065,
+            "round_to_round_log_stdev": 0.000446723067214894,
+            "worst_absolute_deviation_from_1": 0.0013392715759350526
+          },
+          "per_round_speedups": [
+            1.0,
+            1.0,
+            1.0,
+            0.998660728424065,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "round_times_s": [
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.583999932743609e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05
+          ],
+          "speedup": 0.999851103397128,
+          "time_s": 3.2174951315381526e-05
+        },
+        "FullObservedOracle_2p20": {
+          "noise_aware": {
+            "aa_envelope": [
+              1.0001121423211008,
+              1.0016651760213868
+            ],
+            "aa_envelope_basis": "C1_global_AAEnvelope_for_non_core_control",
+            "bootstrap_log_mean_interval_95": [
+              -0.000446723067214894,
+              0.0
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.999553376698678,
+              1.0
+            ],
+            "class": "AMBG",
+            "geometric_mean_ratio": 0.999851103397128,
+            "max_ratio": 1.0,
+            "median_ratio": 1.0,
+            "min_ratio": 0.998660728424065,
+            "round_to_round_log_stdev": 0.000446723067214894,
+            "worst_absolute_deviation_from_1": 0.0013392715759350526
+          },
+          "per_round_speedups": [
+            1.0,
+            1.0,
+            1.0,
+            0.998660728424065,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "round_times_s": [
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.583999932743609e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05,
+            3.174399898853153e-05
+          ],
+          "speedup": 0.999851103397128,
+          "time_s": 3.2174951315381526e-05
+        }
+      },
+      "valid_rounds": 9
+    }
+  },
+  "protocol": {
+    "name": "c2_same_protocol_oracle_gate_v1",
+    "policies": [
+      "CUB_Default",
+      "Fast_Track_Strong_CUB",
+      "FullObservedOracle_2p20"
+    ],
+    "requested_rounds": {
+      "initial": 5,
+      "maximum": 9
+    },
+    "samples_per_state": 100,
+    "valid_rounds": 9,
+    "workloads": [
+      1048576,
+      1048577
+    ]
+  },
+  "status": "PASS"
+}

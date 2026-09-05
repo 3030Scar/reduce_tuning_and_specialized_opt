@@ -1,0 +1,953 @@
+{
+  "alignment_fallback": {
+    "executed": false,
+    "summary": "skipped because actionable profiling candidates were available"
+  },
+  "blockers": [],
+  "canonical_paths": {
+    "b2_parent": "results/experiments/exp_3ddcd44ce15a0dc7",
+    "b3_parent": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000",
+    "core_oracle": "results/experiments/exp_5c14c62bf38fd6e0/analysis/core_full_observed_oracle.json",
+    "diagnostic_matrix": "results/experiments/exp_5c14c62bf38fd6e0/analysis/diagnostic_full_matrix.json",
+    "experiment": "results/experiments/exp_5c14c62bf38fd6e0"
+  },
+  "core_oracle": {
+    "cross_protocol_caution": "B/index2 discovery and B/index3 selection-grade protocols differ; basis-point differences are not stable claims",
+    "eligible_evidence_records": 13926,
+    "interpretation": "diagnostic discovery evidence only; not a deployable baseline",
+    "largest_oracle_gap": {
+      "N": 1024,
+      "default_speedup": 1.0,
+      "fast_track_speedup": 1.1603972255805246,
+      "full_observed_oracle_speedup": 1.2499999715782895,
+      "official_leader_speedup": 1.1603972255805246,
+      "oracle_gap_vs_fast_track": 0.08960274599776485,
+      "oracle_policy": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg__single.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg",
+      "oracle_source": "B/index3/E1"
+    },
+    "name": "FullObservedOracle",
+    "per_n": {
+      "1024": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.1603972255805246,
+        "full_observed_oracle_speedup": 1.2499999715782895,
+        "official_leader_speedup": 1.1603972255805246,
+        "oracle_gap_vs_fast_track": 0.08960274599776485,
+        "oracle_policy": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg__single.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg",
+        "oracle_source": "B/index3/E1"
+      },
+      "1048576": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 0.9901286834796816,
+        "full_observed_oracle_speedup": 1.0333333454599296,
+        "official_leader_speedup": 0.9740098448968346,
+        "oracle_gap_vs_fast_track": 0.04320466198024797,
+        "oracle_policy": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg__single.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg",
+        "oracle_source": "B/index3/E1"
+      },
+      "16384": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0,
+        "full_observed_oracle_speedup": 1.0,
+        "official_leader_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "oracle_policy": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+        "oracle_source": "B/index3/selection_final_v1"
+      },
+      "16777216": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0009224737571216,
+        "full_observed_oracle_speedup": 1.0139665058801937,
+        "official_leader_speedup": 1.0009224737571216,
+        "oracle_gap_vs_fast_track": 0.013044032123072036,
+        "oracle_policy": "ipt_15.tpb_832.ipv_1",
+        "oracle_source": "B/index2/pass1"
+      },
+      "256": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0,
+        "full_observed_oracle_speedup": 1.0,
+        "official_leader_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "oracle_policy": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg__single.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg",
+        "oracle_source": "B/index3/E1"
+      },
+      "262144": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0,
+        "full_observed_oracle_speedup": 1.0,
+        "official_leader_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "oracle_policy": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+        "oracle_source": "B/index3/selection_final_v1"
+      },
+      "268435456": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 0.9786830239520082,
+        "full_observed_oracle_speedup": 1.0320815156888605,
+        "official_leader_speedup": 1.0023516079535921,
+        "oracle_gap_vs_fast_track": 0.053398491736852294,
+        "oracle_policy": "ipt_12.tpb_896.ipv_2",
+        "oracle_source": "B/index2/pass1"
+      },
+      "4096": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0,
+        "full_observed_oracle_speedup": 1.0,
+        "official_leader_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "oracle_policy": "multi.ipt_9.tpb_800.vec_1.warp_reductions.load_default__single.ipt_9.tpb_800.vec_1.warp_reductions.load_default",
+        "oracle_source": "B/index3/E1"
+      },
+      "4194304": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0034246725153273,
+        "full_observed_oracle_speedup": 1.015450840390943,
+        "official_leader_speedup": 0.9932545806255499,
+        "oracle_gap_vs_fast_track": 0.012026167875615723,
+        "oracle_policy": "ipt_23.tpb_800.ipv_2",
+        "oracle_source": "B/index2/pass1"
+      },
+      "65536": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 1.0,
+        "full_observed_oracle_speedup": 1.0,
+        "official_leader_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "oracle_policy": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_default__single.ipt_9.tpb_800.vec_4.warp_reductions.load_default",
+        "oracle_source": "B/index3/E1"
+      },
+      "67108864": {
+        "default_speedup": 1.0,
+        "fast_track_speedup": 0.9988415122579305,
+        "full_observed_oracle_speedup": 1.0034965301822505,
+        "official_leader_speedup": 1.0001405731967241,
+        "oracle_gap_vs_fast_track": 0.004655017924319993,
+        "oracle_policy": "ipt_15.tpb_832.ipv_1",
+        "oracle_source": "B/index2/pass1"
+      }
+    }
+  },
+  "correctness": {
+    "basis": "all NVBench states completed with benchmark post-timed-region validation",
+    "unresolved_failures": 0
+  },
+  "cost": {
+    "binary_reuse_count": 7,
+    "build_wall_time": 0.0,
+    "exact_rebuild_count": 0,
+    "measurement_wall_time": 0.01600000000325963,
+    "total_wall_time": 2.4690000000118744
+  },
+  "diagnostic": {
+    "classifications": {
+      "ALREADY_GOOD_OR_LOW_PRIORITY": [
+        4096,
+        16384,
+        65536,
+        262144,
+        16777216,
+        67108864,
+        268435456,
+        65537,
+        1048577,
+        268435455,
+        268435457,
+        512,
+        2048,
+        33554432,
+        134217728
+      ],
+      "POLICY_SENSITIVE": [
+        256,
+        1024,
+        4194304,
+        65535,
+        1048575,
+        16777215,
+        16777217,
+        4095,
+        4097,
+        8192
+      ],
+      "TUNING_RESISTANT_CANDIDATE": [
+        1048576
+      ]
+    },
+    "per_n_summary": {
+      "1024": {
+        "N": 1024,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": true,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0626585744261134,
+          "Official_leader": 1.1447142566743111
+        },
+        "cub_default_time_s": 5.440811867995328e-06,
+        "diagnostic_oracle_policy": "Official_leader",
+        "diagnostic_oracle_speedup": 1.1447142566743111,
+        "fast_track_regression_vs_default": -0.06265857442611344,
+        "fast_track_speedup": 1.0626585744261134,
+        "logical_bandwidth_gbps": 0.7528288239654158,
+        "official_speedup": 1.1447142566743111,
+        "oracle_gap_vs_fast_track": 0.0820556822481977,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "1048575": {
+        "N": 1048575,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9917503632700383,
+          "Official_leader": 1.0251514317720132
+        },
+        "cub_default_time_s": 3.481599924270995e-05,
+        "diagnostic_oracle_policy": "Official_small_best",
+        "diagnostic_oracle_speedup": 1.0625000069388941,
+        "fast_track_regression_vs_default": 0.008249636729961707,
+        "fast_track_speedup": 0.9917503632700383,
+        "logical_bandwidth_gbps": 120.47047596596659,
+        "official_speedup": 1.0251514317720132,
+        "oracle_gap_vs_fast_track": 0.07074964366885583,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "1048576": {
+        "N": 1048576,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": true
+        },
+        "classification": "TUNING_RESISTANT_CANDIDATE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9780482762636704,
+          "Official_leader": 0.9837745132050482
+        },
+        "cub_default_time_s": 3.121319428054073e-05,
+        "diagnostic_oracle_policy": "CUB_Default",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.021951723736329587,
+        "fast_track_speedup": 0.9780482762636704,
+        "logical_bandwidth_gbps": 134.37599376411336,
+        "official_speedup": 0.9837745132050482,
+        "oracle_gap_vs_fast_track": 0.021951723736329587,
+        "stable_fast_track_regression": true,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "1048577": {
+        "N": 1048577,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0,
+          "Official_leader": 1.010639097592202
+        },
+        "cub_default_time_s": 3.208172649173729e-05,
+        "diagnostic_oracle_policy": "Official_medium_best",
+        "diagnostic_oracle_speedup": 1.010639097592202,
+        "fast_track_regression_vs_default": 0.0,
+        "fast_track_speedup": 1.0,
+        "logical_bandwidth_gbps": 130.73822573358862,
+        "official_speedup": 1.010639097592202,
+        "oracle_gap_vs_fast_track": 0.01063909759220194,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "134217728": {
+        "N": 134217728,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9557582217687827,
+          "Official_leader": 1.00037990056886
+        },
+        "cub_default_time_s": 0.00224699726731751,
+        "diagnostic_oracle_policy": "Official_large_best",
+        "diagnostic_oracle_speedup": 1.0003799352130407,
+        "fast_track_regression_vs_default": 0.04424177823121733,
+        "fast_track_speedup": 0.9557582217687827,
+        "logical_bandwidth_gbps": 238.92815528027876,
+        "official_speedup": 1.00037990056886,
+        "oracle_gap_vs_fast_track": 0.04462171344425803,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "16384": {
+        "N": 16384,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 7.835366027307907e-06,
+        "diagnostic_oracle_policy": "Official_medium_best",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.0,
+        "fast_track_speedup": 1.0,
+        "logical_bandwidth_gbps": 8.364127441091224,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "16777215": {
+        "N": 16777215,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9998846230487191,
+          "Official_leader": 0.9562454954168683
+        },
+        "cub_default_time_s": 0.0003883181660580385,
+        "diagnostic_oracle_policy": "Official_medium_best",
+        "diagnostic_oracle_speedup": 1.045635904002692,
+        "fast_track_regression_vs_default": 0.00011537695128094327,
+        "fast_track_speedup": 0.9998846230487191,
+        "logical_bandwidth_gbps": 172.81926488592305,
+        "official_speedup": 0.9562454954168683,
+        "oracle_gap_vs_fast_track": 0.04575128095397285,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "16777216": {
+        "N": 16777216,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9561631802701454,
+          "Official_leader": 0.9999139183953102
+        },
+        "cub_default_time_s": 0.0003713383765044995,
+        "diagnostic_oracle_policy": "Official_small_best",
+        "diagnostic_oracle_speedup": 1.0008338193753459,
+        "fast_track_regression_vs_default": 0.04383681972985465,
+        "fast_track_speedup": 0.9561631802701454,
+        "logical_bandwidth_gbps": 180.72159584396428,
+        "official_speedup": 0.9999139183953102,
+        "oracle_gap_vs_fast_track": 0.04467063910520053,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "16777217": {
+        "N": 16777217,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9563509865635944,
+          "Official_leader": 0.955476817109773
+        },
+        "cub_default_time_s": 0.00038903002755473113,
+        "diagnostic_oracle_policy": "Official_medium_best",
+        "diagnostic_oracle_speedup": 1.0456306009339864,
+        "fast_track_regression_vs_default": 0.04364901343640559,
+        "fast_track_speedup": 0.9563509865635944,
+        "logical_bandwidth_gbps": 172.50305438327308,
+        "official_speedup": 0.955476817109773,
+        "oracle_gap_vs_fast_track": 0.089279614370392,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "2048": {
+        "N": 2048,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.1292432458013395,
+          "Official_leader": 1.1292432458013395
+        },
+        "cub_default_time_s": 5.781725383364594e-06,
+        "diagnostic_oracle_policy": "Official_large_best",
+        "diagnostic_oracle_speedup": 1.1388135609833767,
+        "fast_track_regression_vs_default": -0.1292432458013395,
+        "fast_track_speedup": 1.1292432458013395,
+        "logical_bandwidth_gbps": 1.4168780868718434,
+        "official_speedup": 1.1292432458013395,
+        "oracle_gap_vs_fast_track": 0.009570315182037215,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "256": {
+        "N": 256,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 4.7529869015541805e-06,
+        "diagnostic_oracle_policy": "Extended_large_best",
+        "diagnostic_oracle_speedup": 1.077217352988952,
+        "fast_track_regression_vs_default": 0.0,
+        "fast_track_speedup": 1.0,
+        "logical_bandwidth_gbps": 0.2154434719071416,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.07721735298895194,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "262144": {
+        "N": 262144,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9772648238296375,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 1.3986201221367696e-05,
+        "diagnostic_oracle_policy": "Official_leader",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.02273517617036247,
+        "fast_track_speedup": 0.9772648238296375,
+        "logical_bandwidth_gbps": 74.97218032284687,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.02273517617036247,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "268435455": {
+        "N": 268435455,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0242299460850652,
+          "Official_leader": 1.0288684154988617
+        },
+        "cub_default_time_s": 0.0045166274848572035,
+        "diagnostic_oracle_policy": "Official_leader",
+        "diagnostic_oracle_speedup": 1.0288684154988617,
+        "fast_track_regression_vs_default": -0.024229946085065235,
+        "fast_track_speedup": 1.0242299460850652,
+        "logical_bandwidth_gbps": 237.73087853711874,
+        "official_speedup": 1.0288684154988617,
+        "oracle_gap_vs_fast_track": 0.00463846941379642,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "268435456": {
+        "N": 268435456,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9974845196669923,
+          "Official_leader": 0.9930769772669373
+        },
+        "cub_default_time_s": 0.0043960258608441915,
+        "diagnostic_oracle_policy": "CUB_Default",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.002515480333007747,
+        "fast_track_speedup": 0.9974845196669923,
+        "logical_bandwidth_gbps": 244.25284518089794,
+        "official_speedup": 0.9930769772669373,
+        "oracle_gap_vs_fast_track": 0.002515480333007747,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "268435457": {
+        "N": 268435457,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0031805995210255,
+          "Official_leader": 0.9997410531992507
+        },
+        "cub_default_time_s": 0.004406759672695613,
+        "diagnostic_oracle_policy": "Fast_Track_Strong_CUB",
+        "diagnostic_oracle_speedup": 1.0031805995210255,
+        "fast_track_regression_vs_default": -0.003180599521025451,
+        "fast_track_speedup": 1.0031805995210255,
+        "logical_bandwidth_gbps": 243.65790461706584,
+        "official_speedup": 0.9997410531992507,
+        "oracle_gap_vs_fast_track": 0.0,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "33554432": {
+        "N": 33554432,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.001067225403556,
+          "Official_leader": 1.0016016924846605
+        },
+        "cub_default_time_s": 0.000640341131676878,
+        "diagnostic_oracle_policy": "Official_leader",
+        "diagnostic_oracle_speedup": 1.0016016924846605,
+        "fast_track_regression_vs_default": -0.0010672254035559714,
+        "fast_track_speedup": 1.001067225403556,
+        "logical_bandwidth_gbps": 209.60347752223964,
+        "official_speedup": 1.0016016924846605,
+        "oracle_gap_vs_fast_track": 0.0005344670811044949,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "4095": {
+        "N": 4095,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9410360242376513,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 5.781725383364594e-06,
+        "diagnostic_oracle_policy": "Official_small_best",
+        "diagnostic_oracle_speedup": 1.1292432458013395,
+        "fast_track_regression_vs_default": 0.058963975762348686,
+        "fast_track_speedup": 0.9410360242376513,
+        "logical_bandwidth_gbps": 2.833064338740331,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.1882072215636882,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "4096": {
+        "N": 4096,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.928317759851624,
+          "Official_leader": 0.928317759851624
+        },
+        "cub_default_time_s": 4.7529869015541805e-06,
+        "diagnostic_oracle_policy": "CUB_Default",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.07168224014837599,
+        "fast_track_speedup": 0.928317759851624,
+        "logical_bandwidth_gbps": 3.4470955505142657,
+        "official_speedup": 0.928317759851624,
+        "oracle_gap_vs_fast_track": 0.07168224014837599,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "4097": {
+        "N": 4097,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 7.835366027307907e-06,
+        "diagnostic_oracle_policy": "Extended_large_best",
+        "diagnostic_oracle_speedup": 1.6463732143489302,
+        "fast_track_regression_vs_default": 0.0,
+        "fast_track_speedup": 1.0,
+        "logical_bandwidth_gbps": 2.0915423660980683,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.6463732143489302,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "4194304": {
+        "N": 4194304,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0033557183259307,
+          "Official_leader": 1.0033557183259307
+        },
+        "cub_default_time_s": 0.00010665783214712399,
+        "diagnostic_oracle_policy": "Official_medium_best",
+        "diagnostic_oracle_speedup": 1.0485826842091963,
+        "fast_track_regression_vs_default": -0.0033557183259307344,
+        "fast_track_speedup": 1.0033557183259307,
+        "logical_bandwidth_gbps": 157.29942810817192,
+        "official_speedup": 1.0033557183259307,
+        "oracle_gap_vs_fast_track": 0.04522696588326558,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "512": {
+        "N": 512,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.077217352988952,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 4.412282153054883e-06,
+        "diagnostic_oracle_policy": "Fast_Track_Strong_CUB",
+        "diagnostic_oracle_speedup": 1.077217352988952,
+        "fast_track_regression_vs_default": -0.07721735298895194,
+        "fast_track_speedup": 1.077217352988952,
+        "logical_bandwidth_gbps": 0.46415889305312197,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.0,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "65535": {
+        "N": 65535,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.0,
+          "Official_leader": 1.0
+        },
+        "cub_default_time_s": 9.886611530978542e-06,
+        "diagnostic_oracle_policy": "Official_medium_best",
+        "diagnostic_oracle_speedup": 1.1157215586962883,
+        "fast_track_regression_vs_default": 0.0,
+        "fast_track_speedup": 1.0,
+        "logical_bandwidth_gbps": 26.514645506057857,
+        "official_speedup": 1.0,
+        "oracle_gap_vs_fast_track": 0.1157215586962883,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "65536": {
+        "N": 65536,
+        "anomalies": {
+          "boundary_or_tail_anomaly": true,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 1.077217352988952,
+          "Official_leader": 1.077217352988952
+        },
+        "cub_default_time_s": 9.545418765480538e-06,
+        "diagnostic_oracle_policy": "Official_leader",
+        "diagnostic_oracle_speedup": 1.077217352988952,
+        "fast_track_regression_vs_default": -0.07721735298895194,
+        "fast_track_speedup": 1.077217352988952,
+        "logical_bandwidth_gbps": 27.462807702895272,
+        "official_speedup": 1.077217352988952,
+        "oracle_gap_vs_fast_track": 0.0,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "65537": {
+        "N": 65537,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9654894131898569,
+          "Official_leader": 0.9321698069816943
+        },
+        "cub_default_time_s": 9.216000762535263e-06,
+        "diagnostic_oracle_policy": "CUB_Default",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.034510586810143073,
+        "fast_track_speedup": 0.9654894131898569,
+        "logical_bandwidth_gbps": 28.44487611868261,
+        "official_speedup": 0.9321698069816943,
+        "oracle_gap_vs_fast_track": 0.034510586810143073,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      },
+      "67108864": {
+        "N": 67108864,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9997098115304556,
+          "Official_leader": 0.9997098115304556
+        },
+        "cub_default_time_s": 0.0011755520245060323,
+        "diagnostic_oracle_policy": "Official_large_best",
+        "diagnostic_oracle_speedup": 1.0,
+        "fast_track_regression_vs_default": 0.0002901884695444279,
+        "fast_track_speedup": 0.9997098115304556,
+        "logical_bandwidth_gbps": 228.3484272955055,
+        "official_speedup": 0.9997098115304556,
+        "oracle_gap_vs_fast_track": 0.0002901884695444279,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": false
+      },
+      "8192": {
+        "N": 8192,
+        "anomalies": {
+          "boundary_or_tail_anomaly": false,
+          "local_bandwidth_trough": false,
+          "stable_policy_regression": false
+        },
+        "classification": "POLICY_SENSITIVE",
+        "core_policy_speedups": {
+          "CUB_Default": 1.0,
+          "Fast_Track_Strong_CUB": 0.9732490938520333,
+          "Official_leader": 1.0190661380640087
+        },
+        "cub_default_time_s": 7.293779924283723e-06,
+        "diagnostic_oracle_policy": "Official_large_best",
+        "diagnostic_oracle_speedup": 1.5227628251676775,
+        "fast_track_regression_vs_default": 0.026750906147966713,
+        "fast_track_speedup": 0.9732490938520333,
+        "logical_bandwidth_gbps": 4.4925951070861165,
+        "official_speedup": 1.0190661380640087,
+        "oracle_gap_vs_fast_track": 0.5495137313156442,
+        "stable_fast_track_regression": false,
+        "stable_official_regression": false,
+        "timer_quantization_risk": true
+      }
+    },
+    "policy_count": 7,
+    "timer_quantization_guard_s": 1e-05,
+    "timer_quantum_s": 3.6800000000000054e-07,
+    "workload_count": 26
+  },
+  "environment_validity": {
+    "guard_calibration": "PASS",
+    "required_rounds": 3,
+    "valid_rounds": 3
+  },
+  "profiling_candidates": [
+    {
+      "N": 1048576,
+      "classification": "TUNING_RESISTANT_CANDIDATE",
+      "fast_track_speedup": 0.9780482762636704,
+      "oracle_speedup": 1.0,
+      "proposed_profiling_questions": [
+        "memory throughput and load efficiency",
+        "multi-stage overhead and block scheduling"
+      ],
+      "reason": "stable_policy_regression",
+      "timer_quantization_risk": false
+    },
+    {
+      "N": 1048577,
+      "classification": "ALREADY_GOOD_OR_LOW_PRIORITY",
+      "fast_track_speedup": 1.0,
+      "oracle_speedup": 1.010639097592202,
+      "proposed_profiling_questions": [
+        "whether the exact-boundary regression persists at the adjacent tail",
+        "load efficiency and multi-stage dispatch differences"
+      ],
+      "reason": "paired control for N=1048576 to isolate power-of-two versus tail behavior",
+      "role": "paired_boundary_control",
+      "timer_quantization_risk": false
+    }
+  ],
+  "regimes": {
+    "boundary": {
+      "classifications": {
+        "ALREADY_GOOD_OR_LOW_PRIORITY": 5,
+        "POLICY_SENSITIVE": 6,
+        "TUNING_RESISTANT_CANDIDATE": 0
+      },
+      "fast_track_speedup_gm": 0.982322824581791,
+      "oracle_speedup_gm": 1.0874026794997853,
+      "workloads": [
+        4096,
+        65535,
+        65537,
+        1048575,
+        1048577,
+        16777215,
+        16777217,
+        268435455,
+        268435457,
+        4095,
+        4097
+      ]
+    },
+    "large": {
+      "classifications": {
+        "ALREADY_GOOD_OR_LOW_PRIORITY": 7,
+        "POLICY_SENSITIVE": 1,
+        "TUNING_RESISTANT_CANDIDATE": 0
+      },
+      "fast_track_speedup_gm": 0.9864263516785626,
+      "oracle_speedup_gm": 1.0099326318754913,
+      "workloads": [
+        16777216,
+        67108864,
+        268435456,
+        16777217,
+        268435455,
+        268435457,
+        33554432,
+        134217728
+      ]
+    },
+    "medium": {
+      "classifications": {
+        "ALREADY_GOOD_OR_LOW_PRIORITY": 4,
+        "POLICY_SENSITIVE": 2,
+        "TUNING_RESISTANT_CANDIDATE": 1
+      },
+      "fast_track_speedup_gm": 0.9984488389573123,
+      "oracle_speedup_gm": 1.0279591713961789,
+      "workloads": [
+        65536,
+        262144,
+        1048576,
+        4194304,
+        65537,
+        1048575,
+        1048577
+      ]
+    },
+    "small": {
+      "classifications": {
+        "ALREADY_GOOD_OR_LOW_PRIORITY": 4,
+        "POLICY_SENSITIVE": 5,
+        "TUNING_RESISTANT_CANDIDATE": 0
+      },
+      "fast_track_speedup_gm": 1.0105477382814274,
+      "oracle_speedup_gm": 1.17541000957211,
+      "workloads": [
+        256,
+        1024,
+        4096,
+        16384,
+        4095,
+        4097,
+        512,
+        2048,
+        8192
+      ]
+    }
+  },
+  "status": "PASS",
+  "third_party_cccl": {
+    "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+    "dirty": false,
+    "upstream": "https://github.com/NVIDIA/cccl.git"
+  }
+}

@@ -624,6 +624,20 @@ def _measure_recovery_segments(
         completed = False
         base = experiment / "raw" / phase / f"segment_{segment_index:03d}"
         prior_attempts = len(list(base.glob("attempt_*"))) if base.exists() else 0
+        # A pass-aware pair can legitimately be selected for several exact-N
+        # entries in one segment.  Measure that executable once and merge its
+        # declared target workloads; otherwise the policy-id keyed result map
+        # silently overwrites an entry and produces a false BENCHMARK_FAILURE.
+        unique_segment: dict[str, dict[str, Any]] = {}
+        for item in segment:
+            policy_id = item["candidate"]["policy_id"]
+            if policy_id not in unique_segment:
+                unique_segment[policy_id] = {**item, "target_N": list(item["target_N"])}
+            else:
+                unique_segment[policy_id]["target_N"] = sorted(
+                    set(unique_segment[policy_id]["target_N"]) | set(item["target_N"])
+                )
+        effective_segment = list(unique_segment.values())
         for _ in range(3):
             attempt, directory = _next_numbered_directory(base, "attempt_")
             directory.mkdir(parents=True, exist_ok=False)
@@ -639,7 +653,7 @@ def _measure_recovery_segments(
             before = b3._run_entropy(default, order, directory / "anchor_before", root)
             values: dict[str, Any] = {}
             if before["status"] == "SUCCESS":
-                for item in segment:
+                for item in effective_segment:
                     candidate = item["candidate"]
                     targets = list(item["target_N"])
                     random.Random(int(candidate["policy_id"][:16], 16)).shuffle(targets)
@@ -650,7 +664,7 @@ def _measure_recovery_segments(
             after = b3._run_entropy(default, list(reversed(order)), directory / "anchor_after", root) if before["status"] == "SUCCESS" else {"status": "FAILED"}
             valid = (
                 before["status"] == "SUCCESS" and after["status"] == "SUCCESS"
-                and len(values) == len(segment)
+                and len(values) == len(effective_segment)
                 and all(item["status"] == "SUCCESS" for item in values.values())
             )
             review = b2.review_anchors(before["per_n_time_s"], after["per_n_time_s"], guard) if valid else {"valid": False, "status": "BENCHMARK_FAILURE"}
@@ -678,7 +692,7 @@ def _measure_recovery_segments(
                 str(n): geometric_mean([before["per_n_time_s"][str(n)], after["per_n_time_s"][str(n)]])
                 for n in CORE_SIZES
             }
-            for item in segment:
+            for item in effective_segment:
                 candidate = item["candidate"]
                 measured = values[candidate["policy_id"]]
                 targets = item["target_N"]

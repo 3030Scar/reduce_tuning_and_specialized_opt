@@ -1,0 +1,463 @@
+{
+  "canonical_paths": {
+    "b9": "results/experiments/exp_0d87445c3a3ac6e1",
+    "experiment": "results/experiments/exp_03fffd1eeb2d3899"
+  },
+  "claims": {
+    "aggregate_headline_improved": false,
+    "pass_aware_incremental_optimization": true,
+    "workload_specific_pass_aware_gain": true
+  },
+  "confirmation": {
+    "correctness_unresolved_failures": 0,
+    "rounds_per_N": {
+      "1024": 9,
+      "1048576": 5,
+      "16384": 9,
+      "16777216": 9,
+      "256": 5,
+      "262144": 9,
+      "268435456": 5,
+      "4096": 5,
+      "4194304": 9,
+      "65536": 9,
+      "67108864": 9
+    }
+  },
+  "final_validation": {
+    "best_single_vs_default_gm": 1.0038865885546702,
+    "rounds": 9,
+    "runtime_provenance": [
+      {
+        "implementation": "CUB_Default",
+        "mode": 0,
+        "path": "results/experiments/exp_03fffd1eeb2d3899/working/dispatch_binaries/CUB_Default.exe",
+        "sha256": "a0605fc9953a7c20af7e8566cb0d5993daa2b66847036ca06bd8950a65ac3bea",
+        "status": "REUSED_CURRENT"
+      },
+      {
+        "implementation": "Best_Single_Global",
+        "mode": 1,
+        "path": "results/experiments/exp_03fffd1eeb2d3899/working/dispatch_binaries/Best_Single_Global.exe",
+        "sha256": "1bab6f0c481a963fb4e926c4b25f14978a82510f48d2d1bebc509c484102a7d0",
+        "status": "REUSED_CURRENT"
+      },
+      {
+        "implementation": "Workload_Aware_Dispatch_V1",
+        "mode": 2,
+        "path": "results/experiments/exp_03fffd1eeb2d3899/working/dispatch_binaries/Workload_Aware_Dispatch_V1.exe",
+        "sha256": "c78cd2d2b43fa2b5053b8f0a3393cd9bd1080ab6a9503262ee4d9a51f7ec78a7",
+        "status": "REUSED_CURRENT"
+      }
+    ],
+    "shootout_phase": "final_shootout_v2_frozen_v4",
+    "superseded_raw_provenance_attempt": "raw/final_shootout (V4 binary executed, but selected-policy state recorded a placeholder label; excluded from formal analysis without deletion)",
+    "v4_vs_best_single_gm": 1.0035962352379968,
+    "v4_vs_default_gm": 1.0074968008793828,
+    "v4_vs_v2_gm": 0.9984204298412129,
+    "v4_vs_v3_gm": 1.0023993042906447,
+    "v4_vs_v3_round_aggregate": {
+      "bootstrap_log_mean_interval_95": [
+        -0.009616944910538319,
+        0.015067601439647757
+      ],
+      "bootstrap_ratio_interval_95": [
+        0.9904291500216826,
+        1.015181690039855
+      ],
+      "geometric_mean_ratio": 1.0023993042906447,
+      "max_ratio": 1.0369007404667154,
+      "median_ratio": 1.0000181033581907,
+      "min_ratio": 0.9759972317083508,
+      "round_to_round_log_stdev": 0.02027181229645005,
+      "worst_absolute_deviation_from_1": 0.03690074046671543
+    }
+  },
+  "map_changed_N": [
+    268435456
+  ],
+  "pass_aware": {
+    "confirmed_multi_not_equal_single_N": [
+      268435456
+    ],
+    "largest_gain_vs_default": 1.026853501097165,
+    "largest_incremental_gain_vs_previous": 1.0003450797272035,
+    "pass_aware_winner_N": [
+      268435456
+    ],
+    "per_n_incremental": {
+      "268435456": {
+        "confirmed": true,
+        "per_round": [
+          1.000697342698324,
+          1.0000980537415907,
+          1.0002325016105416,
+          1.0004651113602232,
+          1.0002325016105416
+        ],
+        "vs_previous_v3": {
+          "bootstrap_log_mean_interval_95": [
+            0.00017870432559320045,
+            0.0005308702335487645
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0001787202941623,
+            1.0005310111700898
+          ],
+          "geometric_mean_ratio": 1.0003450797272035,
+          "max_ratio": 1.000697342698324,
+          "median_ratio": 1.0002325016105416,
+          "min_ratio": 1.0000980537415907,
+          "round_to_round_log_stdev": 0.0002370040692346895,
+          "worst_absolute_deviation_from_1": 0.0006973426983241104
+        }
+      }
+    }
+  },
+  "protocol": "per_n_pass_aware_final_v1",
+  "recommended_next_stage": "WEB_GPT_DECISION_REQUIRED",
+  "search": {
+    "applicable_pass_aware_N": [
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "boundary_expansion_pairs": 0,
+    "interaction_pairs_measured": 151,
+    "multi_candidates_measured": 192,
+    "single_candidates_measured": 264
+  },
+  "selector_v3_map": {
+    "per_n": {
+      "1024": {
+        "N": 1024,
+        "fallback_used": false,
+        "selected_policy": {
+          "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "multi_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 8,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 1
+          },
+          "origin": "E1_categorical_screen",
+          "policy_id": "05e630b314979d1d78699b2bab9eb5f34662b06ecd2fb639306a6a440f912a56",
+          "single_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 8,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 1
+          }
+        },
+        "selected_type": "BEST_SINGLE"
+      },
+      "1048576": {
+        "N": 1048576,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "16384": {
+        "N": 16384,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "16777216": {
+        "N": 16777216,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "256": {
+        "N": 256,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "262144": {
+        "N": 262144,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "268435456": {
+        "N": 268435456,
+        "fallback_used": false,
+        "selected_policy": {
+          "label": "multi.ipt_16.tpb_448.vec_4.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_4.warp_reductions.load_ldg",
+          "multi_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 16,
+            "load": "LOAD_LDG",
+            "tpb": 448,
+            "vec": 4
+          },
+          "origin": "E1_categorical_screen",
+          "policy_id": "1525d40f1e3b6eb1c7f21b3d58d6063df048f555d3d0859bf11eda301fb1138d",
+          "single_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 16,
+            "load": "LOAD_LDG",
+            "tpb": 448,
+            "vec": 4
+          }
+        },
+        "selected_type": "PER_N_TUNED"
+      },
+      "4096": {
+        "N": 4096,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "4194304": {
+        "N": 4194304,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "65536": {
+        "N": 65536,
+        "fallback_used": true,
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT"
+      },
+      "67108864": {
+        "N": 67108864,
+        "fallback_used": false,
+        "selected_policy": {
+          "label": "multi.ipt_12.tpb_512.vec_4.warp_reductions.load_default__single.ipt_12.tpb_512.vec_4.warp_reductions.load_default",
+          "multi_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 12,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 4
+          },
+          "origin": "B/index6_aggressive_N67108864",
+          "policy_id": "c1d84fa023518363927d8db084792646b439bc654b0de8bf2ef045f040c26453",
+          "single_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 12,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 4
+          }
+        },
+        "selected_type": "PER_N_TUNED"
+      }
+    },
+    "source": "results/experiments/exp_0d87445c3a3ac6e1/analysis/final_selection.json"
+  },
+  "selector_v4_map": {
+    "per_n": {
+      "1024": {
+        "N": 1024,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": false,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "multi_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 8,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 1
+          },
+          "origin": "E1_categorical_screen",
+          "policy_id": "05e630b314979d1d78699b2bab9eb5f34662b06ecd2fb639306a6a440f912a56",
+          "single_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 8,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 1
+          }
+        },
+        "selected_type": "RETAINED_V3",
+        "selection_reason": "new Pass-Aware finalists indistinguishable; retain current confirmed V3 branch",
+        "valid_rounds": 9
+      },
+      "1048576": {
+        "N": 1048576,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 5
+      },
+      "16384": {
+        "N": 16384,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 9
+      },
+      "16777216": {
+        "N": 16777216,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 9
+      },
+      "256": {
+        "N": 256,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 5
+      },
+      "262144": {
+        "N": 262144,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 9
+      },
+      "268435456": {
+        "N": 268435456,
+        "confirmed_speedup_vs_default": 1.026853501097165,
+        "fallback_used": false,
+        "origin": "new Pass-Aware interaction finalist",
+        "selected_policy": {
+          "label": "multi.ipt_12.tpb_768.vec_4.raking_commutative_only.load_default__single.ipt_4.tpb_128.vec_2.warp_reductions.load_default",
+          "multi_tile": {
+            "algorithm": "RAKING_COMMUTATIVE_ONLY",
+            "ipt": 12,
+            "load": "LOAD_DEFAULT",
+            "tpb": 768,
+            "vec": 4
+          },
+          "origin": "B/index10_N268435456_interaction",
+          "policy_id": "7c1c976c18f2a6434dda11fc8c896eb6bfabfdf6ce22d8786c3f7c9bb746fda1",
+          "single_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 4,
+            "load": "LOAD_DEFAULT",
+            "tpb": 128,
+            "vec": 2
+          }
+        },
+        "selected_type": "PER_N_PASS_AWARE",
+        "selection_reason": "new Pass-Aware interaction finalist",
+        "valid_rounds": 5
+      },
+      "4096": {
+        "N": 4096,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 5
+      },
+      "4194304": {
+        "N": 4194304,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 9
+      },
+      "65536": {
+        "N": 65536,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": true,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "kind": "CUB_Default"
+        },
+        "selected_type": "DEFAULT",
+        "selection_reason": "no new finalist displaced the V3 Default fallback",
+        "valid_rounds": 9
+      },
+      "67108864": {
+        "N": 67108864,
+        "confirmed_speedup_vs_default": 1.0,
+        "fallback_used": false,
+        "origin": "CUB_Default fallback",
+        "selected_policy": {
+          "label": "multi.ipt_12.tpb_512.vec_4.warp_reductions.load_default__single.ipt_12.tpb_512.vec_4.warp_reductions.load_default",
+          "multi_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 12,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 4
+          },
+          "origin": "B/index6_aggressive_N67108864",
+          "policy_id": "c1d84fa023518363927d8db084792646b439bc654b0de8bf2ef045f040c26453",
+          "single_tile": {
+            "algorithm": "WARP_REDUCTIONS",
+            "ipt": 12,
+            "load": "LOAD_DEFAULT",
+            "tpb": 512,
+            "vec": 4
+          }
+        },
+        "selected_type": "RETAINED_V3",
+        "selection_reason": "new Pass-Aware finalists indistinguishable; retain current confirmed V3 branch",
+        "valid_rounds": 9
+      }
+    },
+    "unknown_N_fallback": "CUB_Default"
+  },
+  "stage": "B_strong_cub/index10",
+  "status": "PASS_AWARE_WORKLOAD_AWARE_V4_CONFIRMED"
+}

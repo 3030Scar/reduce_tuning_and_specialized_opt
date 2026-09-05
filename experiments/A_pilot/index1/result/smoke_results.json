@@ -1,0 +1,90 @@
+{
+  "stage": "A_pilot/index1/P0",
+  "purpose": "engineering_smoke_only",
+  "performance_conclusion_allowed": false,
+  "official_cub": {
+    "status": "PASS_WITH_WARNINGS",
+    "benchmark": "base",
+    "target": "cub.bench.reduce.sum.base",
+    "datatype": "FP32",
+    "offset_type": "I32",
+    "operator": "SUM",
+    "measurements": [
+      {
+        "N": 65536,
+        "median_gpu_time_s": 8.191999979317189e-06,
+        "sample_count": 45904
+      },
+      {
+        "N": 1048576,
+        "median_gpu_time_s": 3.1647998839616774e-05,
+        "sample_count": 15936
+      }
+    ],
+    "raw_jsonbin": "results/p0_official_20260828T214436/cub_reduce_sum_official.jsonbin",
+    "sidecars": [
+      "results/p0_official_20260828T214436/cub_reduce_sum_official.jsonbin-bin/",
+      "results/p0_official_20260828T214436/cub_reduce_sum_official.jsonbin-freqs-bin/"
+    ],
+    "warnings": [
+      "repeated GPU clock throttling/discarded trials",
+      "noise and min-time timeout at N=65536"
+    ]
+  },
+  "project_harness": {
+    "experiment_id": "exp_38b3568890a6183a",
+    "attempt": 1,
+    "status": "SUCCESS",
+    "nvbench_returncode": 0,
+    "correctness_returncode": 0,
+    "parse_error": null,
+    "telemetry_pre": {
+      "status": "READABLE",
+      "temperature_gpu_c": "43",
+      "sm_clock_mhz": "210",
+      "memory_clock_mhz": "405",
+      "power_draw_w": "3.76",
+      "pstate": "P8"
+    },
+    "telemetry_post": {
+      "status": "READABLE",
+      "temperature_gpu_c": "54",
+      "sm_clock_mhz": "2580",
+      "memory_clock_mhz": "8000",
+      "power_draw_w": "38.19",
+      "pstate": "P0"
+    },
+    "measurements": [
+      {
+        "N": 4096,
+        "status": "SUCCESS",
+        "median_gpu_time_s": 4.0959999896585945e-06,
+        "sample_count": 43372,
+        "correctness": "PASS"
+      },
+      {
+        "N": 65536,
+        "status": "SUCCESS",
+        "median_gpu_time_s": 8.191999979317189e-06,
+        "sample_count": 39241,
+        "correctness": "PASS"
+      },
+      {
+        "N": 1048576,
+        "status": "SUCCESS",
+        "median_gpu_time_s": 3.071999922394752e-05,
+        "sample_count": 16000,
+        "correctness": "PASS"
+      }
+    ],
+    "raw_jsonbin": "results/experiments/exp_38b3568890a6183a_attempt_20260828T215812/raw/nvbench/cub_default_fp32_sum.jsonbin",
+    "manifest": "results/experiments/exp_38b3568890a6183a_attempt_20260828T215812/manifest.json",
+    "database": "results/results.sqlite"
+  },
+  "validation": {
+    "unittest": "9/9 PASS including GPU smoke",
+    "ctest": "1/1 PASS",
+    "artifact_hash_mismatches": 0,
+    "registered_artifact_count": 22
+  }
+}

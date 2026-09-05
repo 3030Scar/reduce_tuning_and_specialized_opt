@@ -1,0 +1,140 @@
+{
+  "buffer_sizes": [
+    268435456,
+    536870912
+  ],
+  "buffer_sizes_mib": [
+    256,
+    512
+  ],
+  "canonical_paths": {
+    "analysis": "results/experiments/exp_23b0103ef2c7549a/analysis",
+    "experiment": "results/experiments/exp_23b0103ef2c7549a",
+    "raw": "results/experiments/exp_23b0103ef2c7549a/raw"
+  },
+  "correctness": {
+    "all_output_probes_passed": true,
+    "probe": "first and final byte after final timed D2D copy"
+  },
+  "cub_benchmarks_rerun": 0,
+  "cub_n2p28_logical_bandwidth_gbps": 244.45179455191527,
+  "cub_source": {
+    "N": 268435456,
+    "field": "curves.CUB_Default.logical_bandwidth_gbps",
+    "path": "results/experiments/exp_4fc69748855ef7d9/analysis/scaling_curves.json",
+    "sha256": "463009fdebd20c2c6133844efd423609e847b6e4963382d738a1bf4fa6ba0141",
+    "value_gbps": 244.45179455191527
+  },
+  "cub_to_empirical_ratio": 1.1212573047544885,
+  "empirical_d2d_payload_bandwidth_gbps": 109.00789386849999,
+  "empirical_memory_bandwidth_gbps": 218.01578773699998,
+  "measurement_semantics": "empirical GPU device-memory streaming bandwidth is the aggregate (one read plus one write per payload byte) cudaMemcpyDeviceToDevice traffic divided by CUDA-event GPU time; payload-only rate is reported separately",
+  "ncu_runs": 0,
+  "new_binaries_built": 1,
+  "per_size": [
+    {
+      "aggregate_read_plus_write_traffic_gbps": 219.91946381,
+      "benchmark": "cudaMemcpyDeviceToDevice",
+      "bytes_per_copy": 268435456,
+      "correct": true,
+      "device_memory_clock_khz_from_cuda": 8001000,
+      "elapsed_gpu_time_ms_samples": [
+        2.4023039341,
+        2.40742397308,
+        2.41152000427,
+        2.41254401207,
+        2.41561603546,
+        2.41664004326,
+        2.41766405106,
+        2.41849589348,
+        2.41868805885,
+        2.42380809784,
+        2.42790389061,
+        2.4330239296,
+        2.44121599197,
+        2.45331192017,
+        2.46681594849,
+        2.50982403755,
+        2.52620792389,
+        2.54873609543,
+        2.54873609543,
+        2.56204795837,
+        2.56819200516,
+        2.61324810982,
+        2.84364795685,
+        3.03712010384,
+        3.14774394035
+      ],
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "max_gpu_time_ms": 3.14774394035,
+      "median_gpu_time_ms": 2.44121599197,
+      "min_gpu_time_ms": 2.4023039341,
+      "payload_bandwidth_gbps": 109.959731905,
+      "timed_region": "one cudaMemcpyAsync(..., cudaMemcpyDeviceToDevice) bracketed by CUDA events",
+      "timed_repetitions": 25,
+      "warmup_repetitions": 5
+    },
+    {
+      "aggregate_read_plus_write_traffic_gbps": 216.112111664,
+      "benchmark": "cudaMemcpyDeviceToDevice",
+      "bytes_per_copy": 536870912,
+      "correct": true,
+      "device_memory_clock_khz_from_cuda": 8001000,
+      "elapsed_gpu_time_ms_samples": [
+        4.7728638649,
+        4.80051183701,
+        4.80051183701,
+        4.80051183701,
+        4.80768013,
+        4.81177616119,
+        4.82406377792,
+        4.83020782471,
+        4.83532810211,
+        4.83737611771,
+        4.94591999054,
+        4.96537590027,
+        4.96844816208,
+        4.97356796265,
+        4.97971200943,
+        4.98483181,
+        5.08723211288,
+        5.11590385437,
+        5.12819194794,
+        5.14559984207,
+        5.15379190445,
+        5.18553590775,
+        5.26745605469,
+        5.36985588074,
+        5.57465600967
+      ],
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "max_gpu_time_ms": 5.57465600967,
+      "median_gpu_time_ms": 4.96844816208,
+      "min_gpu_time_ms": 4.7728638649,
+      "payload_bandwidth_gbps": 108.056055832,
+      "timed_region": "one cudaMemcpyAsync(..., cudaMemcpyDeviceToDevice) bracketed by CUDA events",
+      "timed_repetitions": 25,
+      "warmup_repetitions": 5
+    }
+  ],
+  "per_size_aggregate_read_plus_write_traffic_gbps": [
+    219.91946381,
+    216.112111664
+  ],
+  "per_size_payload_bandwidth_gbps": [
+    109.959731905,
+    108.056055832
+  ],
+  "policy_search_runs": 0,
+  "protocol": "minimal_d2d_streaming_bandwidth_calibration_v1",
+  "recommended_next_stage": "WEB_GPT_DECISION_REQUIRED",
+  "samples": 25,
+  "stability": {
+    "basically_stable": true,
+    "max_over_min": 1.0176174862051206,
+    "rule": "two large-buffer aggregate read-plus-write traffic medians differ by no more than 10 percent"
+  },
+  "stage": "C_weak_regime/index8",
+  "status": "PASS",
+  "warmup_repetitions": 5
+}

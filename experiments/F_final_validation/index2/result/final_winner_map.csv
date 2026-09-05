@@ -1,0 +1,12 @@
+N,winner_backend,winner_implementation,winner_time_ms,runner_up,runner_up_time_ms,margin,fresh_same_run_tiebreak_used,evidence_type,fallback_status
+256,CPU,C0,0.000128314335598,CUB Default,0.004095999884157209,31.92160770710527,False,protocol_compatible_cross_batch_margin,confirmed
+1024,CPU,C0,0.000592640019022,CUB Default,0.005119999968883349,8.639308525490048,False,protocol_compatible_cross_batch_margin,confirmed
+4096,CPU,C0,0.00270000007004,CUB Default,0.005119999968883349,1.8962962355802817,False,protocol_compatible_cross_batch_margin,confirmed
+16384,GPU,CUB Default,0.008191999768314417,Best Single Global Tuned CUB,0.008191999768314417,1.0,False,protocol_compatible_cross_batch_margin,AMBIGUOUS_CUB_DEFAULT_FALLBACK
+65536,GPU,CUB Default,0.008191999768314417,Best Single Global Tuned CUB,0.008191999768314417,1.0,False,protocol_compatible_cross_batch_margin,AMBIGUOUS_CUB_DEFAULT_FALLBACK
+262144,GPU,Workload-Aware Tuned CUB V4,0.013312000191945117,CUB Default,0.014336000276671257,1.0769230821785705,False,protocol_compatible_cross_batch_margin,confirmed
+1048576,GPU,CUB Default,0.03174399898853153,Best Single Global Tuned CUB,0.03174399898853153,1.0,False,protocol_compatible_cross_batch_margin,AMBIGUOUS_CUB_DEFAULT_FALLBACK
+4194304,GPU,CUB Default,0.10137599747395143,Best Single Global Tuned CUB,0.10137599747395143,1.0,False,protocol_compatible_cross_batch_margin,AMBIGUOUS_CUB_DEFAULT_FALLBACK
+16777216,GPU,CUB Default,0.37068797973915935,Workload-Aware Tuned CUB V4,0.37068797973915935,1.0,False,protocol_compatible_cross_batch_margin,AMBIGUOUS_CUB_DEFAULT_FALLBACK
+67108864,GPU,CUB Default,1.1745280353352427,Workload-Aware Tuned CUB V4,1.1743840295821428,0.9998773926643149,False,protocol_compatible_cross_batch_margin,AMBIGUOUS_CUB_DEFAULT_FALLBACK
+268435456,GPU,CUB Default,4.397056065499783,Workload-Aware Tuned CUB V4,4.396544070914388,0.9998835596868068,True,fresh_same_run_tiebreak,AMBIGUOUS_CUB_DEFAULT_FALLBACK

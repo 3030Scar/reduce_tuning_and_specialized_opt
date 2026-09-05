@@ -22,6 +22,24 @@
 - `Project Global Score` 与“Best Single Global Policy”继续保留，但它们是重要的辅助评价，不再是唯一或最高级最终优化目标；
 - 任何 correctness、环境有效性和公平 benchmark 前提下真实可重复的正收益，无论 `+0.5%`、`+1%`、`+2%` 或更高，都应按实际幅度作为优化成果记录，不再设置统一的 3%/5% 门槛决定“算不算优化”。
 
+### 0.1 Current per-N primary objective and selection contract (B/index6)
+
+`WorkloadKey = exact N` is frozen for Primary FP32 SUM V1. For each known Core N, ranking is based only on the valid performance observed at that N. The eligible set is CUB Default, Best Single Global, all relevant retained evidence, and new per-N candidates. The final selector is exactly:
+
+```text
+SelectedPolicy(N) = fastest valid independently confirmed policy observed at N
+if no tuned policy is faster than Default at N: CUB Default
+unknown, unsearched, or unconfirmed N: CUB Default
+```
+
+Best Single Global is a candidate at every N, not a global veto or universal replacement. Other-N regressions, global GM/rank, worst-case single-policy behavior, and a historical contiguous-range selector result are analysis fields only; they cannot affect the current N's candidate ranking or winner.
+
+### 0.2 Aggressive optimization and evidence economy (B/index6)
+
+Search must actively explore each N's local region and continue a positive boundary direction. Any correct, valid discovery candidate observed faster than Default remains in that N's finalist pool regardless of gain size, global aggregate, historical rejection, or other-N behavior. Do not introduce a uniform 3%/5% threshold, a retrospective 7/9-style gate, or repeated confirmation loops. Discovery locates candidates; only Default, Best Single, and the small per-N finalist set receive the 5-round (up to 9-round only when still indistinguishable) final comparison.
+
+Legacy material-gain, no-regression, contiguous-range, weak-regime, Oracle, and structural profiling gates remain preserved as **HISTORICAL OBJECTIVE / HISTORICAL GATE** records. They do not constrain the current workload-aware selection unless a current decision explicitly says so.
+
 本项目要证明的“可推广性”也不是：
 
 > 把 RTX 4060 上找到的一组具体 policy 参数原样搬到所有 GPU。
@@ -1143,7 +1161,7 @@ weak regime 出现后才决定：
 | 项目 | 何时决定 |
 |---|---|
 | `N=2^20` 是否能升级为 structural-weakness candidate | C/index2 Oracle conflict 已 `ORACLE_CONFLICT_UNRESOLVED`；C/index3 已据此转向 dispatch recovery，当前不进入 NCU |
-| 是否需要 workload-aware dispatch | C/index4 只否定了冻结的 D2/D3 **粗粒度 contiguous-range selector**，不能外推为 per-workload / exact-N dispatch 无效；目标纠偏后允许新 decision 从 retained evidence 重挖 per-N winner、补必要 targeted tuning，并独立确认 exact dispatch |
+| 是否需要 workload-aware dispatch | C/index4 只否定了冻结的 D2/D3 **粗粒度 contiguous-range selector**，不能外推为 per-workload / exact-N dispatch 无效；B/index9 已在 controlled protocol 下独立确认并冻结 exact-N Selector V3（unknown/unconfirmed N fallback Default）。是否扩展到新 search-space、workload 或 implementation 仍须新 decision |
 | NCU profiling protocol、metrics 与执行范围 | C/index5 alignment fallback 未产生 profiling candidate；当前 Primary V1 不进入 NCU |
 | External SOTA | 当前未授权；仅能由新的网页端 decision 在接受 negative closure 或版本化扩展语义后决定 |
 | Specialized Kernel 结构 | 当前未授权；不得从 Primary V1 negative closure 自动推导 |
@@ -1191,8 +1209,12 @@ B/index3 已关闭 Extended/Pass-Aware tuning、categorical knob、small-N singl
 - Pilot 采用 staged pilot 已冻结；
 - P0/P1/P2 已完成并关闭；Stage A 与旧目标下的 Stage B 已完成并保留 canonical evidence。2026-09-01 用户目标纠偏后，允许通过新的显式 decision 重开 per-workload evidence re-mining / targeted recovery，而不是从零重跑旧 Stage B；
 - `B_strong_cub/index1` 的旧 mixed-workload power blocker 保留为历史 evidence；index2 Official-Space 与 index3 bounded Extended/Pass-Aware closure 均已 `PASS`；
+- `B_strong_cub/index6` 已 `PASS`（`results/experiments/exp_b501662c9d897e1e/`）：10 个非 1024 Core N 各完成 96 个 Wave-1 新 candidate、每个 N 完成 finalist H2H，真实 exact-N map 为 Default 4 / Best Single 1 / per-N tuned 6。其 9-round fresh selector GM 为 `1.0038245339x` vs Default、`0.9987459676x` vs Best Single；这不反向改变由 finalist H2H 预注册选择的 map，也不授权后续 CUB 搜索。
+
+- `B_strong_cub/index7` 已 `PASS`（`results/experiments/exp_acb52bb49b06df25/`）：它在不新增 policy search 的条件下，对 index6 selector 进行 11 个 Core N 的 static identity/fallback audit 及 direct-vs-selector parity audit。所有 expected/actual branch/policy identity 匹配，unknown `N=257` fallback Default；3-round、仅边界 N 扩至 5-round 的 selection-grade parity 未发现持续 selector slowdown，故未确认可复现 selector defect。由 Phase-B direct comparator 预注册并冻结的 V2 map 为 Default 7 / Best Single 2 / per-N tuned 2。全新 same-run `9 rounds × 100 cold/no_batch samples/state × {Default, Best Single, Selector V2}` 的 Core-11 GM 为 V2 `1.0144306990x` vs Default、`1.0047019300x` vs Best Single，Best Single `1.0096832391x` vs Default；FP32 SUM V1 correctness 全通过。最终数据未用于改写 V2 map，逐 N regression 同样保留。该结果完成当前 CUB workload-aware optimization 的证据收口，但不授权下一阶段。
 - `C_weak_regime/index2` 已 `PASS`：已直接复测 C/index1 遗漏的 B/index3/E1 FullObservedOracle exact policy；9 个有效 round 后为 `ORACLE_CONFLICT_UNRESOLVED`，不得将 `N=2^20` 称为 tuning-resistant 或 structural weakness。
 - `C_weak_regime/index5` 已 `PASS`：预注册 alignment fallback 完成 `24/24` discovery states 和一个 `3×50` confirmation；未出现 `ALIGNMENT_PROFILING_CANDIDATE`，Stage C 正式为 `PRIMARY_V1_NO_ACTIONABLE_WEAK_REGIME`。
+- `C_weak_regime/index6` 已 `PASS`（`results/experiments/exp_732d4038683f41a3/`）：这是 final workload-aware residual refresh，不重开旧 CUB search。它重建 B/index5/index7/index8 与 C/index1–index5 canonical evidence，并仅对 retained evidence 无法判别的 N=65536、N=4194304 执行冻结 `{Default, Best Single, Selector V2}` 三实现组 confirmation。两者在第 6 个有效 round 均为 Selector V2 正向（`1.022209×`、`1.021140×` vs Default），没有 policy-resistant structural residual；`N=2^20` 保持 `ORACLE_CONFLICT_UNRESOLVED` historical diagnostic，N=1024 保留 positive control。故 Primary V1 现正式为 `PRIMARY_V1_FINAL_NO_ACTIONABLE_PROFILING_TARGET`，D-stage 只有在新网页端 decision 令其成为 exploratory mechanism study 或更改研究目标时才可执行。
 
 当前 Fast-Track policy 只能称 B/index3 声明空间内的 best observed **single-policy** candidate；C/index3 已按后续 historical decision 完成 dispatch recovery 和 raw timing audit，且没有因为 Oracle 冲突继续扩 `N=2^20` 证据或运行 NCU。目标纠偏后，最终 primary optimized CUB 不再要求由 Fast-Track 一条 policy 覆盖全部 workload，而允许从 retained/new candidate 中为每个 workload独立选择。
 
@@ -1243,3 +1265,93 @@ center `N=2^20` 的 same-protocol Oracle geometric-mean speedup 为 `1.012677`�
 `C_weak_regime/index4` 随后在 `results/experiments/exp_b37d421f45727523/` 对 C/index3 的冻结 D2/D3 做了真正的 project-side N-only runtime dispatch independent validation。它从 C/index1/B/index3 provenance 精确核验 Default、Fast-Track、Extended_large_best 与 Official_leader，使用 Core-11 + `1023/1025/2048/4095/4097/8192` transition probes、Adaptive Thermal V2、`anchor_guard_v1`、randomized/interleaved `9×50` cold/no_batch measurement；correctness 无 unresolved failure，CCCL pin clean。D2 Core-11 GM 相对 Fast-Track 为 `0.998450×`（排除 `2^10` 为 `1.004253×`），D3 分别为 `0.993931×` 与 `0.993412×`，均未达到 material gate。D2 在 `N=1025` 相对 Fast-Track 出现 `9/9` 的稳定 >1% regression cliff，D3 另在 `N=2048` 出现 `7/9` 稳定回归；两者均未通过 transition robustness。故正式 outcome 为 `DISPATCH_POTENTIAL_NOT_CONFIRMED`：C/index3 仅保留 diagnostic selection value，不保留 deployable dispatch interpretation；不得在本轮后自行调 boundary、追加 policy、运行 NCU、external SOTA 或 specialization。
 
 `C_weak_regime/index5` 随后在 `results/experiments/exp_01e00ff04b0a3184/` 完成 C/index3 预注册、此前因 dispatch early-stop 未执行的 alignment fallback。adapter 分配 `N+3` 个 FP32 element、逻辑 Reduce 长度固定为 `N`，只改变 device input pointer 的 element offset；`N=2^20/2^24/2^28`、offset `0/1/2/3` 与 Default/Fast-Track 完成 `24/24` discovery states。唯一确认候选为 `N=2^28, offset=1`，在 3 个有效 independent round、每 state 50 个 cold/no_batch samples 下，Default/Fast-Track alignment slowdown GM 为 `1.001088×` / `1.003148×`，correctness 0 unresolved failure、environment valid。它满足 policy-sensitive diagnostic，却未满足 >=3% material slowdown 或 policy-resistant gate；raw NVBench audit 的 106 个 timing levels、最小正 delta `3.166496753692627e-08 s` 给出 LOW quantization risk。故没有 `ALIGNMENT_PROFILING_CANDIDATE`，Stage C 正式关闭为 `PRIMARY_V1_NO_ACTIONABLE_WEAK_REGIME`，`D_profile_sota` 继续 `NOT AUTHORIZED`。
+
+---
+
+## 23. B_strong_cub/index5 Final Confirmation（2026-09-01）
+
+`results/experiments/exp_ce067c562294027c/` 用版本化 `final_cold_v3_evidence_closure` 完成 B/index5，且没有新增 policy search。每个 state 使用 100 cold/no_batch samples，统计单位是 9 个有效 independent round，保持 Adaptive Thermal V2、`anchor_guard_v1`、FP32 SUM V1 correctness 与 randomized/interleaved paired design。此前 `exp_b2e7ab2b44433622/` 的 Phase-A 并非 Default-vs-Default A/A，保留 raw evidence 但不进入本轮 derived analysis。
+
+N=1024 的 current A/A envelope GM 为 `0.996835×`，95% interval `[0.990536, 1.000000]`。冻结 policy 的 direct adapter 和实际 exact-N dispatch 都为 `1.250000× FAST`，95% interval `[1.250000, 1.250000]`；policy identity、resolved policy、correctness、timed region 与 selector parity 均通过，raw-timer risk 为 LOW。因此 `N1024_DISPATCH_OPTIMIZATION_CONFIRMED`。
+
+冻结 Fast-Track single policy 的 fresh Core-11 round-level aggregate GM 为 `1.020638×`，95% interval `[1.015669, 1.025495]`，故 `BEST_SINGLE_GLOBAL_AGGREGATE_OPTIMIZATION_CONFIRMED`。这不构成无回归 claim：本 closure 只有 N=1024 有 current protocol-compatible A/A envelope，其余 N 无 compatible envelope 时一律保守分类 `AMBG`，不能声称 confirmed SLOW 或 no-regression。
+
+Phase D 的 fresh selector map 只在 N=1024 选择 tuned policy，其余 Core N / unknown N fallback Default；Core-11 GM `1.013947×`，95% interval `[1.004892, 1.025241]`，为 `WORKLOAD_AWARE_CUB_OPTIMIZATION_CONFIRMED`。这是 confirmed exact-N CUB optimization，却比 Best Single Global aggregate 低（incremental `0.993444×`）；两条结果应并列陈述，不能以 selector 的局部部署确认抹去 aggregate comparison。
+
+---
+
+## 24. B_strong_cub/index8 Final Evidence Consolidation（2026-09-02）
+
+`results/experiments/exp_076b92be10f3d929/` 以版本化 `final_cold_v4_reproducibility` 完成最终 freeze-only shootout。输入严格限于 B/index7 已冻结的 CUB Default、Best Single Global 与 Selector V2：current binary SHA-256 必须与 B/index7 canonical provenance 一致；没有新的 policy search、candidate generation、policy-map rewrite、NCU、External SOTA 或 Specialized。
+
+每个 round 使用完整 Core-11、三 implementation、100 cold/no_batch samples/state、randomized/interleaved、Adaptive Thermal V2 和 `anchor_guard_v1`。minimum 5 valid rounds 后，Best Single 的 aggregate direction 不稳定且处于 `1.00x–1.02x` 的 observed range，故按 decision 对整个 freeze-only shootout 一起扩至 9 valid rounds；不得只给任意候选追加轮次。最终 Best Single / Default GM 为 `1.0045246518×`，Selector V2 / Default 为 `1.0091472803×`，Selector V2 / Best Single 为 `1.0046018069×`，FP32 SUM V1 correctness unresolved failure 为 0。
+
+该轮确定以下正式结果表达规则：满足当时冻结 protocol、correctness、environment validity 与 provenance 的 independent confirmed result，不因后续批次较低而自动失效。报告必须并列 **best confirmed observed**、**latest same-run** 与 **observed cross-run range**；当前 Best Single 的 B/index5/B/index7/B/index8 range 是 `1.004525×–1.020638×`。项目 headline 应按层级呈现：B/index5 `N=1024 +25.00%` peak confirmed workload-specific direct/dispatch gain、B/index5 `+2.0638%` best independently confirmed Core-11 single-policy gain，以及 B/index8 latest Selector V2 `+0.9147%` vs Default / `+0.4602%` vs same-run Best Single。B/index8 未发现 benchmark 或 binary-provenance defect；CUB tuning/dispatch 阶段由此正式关闭，但此结论不授权任何下一研究阶段。
+
+---
+
+## 25. C_weak_regime/index6 Final Workload-Aware Residual Refresh（2026-09-02）
+
+本轮的正式 primary baseline 是 B/index7 Frozen Selector V2，Best Single Global 只保留为 comparator；不重跑 C/index1–index5 的 global-policy / structural-gate objective，也不修改 Core-11、Primary FP32 SUM V1、correctness、Selector map 或 CUB search-space。Phase A/B 从 canonical artifacts 对每一个 Core N 输出 Selector V2/Default、Selector V2/Best Single、round stability、historical C evidence 与 residual classification。
+
+B/index8 的 N=65536 `0.975300×` 和 N=4194304 `0.990663×` vs Default 均存在跨 round direction ambiguity。依最小确认协议，只对这两个 N 运行完整三 implementation group、100 cold/no_batch samples/state、randomized/interleaved、Adaptive Thermal V2、`anchor_guard_v1` 和 FP32 SUM V1 correctness；5 个有效 round 后仍未能排除方向不确定，故按已声明规则整组扩至第 6 个有效 round。最终 N=65536 Selector V2/Default 为 `1.022209×`，95% `[1.001162, 1.059442]`；它是 Default fallback branch，故重新分类为 `DEFAULT_EQUIVALENT` 而非 structural residual。N=4194304 为 `1.021140×`，95% `[1.000080, 1.064431]`，冻结 Best Single branch 重新分类为 `OPTIMIZED`；旧 C/index1 的 policy-sensitive 标签不再是 weakness claim。
+
+`N=2^20` 的 C/index2 `ORACLE_CONFLICT_UNRESOLVED` 保留为 historical diagnostic，不因目录存在而重启 Oracle、NCU 或 search；N=1024 继续是 confirmed tuning-success positive control。最终 outcome 为 `PRIMARY_V1_FINAL_NO_ACTIONABLE_PROFILING_TARGET`，Primary target 和 secondary targets 均为空。`D_profile_sota` 的授权规则现为：只有未来 decision 在新的明确研究目标下令其成为 exploratory profiling，或出现新的 `D_PROFILE_TARGET_READY` evidence，才可执行；不得仅因为 D 目录存在或为了制造研究故事自动进入。
+
+---
+
+## 26. B_strong_cub/index9 Controlled-Environment Full Retained Re-Ranking（2026-09-02）
+
+本轮采用新 protocol identity `controlled_hybrid_rerank_v1`；Hybrid/低室温是 operator attestation，不将不可读取的 MUX、厂商性能档或房间温度伪装成程序验证。CCCL pin/clean、GPU telemetry、background-compute query、Adaptive Thermal V2、`anchor_guard_v1`、FP32 SUM V1 correctness 与 source/runtime SHA-256 provenance 均保留在 canonical evidence。616 个 retained policies 的 1,965 个 applicable candidate-N state 全部进入 discovery；10 个 historical near-winner 在 cap 边界内单独 build/re-rank。77 个 Phase-C segment、每 N 9 个 finalist confirmation round、9 个 final-shootout round 都成功，correctness unresolved failure 为 0。
+
+Finalist winner rule 继续严格按 exact N：没有 tuned finalist 独立确认正向时回退 Default；不因另一个 N 回归、global score 或统一 material threshold 否定当前 N 的正向结果。V3 相比 V2 的正式 map change 是 N=262144 tuned→Default、N=4194304 Best Single→Default、N=268435456 Default→retained E1 policy `1525d40f...`；其余 V2 branch 按本轮 pairwise/Default evidence保留。V3 composition 是 Default 8、Best Single 1、per-N tuned 2，unknown/unsearched/unconfirmed N 仍 fallback Default。
+
+冻结后 final shootout 的 Core-11 GM 为 V3/Default `1.0070302266x`、Best Single/Default `1.0042841282x`、V3/Best Single `1.0027343840x`、V3/V2 `0.9957513040x`。因此只能称 V3 为本轮完整 retained-pool、controlled-condition、exact-N confirmed map；不得把它称为 aggregate 超过 V2 或新的项目 performance headline。final shootout 按预注册规则不反向修改 V3 map。受控条件下 V3/Default cross-round log stdev 仍 `3.090976%`，Best Single/Default `2.446121%`，故环境有效但“变异显著下降”未获支持；历史 B/index5/index7/index8 与 C/index6 evidence 继续并列保留。
+
+本轮完成了 dispatch 的当前语义问题，不重开 CUB search，也不改变 C/index6 `PRIMARY_V1_FINAL_NO_ACTIONABLE_PROFILING_TARGET`。NCU、External SOTA、Specialized、workload/search-space 扩展及任何下一阶段仍必须由网页端 GPT 新建 decision。
+
+---
+
+## 27. B_strong_cub/index10 Final Per-N Pass-Aware Closure（2026-09-03）
+
+`B/index3` 的 Pass-Aware 结果只表示当时的有限 screen，不构成对 per-N multi/single separation 的系统否定。`B/index10` 在冻结 Primary FP32 SUM V1/Core-11、CCCL pin、Adaptive Thermal V2、`anchor_guard_v1`、100 cold/no_batch finalist/shotout protocol 下，完成 multi-coordinate 192 state、single-coordinate 264 state 与 interaction 151 state；`N=256/1024/4096` 根据 pinned dispatch 的 `N <= single.TPB*single.IPT` 条件归为 single-dominated，其余 8 N 为 multi+single。
+
+最终 V4 仅将 `N=268435456` 从 V3 的 tied branch 改为 Pass-Aware pair：multi `TPB=768, IPT=12, Vec=4, RAKING_COMMUTATIVE_ONLY, LOAD_DEFAULT`，single `TPB=128, IPT=4, Vec=2, WARP_REDUCTIONS, LOAD_DEFAULT`。该 pair 对前一 V3 branch 的 direct 5-round GM 是 `1.0003450797×`，95% `[1.0001787203, 1.0005310112]`，5/5 正向；对 Default 是 `1.0268535011×`。这满足 workload-specific `PASS_AWARE_INCREMENTAL_OPTIMIZATION`，不因其他 N 或 global score 否定。
+
+V4 map 冻结后，正式采用正确 runtime-selection provenance 的 fresh 9-round shootout：V4/Default `1.0074968009×`、V4/Best Single `1.0035962352×`、V4/V3 `1.0023993043×`、V4/V2 `0.9984204298×`。V4/V3 95% interval `[0.9904291500, 1.0151816900]` 跨 1，故 aggregate headline improvement `NOT_CONFIRMED`，但局部 Pass-Aware win 不受影响。V4 unknown/unsearched/unconfirmed fallback 仍为 CUB Default。此 decision 完成后 CUB policy search 正式关闭；D/E 或任何新 search 均未获自动授权。
+
+---
+
+## 28. C_weak_regime/index7 Existing-Evidence Scaling / Bandwidth Audit（2026-09-03）
+
+本轮以 `existing_evidence_scaling_bandwidth_audit_v1` 复用 C/index1 dense fixed-policy matrix 的 raw round records（26 N × 7 policy × 3 valid round × 50 cold/no_batch samples/state）。每条 policy 单独重建 time-vs-N、logical bandwidth 与 adjacent ratio；local residual 仅在相邻 log-span 近对称时使用 log-log interpolation。C/index2、B/index5/7/8/9/10 和 C/index6 只用于独立方向/确认复核，绝不把不同 batch 的 absolute timing 拼接成一条曲线。
+
+C/index1 Default 在 `N >= 2^24` 的 logical-throughput median 是 `233.656 GB/s`。其 large-N points 仍有明显增长，未通过本轮描述性 plateau check；因此这是 provisional observed-throughput reference，不是 theoretical memory bandwidth、empirical DRAM-copy ceiling 或“已无优化空间”的证据。tiny/transition points 不以 bandwidth efficiency 单独判定 headroom。
+
+本轮连续报告 local residual，没有用统一 3%/5% 阈值删除正信号。`N=1024` 是 B/index5 exact-N dispatch `1.25×` 的 policy-sensitive positive control；`N=2^20` 保持 C/index2 `ORACLE_CONFLICT_UNRESOLVED` 并列为 P2/insufficient evidence；`N=2^22` 已由 C/index6 positive frozen-branch confirmation 关闭为 policy-sensitive；B/index10 对 `N=2^28` 的 Pass-Aware exact-N gain 亦排除了将该点包装成 structural residual。没有 N 同时展示可行动的 multi-policy persistence、cross-experiment support、bandwidth/scaling performance gap 与会改变网页端决策的 unresolved ambiguity，因此没有触发 fresh benchmark，正式为 `SCALING_AND_BANDWIDTH_AUDIT_NO_ACTIONABLE_WEAK_REGIME`，`D_PROFILE_TARGET_READY=false`。本结论不授权 NCU、External SOTA、Specialized 或另一个 policy search；后续仍需网页端 GPT 新建 decision。
+
+---
+
+## 29. C_weak_regime/index8 Minimal GPU Memory Bandwidth Calibration（2026-09-03）
+
+`results/experiments/exp_23b0103ef2c7549a/` 完成 `minimal_d2d_streaming_bandwidth_calibration_v1`。本轮不是 CUB benchmark：只使用 standalone CUDA Event `cudaMemcpyDeviceToDevice`，对 256 MiB 和 512 MiB 连续 device buffer 各 warm-up 5 次、计时 25 次，计时区仅含 GPU copy；allocation、initialization、host probe 和 correctness 不计入。每个 size 的 final-copy 首尾 byte 均正确，two-size aggregate traffic medians 为 `219.919464 GB/s`、`216.112112 GB/s`，`max/min=1.017617`，因此在本轮预声明的 10% spread check 下已进入基本稳定 large-buffer regime。
+
+正式 empirical reference 是 D2D copy 的 **aggregate device-memory read+write traffic** median `218.015788 GB/s`；payload-only median `109.007894 GB/s` 也保留，但不作为跨操作主比较，因为 D2D copy 对每个 payload byte 同时读、写 device memory。C/index7 canonical `scaling_curves.json` 自动提供 CUB Default `N=2^28` logical throughput `244.451795 GB/s`（source SHA-256 `463009fdebd20c2c6133844efd423609e847b6e4963382d738a1bf4fa6ba0141`），故 `CUB_to_empirical_ratio = 1.121257`。两者数据路径和 byte-accounting 不完全同构，不能称为 theoretical peak 或 CUB theoretical optimality；但在当前 RTX 4060 Laptop / 本环境的 D2D aggregate streaming reference 下，large-N CUB 已接近实测量级，普通 Reduce specialization 的大幅额外收益空间看起来有限。
+
+本轮新 binary `1`，CUB benchmark rerun、policy search、NCU、External SOTA 与 Specialized 均为 `0`。该校准不会改变 C/index7 的 `SCALING_AND_BANDWIDTH_AUDIT_NO_ACTIONABLE_WEAK_REGIME`，也不授权 D/NCU、External、Specialized 或下一轮；任何后续研究仍为 `WEB_GPT_DECISION_REQUIRED`。
+
+## 30. F_final_validation/index1 Final Baseline Consolidation（2026-09-03）
+
+F/index1 是 final presentation baseline reconstruction，不是新 search：它对 C0/G0–G9 使用固定 TPB=256（G7/G8 fixed IPT=8；G9 fixed Vec4/IPT=8），Core-11 GPU measurement 为 `3 independent rounds × 20 cold/no_batch CUDA-event samples`。所有 GPU state 通过既有 FP32 SUM V1 tolerance；C0 与 GPU fair-comparison/GM 分离。F/index1 自动合并 B/index10 formal frozen-V4 historical canonical rows，并把 B/index5 exact-N peak、C/index8 calibration 作为 separately sourced headline。所有 final time、throughput、speedup、round spread 与 source provenance 可在 `results/experiments/exp_242468a2709d0259/analysis/` 重建；CUB 未因本轮图表被重新 benchmark。
+
+### G/index1 final cross-backend protocol update
+
+F/index2/G/index1 将最终跨 backend 比较提升为：classic GPU 使用 pinned NVBench cold/no_batch `9×100`，C0 使用 nine independent host-timer rounds with cache eviction；两类 timer 不伪称为同一计时器。B/index10 CUB 只复用 formal raw evidence；<=5% cross-batch state 才进入最小 fresh CUB tie-break。最终 selector GM 标记为 **resident-input cross-backend aggregate**，并且 C0 的既有 FP64 accumulation/FP32 output 限制、transfer exclusion 与 unknown-N CUB Default fallback 均是报告的强制字段。
+
+## 31. F_final_validation/index3 Final CPU FP32 Semantic Closure（2026-09-03）
+
+F/index3 supersedes G/index1 as the final cross-backend presentation source. It rebuilt only the CPU serial branch as `C0-FP32` (FP32 input/accumulator/output, one serial left-to-right host loop) and executed Core-11 in randomized `9×100` host-timer rounds with the same best-effort 64 MiB cache eviction outside timing. Accepted G/index1 GPU/CUB evidence was SHA-256 recorded and reused; fresh GPU/CUB measurement, CUB rebuild, and policy search are all zero.
+
+The frozen FP32 correctness gate (`rtol=1e-5`, `atol=1e-4`) passes through N=262144 and fails at N=1048576 and above, so failed CPU states are excluded without changing input, tolerance, or algorithm. The final exact-N map is C0-FP32 at 256/1024/4096, CUB V4 at 262144, CUB Default otherwise, with unknown N=257 falling back to CUB Default. Final resident-input cross-backend GM is `1.7747874435×` vs Default and `1.7628324159×` vs V4; CPU/classic-GPU/CUB winner counts are `3/0/8`; max local speedup is `33.1070135888×` at N=256. It remains a host-resident CPU vs device-resident GPU compute comparison with transfer excluded, not a GPU-only claim.
+
+Performance experimentation is `COMPLETE_AND_FROZEN`. The decision-required `images.md` was executed: the frozen defense package contains 10 PNG/PDF figure pairs and 8 CSV/Markdown/PNG table sets, with `defense_artifact_validation.json` recording automatic final-data consistency checks. Historical CUB/classic evidence and final frozen selector data remain explicitly distinguished; this documentation state does not authorize another benchmark or research stage.

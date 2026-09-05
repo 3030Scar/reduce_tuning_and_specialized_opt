@@ -1,0 +1,348 @@
+{
+  "blockers": [],
+  "canonical_paths": {
+    "b3_parent": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000",
+    "c1_parent": "results/experiments/exp_5c14c62bf38fd6e0",
+    "experiment": "results/experiments/exp_b37d421f45727523"
+  },
+  "correctness": {
+    "basis": "every successful C4 NVBench state completed post-timed-region FP32 SUM V1 validation",
+    "unresolved_failures": 0
+  },
+  "cost": {
+    "exact_project_side_rebuild_count": 0,
+    "measurement_wall_time_s": 795.890000000014,
+    "new_policy_search_count": 0
+  },
+  "d2": {
+    "boundary_status": {
+      "stable_regressions": [
+        {
+          "N": 1025,
+          "comparator": "Fast_Track_Strong_CUB",
+          "direction_count": 9,
+          "median": 0.8333333209975221,
+          "round_ratios": [
+            0.7999999822364315,
+            0.7999999822364315,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8031249492072963,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221
+          ]
+        }
+      ],
+      "status": "STABLE_REGRESSION_CLIFF"
+    },
+    "core_excluding_2p10_gm_vs_fast_track": 1.0042528073278572,
+    "core_gm_vs_default": 1.0037173255723209,
+    "core_gm_vs_fast_track": 0.9984500997039039,
+    "gate": {
+      "conditions": {
+        "A_correctness_environment": true,
+        "B_core_gm_vs_fast_track_at_least_1p01": false,
+        "C_excluding_2p10_gm_vs_fast_track_at_least_1p005": false,
+        "D_no_stable_regression": false,
+        "E_transition_robustness": false
+      },
+      "confirmed": false
+    },
+    "stable_regressions": [
+      {
+        "N": 1025,
+        "comparator": "Fast_Track_Strong_CUB",
+        "direction_count": 9,
+        "median": 0.8333333209975221,
+        "round_ratios": [
+          0.7999999822364315,
+          0.7999999822364315,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8031249492072963,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8333333209975221
+        ]
+      },
+      {
+        "N": 2048,
+        "comparator": "Fast_Track_Strong_CUB",
+        "direction_count": 7,
+        "median": 0.8333333209975221,
+        "round_ratios": [
+          0.8333333209975221,
+          0.9937500660582703,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8333333209975221,
+          1.0,
+          0.8333333209975221,
+          0.916666660498761,
+          0.9062500138777879
+        ]
+      }
+    ],
+    "worst_core_vs_default": 0.9813258497215275,
+    "worst_core_vs_fast_track": 0.9422355091117994,
+    "worst_transition_vs_default": 1.0,
+    "worst_transition_vs_fast_track": 0.8224268570774041
+  },
+  "d3": {
+    "boundary_status": {
+      "stable_regressions": [
+        {
+          "N": 1025,
+          "comparator": "Fast_Track_Strong_CUB",
+          "direction_count": 8,
+          "median": 0.8333333209975221,
+          "round_ratios": [
+            0.7999999822364315,
+            0.7999999822364315,
+            0.8333333209975221,
+            1.0,
+            0.8031249492072963,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221
+          ]
+        }
+      ],
+      "status": "STABLE_REGRESSION_CLIFF"
+    },
+    "core_excluding_2p10_gm_vs_fast_track": 0.9934115539256198,
+    "core_gm_vs_default": 0.9991739564731679,
+    "core_gm_vs_fast_track": 0.9939305729263279,
+    "gate": {
+      "conditions": {
+        "A_correctness_environment": true,
+        "B_core_gm_vs_fast_track_at_least_1p01": false,
+        "C_excluding_2p10_gm_vs_fast_track_at_least_1p005": false,
+        "D_no_stable_regression": false,
+        "E_transition_robustness": false
+      },
+      "confirmed": false
+    },
+    "stable_regressions": [
+      {
+        "N": 1025,
+        "comparator": "Fast_Track_Strong_CUB",
+        "direction_count": 8,
+        "median": 0.8333333209975221,
+        "round_ratios": [
+          0.7999999822364315,
+          0.7999999822364315,
+          0.8333333209975221,
+          1.0,
+          0.8031249492072963,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8333333209975221
+        ]
+      },
+      {
+        "N": 2048,
+        "comparator": "Fast_Track_Strong_CUB",
+        "direction_count": 7,
+        "median": 0.8333333209975221,
+        "round_ratios": [
+          0.8333333209975221,
+          0.9937500660582703,
+          0.8333333209975221,
+          0.8333333209975221,
+          0.8333333209975221,
+          1.0,
+          0.8333333209975221,
+          0.916666660498761,
+          0.9062500138777879
+        ]
+      }
+    ],
+    "worst_core_vs_default": 0.9575258914400802,
+    "worst_core_vs_fast_track": 0.9706880322979381,
+    "worst_transition_vs_default": 0.9989680245183049,
+    "worst_transition_vs_fast_track": 0.8392574422160524
+  },
+  "dispatch": {
+    "d2_mapping": "N<=1024: Extended_large_best; else: CUB_Default",
+    "d3_mapping": "N<=1024: Extended_large_best; N<=4096: CUB_Default; else: Official_leader",
+    "selection_only_depends_on": "N"
+  },
+  "environment_validity": {
+    "anchor_guard_source": "results/experiments/exp_5c14c62bf38fd6e0/raw/guard_calibration/guard_calibration.json",
+    "cccl": {
+      "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+      "dirty": false,
+      "upstream": "https://github.com/NVIDIA/cccl.git"
+    },
+    "invalid_round_blockers": [],
+    "valid": true
+  },
+  "measurement": {
+    "extended": true,
+    "maximum_rounds": 9,
+    "required_rounds": 5,
+    "samples_per_state": 50,
+    "state_count": 68,
+    "valid_rounds": 9,
+    "workload_count": 17
+  },
+  "n_65536_audit": {
+    "d2": {
+      "vs_default": {
+        "geometric_mean_ratio": 1.0131730260897207,
+        "median_ratio": 1.0,
+        "round_ratios": [
+          1.0,
+          1.0,
+          1.1250001249000938,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "vs_fast_track": {
+        "geometric_mean_ratio": 1.0251036509859983,
+        "median_ratio": 1.0,
+        "round_ratios": [
+          1.0,
+          1.0,
+          1.1250001249000938,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.1111110124246282,
+          1.0
+        ]
+      }
+    },
+    "d3": {
+      "vs_default": {
+        "geometric_mean_ratio": 0.9768585394234596,
+        "median_ratio": 1.0,
+        "round_ratios": [
+          1.0,
+          0.9000000799360582,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9000000799360582,
+          1.0
+        ]
+      },
+      "vs_fast_track": {
+        "geometric_mean_ratio": 0.988361542869541,
+        "median_ratio": 1.0,
+        "round_ratios": [
+          1.0,
+          0.9000000799360582,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "policy_identity": {
+    "cub_default": {
+      "kind": "CUB_Default",
+      "source": "project-side native default path"
+    },
+    "extended_large_best": {
+      "binary_provenance": {
+        "kind": "B3_materialized_exact_binary",
+        "sha256": "4493c9f07d32f12be7fa737e5753bee443ade3e952633a13935187a857966c55",
+        "source_artifact": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000/working/binaries/1aa8fb4208ca36bd.exe"
+      },
+      "canonical_label": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+      "canonical_name": "Extended_large_best",
+      "multi_tile": {
+        "algorithm": "WARP_REDUCTIONS",
+        "ipt": 16,
+        "load": "LOAD_LDG",
+        "tpb": 448,
+        "vec": 2
+      },
+      "policy_id": "1aa8fb4208ca36bd2213ad220805ffd9c6c7e5feb064d72a996cf8232b1aa09f",
+      "single_tile": {
+        "algorithm": "WARP_REDUCTIONS",
+        "ipt": 16,
+        "load": "LOAD_LDG",
+        "tpb": 448,
+        "vec": 2
+      },
+      "source_experiment": "exp_5c14c62bf38fd6e0"
+    },
+    "fast_track": {
+      "binary_provenance": {
+        "kind": "B3_materialized_exact_binary",
+        "sha256": "6067493caf16d0549aab5d8820c4228855410699e5e5654e037102e832858bc8",
+        "source_artifact": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000/working/binaries/05e630b314979d1d.exe"
+      },
+      "canonical_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+      "canonical_name": "Fast_Track_Strong_CUB",
+      "multi_tile": {
+        "algorithm": "RAKING_COMMUTATIVE_ONLY",
+        "ipt": 8,
+        "load": "LOAD_DEFAULT",
+        "tpb": 512,
+        "vec": 1
+      },
+      "policy_id": "05e630b314979d1d78699b2bab9eb5f34662b06ecd2fb639306a6a440f912a56",
+      "single_tile": {
+        "algorithm": "RAKING_COMMUTATIVE_ONLY",
+        "ipt": 8,
+        "load": "LOAD_DEFAULT",
+        "tpb": 512,
+        "vec": 1
+      },
+      "source_experiment": "exp_5c14c62bf38fd6e0"
+    },
+    "official_leader": {
+      "binary_provenance": {
+        "kind": "B3_materialized_exact_binary",
+        "sha256": "7f4021290c526563a025b88386c353fc5d064e0fb195ad2da0c0e31135192c69",
+        "source_artifact": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000/working/binaries/5028a7669bbaa5a2.exe"
+      },
+      "canonical_label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+      "canonical_name": "Official_leader",
+      "multi_tile": {
+        "algorithm": "WARP_REDUCTIONS",
+        "ipt": 8,
+        "load": "LOAD_DEFAULT",
+        "tpb": 512,
+        "vec": 2
+      },
+      "policy_id": "5028a7669bbaa5a2152e14f2b23fae34a2c2fd57fe63ccc4815ff7dc757e5cf3",
+      "single_tile": {
+        "algorithm": "WARP_REDUCTIONS",
+        "ipt": 8,
+        "load": "LOAD_DEFAULT",
+        "tpb": 512,
+        "vec": 2
+      },
+      "source_experiment": "exp_5c14c62bf38fd6e0"
+    }
+  },
+  "selection": {
+    "reason": "neither frozen dispatcher satisfies all independent-confirmation gates",
+    "selected": null
+  },
+  "stage_outcome": "DISPATCH_POTENTIAL_NOT_CONFIRMED",
+  "status": "PASS"
+}

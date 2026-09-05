@@ -1,0 +1,8 @@
+{
+  "name": "p2_small_n_probe_v1",
+  "policy_grid": {"TPB": [64, 128, 256], "IPT": [2, 4, 8, 16], "Vec": [1], "algorithm": "WARP_REDUCTIONS", "load": "LOAD_DEFAULT"},
+  "workloads": [256, 1024, 4095, 4096, 4097, 16384, 65536],
+  "passes": 2,
+  "protocol": "tuning_entropy_v1"
+  ,"nvbench_throttle_threshold": 0
+}

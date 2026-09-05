@@ -1,0 +1,894 @@
+{
+  "analysis_only_initially": true,
+  "candidate_targets": [
+    {
+      "N": 65536,
+      "confirmation_needed_initially": true,
+      "confirmation_result": "CONFIRMED_SELECTOR_POSITIVE",
+      "rank": 1,
+      "retained_classification": "DEFAULT_EQUIVALENT",
+      "why_interesting": "largest index8 residual (-2.47%)",
+      "why_not_yet_structural": "historically not reproduced; V2 selects Default"
+    },
+    {
+      "N": 4194304,
+      "confirmation_needed_initially": true,
+      "confirmation_result": "CONFIRMED_SELECTOR_POSITIVE",
+      "rank": 2,
+      "retained_classification": "OPTIMIZED",
+      "why_interesting": "index8 residual (-0.93%)",
+      "why_not_yet_structural": "C1 policy-sensitive; V2 is Best Single"
+    },
+    {
+      "N": 1048576,
+      "confirmation_needed_initially": false,
+      "confirmation_result": null,
+      "rank": 3,
+      "retained_classification": "NOISY_OR_UNSTABLE",
+      "why_interesting": "historical C1 tuning-resistant diagnostic",
+      "why_not_yet_structural": "C2 Oracle conflict remains unresolved; no new V2 anomaly"
+    },
+    {
+      "N": 16777216,
+      "confirmation_needed_initially": false,
+      "confirmation_result": null,
+      "rank": 4,
+      "retained_classification": "OPTIMIZED",
+      "why_interesting": "clear policy-mismatch recovery control",
+      "why_not_yet_structural": "Selector recovers Best Single regression"
+    },
+    {
+      "N": 1024,
+      "confirmation_needed_initially": false,
+      "confirmation_result": null,
+      "rank": 5,
+      "retained_classification": "OPTIMIZED",
+      "why_interesting": "strong tuning-success control",
+      "why_not_yet_structural": "positive optimization, not residual weakness"
+    }
+  ],
+  "canonical_paths": {
+    "b5": "results/experiments/exp_ce067c562294027c",
+    "b7": "results/experiments/exp_acb52bb49b06df25",
+    "b8": "results/experiments/exp_076b92be10f3d929",
+    "c1": "results/experiments/exp_5c14c62bf38fd6e0",
+    "c2": "results/experiments/exp_15b9c493f331effa",
+    "c3": "results/experiments/exp_cf629fe8bd04a482",
+    "c4": "results/experiments/exp_b37d421f45727523",
+    "c5": "results/experiments/exp_01e00ff04b0a3184",
+    "experiment": "results/experiments/exp_732d4038683f41a3"
+  },
+  "core11": {
+    "rows": [
+      {
+        "N": 256,
+        "classification": "DEFAULT_EQUIVALENT",
+        "current_interpretation": "frozen selector uses Default and shows no distinct residual",
+        "historical_c_evidence": "POLICY_SENSITIVE",
+        "round_stability_log_stdev": 0.0,
+        "selected_branch": "exact_N_256_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        }
+      },
+      {
+        "N": 1024,
+        "classification": "OPTIMIZED",
+        "current_interpretation": "confirmed exact-N positive optimization; retain as strong positive control",
+        "historical_c_evidence": "POLICY_SENSITIVE",
+        "round_stability_log_stdev": 0.11760698959137211,
+        "selected_branch": "exact_N_1024_confirmed_policy",
+        "selected_type": "BEST_SINGLE",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.07438119117289023
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.077217352988952
+          ],
+          "geometric_mean_ratio": 1.0251036509859983,
+          "max_ratio": 1.2500000277555765,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.07438119117289023,
+          "worst_absolute_deviation_from_1": 0.2500000277555765
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.049587460781926815,
+            0.1983498431277073
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0508374952648234,
+            1.2193889140412886
+          ],
+          "geometric_mean_ratio": 1.1319803850707135,
+          "max_ratio": 1.2500000277555765,
+          "median_ratio": 1.2500000277555765,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.11760698959137211,
+          "worst_absolute_deviation_from_1": 0.2500000277555765
+        }
+      },
+      {
+        "N": 4096,
+        "classification": "DEFAULT_EQUIVALENT",
+        "current_interpretation": "frozen selector uses Default and shows no distinct residual",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "round_stability_log_stdev": 0.0,
+        "selected_branch": "exact_N_4096_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        }
+      },
+      {
+        "N": 16384,
+        "classification": "DEFAULT_EQUIVALENT",
+        "current_interpretation": "frozen selector uses Default and shows no distinct residual",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "round_stability_log_stdev": 0.0,
+        "selected_branch": "exact_N_16384_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        }
+      },
+      {
+        "N": 65536,
+        "classification": "DEFAULT_EQUIVALENT",
+        "current_interpretation": "targeted confirmation is positive, but V2 itself selects Default; no policy-resistant residual remains",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY; C4 did not reproduce the earlier anomaly",
+        "round_stability_log_stdev": 0.04969775783084311,
+        "selected_branch": "exact_N_65536_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            -0.0017406789947080614,
+            0.0011675311966924489
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9982608351083234,
+            1.0011682130265669
+          ],
+          "geometric_mean_ratio": 0.9998089689827436,
+          "max_ratio": 1.0035087348390124,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9947915741480889,
+          "round_to_round_log_stdev": 0.0022138578805571954,
+          "worst_absolute_deviation_from_1": 0.005208425851911058
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            -0.06194461911251511,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9399349397808484,
+            1.0
+          ],
+          "geometric_mean_ratio": 0.9752996273061973,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 0.888888790202406,
+          "round_to_round_log_stdev": 0.04969775783084311,
+          "worst_absolute_deviation_from_1": 0.11111120979759403
+        },
+        "targeted_confirmation": {
+          "N": 65536,
+          "best_single_vs_default": {
+            "bootstrap_log_mean_interval_95": [
+              -0.003484371924272391,
+              0.054710880452503205
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.9965216914551802,
+              1.0562351922849864
+            ],
+            "geometric_mean_ratio": 1.017025744120891,
+            "max_ratio": 1.1162791619958121,
+            "median_ratio": 1.0,
+            "min_ratio": 0.9930554815406933,
+            "per_round": [
+              1.0,
+              0.9930554815406933,
+              1.0,
+              1.0,
+              0.998263858049363,
+              1.1162791619958121
+            ],
+            "round_to_round_log_stdev": 0.04569835704215997,
+            "valid_rounds": 6,
+            "worst_absolute_deviation_from_1": 0.11627916199581212
+          },
+          "result": "CONFIRMED_SELECTOR_POSITIVE",
+          "selected_branch": "exact_N_65536_default",
+          "selected_type": "DEFAULT",
+          "selector_v2_vs_best_single": {
+            "bootstrap_log_mean_interval_95": [
+              -0.04889137725623898,
+              0.05889157333934145
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.9522845638429187,
+              1.0606602306582886
+            ],
+            "geometric_mean_ratio": 1.0050961666939375,
+            "max_ratio": 1.1250001249000938,
+            "median_ratio": 1.0,
+            "min_ratio": 0.9020978948010184,
+            "per_round": [
+              1.0,
+              1.1250001249000938,
+              1.0,
+              1.0,
+              1.015873098621477,
+              0.9020978948010184
+            ],
+            "round_to_round_log_stdev": 0.0701163163963012,
+            "valid_rounds": 6,
+            "worst_absolute_deviation_from_1": 0.12500012490009382
+          },
+          "selector_v2_vs_default": {
+            "bootstrap_log_mean_interval_95": [
+              0.00116145730809081,
+              0.05774233268706091
+            ],
+            "bootstrap_ratio_interval_95": [
+              1.001162132060837,
+              1.0594419769703747
+            ],
+            "geometric_mean_ratio": 1.022208676844957,
+            "max_ratio": 1.1171875407660028,
+            "median_ratio": 1.0034965410233336,
+            "min_ratio": 1.0,
+            "per_round": [
+              1.0,
+              1.1171875407660028,
+              1.0,
+              1.0,
+              1.0141093987184366,
+              1.0069930820466673
+            ],
+            "round_to_round_log_stdev": 0.04388566337347182,
+            "valid_rounds": 6,
+            "worst_absolute_deviation_from_1": 0.1171875407660028
+          }
+        }
+      },
+      {
+        "N": 262144,
+        "classification": "LOW_PRIORITY",
+        "current_interpretation": "no policy-resistant, stable structural anomaly in retained evidence",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "round_stability_log_stdev": 0.0,
+        "selected_branch": "exact_N_262144_confirmed_policy",
+        "selected_type": "PER_N_TUNED",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        }
+      },
+      {
+        "N": 1048576,
+        "classification": "NOISY_OR_UNSTABLE",
+        "current_interpretation": "historical C2 Oracle gate remains unresolved; final Selector V2 has no new residual evidence",
+        "historical_c_evidence": "TUNING_RESISTANT_CANDIDATE; C2=ORACLE_CONFLICT_UNRESOLVED",
+        "round_stability_log_stdev": 0.01576454522685797,
+        "selected_branch": "exact_N_1048576_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            -0.01127689642557395,
+            -0.00011570939114461182
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9887864494324313,
+            0.9998842973029288
+          ],
+          "geometric_mean_ratio": 0.9960176822593766,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9677419317869783,
+          "round_to_round_log_stdev": 0.010820964669032953,
+          "worst_absolute_deviation_from_1": 0.032258068213021684
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.0031279184171563337,
+            0.02093490514850924
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.003132815458486,
+            1.0211555775033236
+          ],
+          "geometric_mean_ratio": 1.0104692752148214,
+          "max_ratio": 1.0333333372807931,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9994794432765388,
+          "round_to_round_log_stdev": 0.01576454522685797,
+          "worst_absolute_deviation_from_1": 0.03333333728079313
+        }
+      },
+      {
+        "N": 4194304,
+        "classification": "OPTIMIZED",
+        "current_interpretation": "targeted confirmation is positive with the frozen Best Single branch; no residual regression remains",
+        "historical_c_evidence": "POLICY_SENSITIVE; C1 policy-sensitive diagnostic",
+        "round_stability_log_stdev": 0.03968243880433606,
+        "selected_branch": "exact_N_4194304_confirmed_policy",
+        "selected_type": "BEST_SINGLE",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0
+          ],
+          "geometric_mean_ratio": 1.0,
+          "max_ratio": 1.0,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0,
+          "worst_absolute_deviation_from_1": 0.0
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            -0.0370087421816208,
+            0.0065577872187357
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9636677107540793,
+            1.0065793365849716
+          ],
+          "geometric_mean_ratio": 0.990663114358247,
+          "max_ratio": 1.0102041193645166,
+          "median_ratio": 1.0,
+          "min_ratio": 0.8918918815114282,
+          "round_to_round_log_stdev": 0.03968243880433606,
+          "worst_absolute_deviation_from_1": 0.10810811848857182
+        },
+        "targeted_confirmation": {
+          "N": 4194304,
+          "best_single_vs_default": {
+            "bootstrap_log_mean_interval_95": [
+              -0.062121974756134395,
+              0.06236109134533057
+            ],
+            "bootstrap_ratio_interval_95": [
+              0.9397682517966076,
+              1.0643466016942298
+            ],
+            "geometric_mean_ratio": 1.0001594237660822,
+            "max_ratio": 1.1326531167125244,
+            "median_ratio": 1.0002391737750551,
+            "min_ratio": 0.8828828396309505,
+            "per_round": [
+              0.8828828396309505,
+              1.0,
+              1.0,
+              1.1326531167125244,
+              1.0004783475501102,
+              1.0004783475501102
+            ],
+            "round_to_round_log_stdev": 0.07878080108189056,
+            "valid_rounds": 6,
+            "worst_absolute_deviation_from_1": 0.13265311671252444
+          },
+          "result": "CONFIRMED_SELECTOR_POSITIVE",
+          "selected_branch": "exact_N_4194304_confirmed_policy",
+          "selected_type": "BEST_SINGLE",
+          "selector_v2_vs_best_single": {
+            "bootstrap_log_mean_interval_95": [
+              0.0,
+              0.06228138581559851
+            ],
+            "bootstrap_ratio_interval_95": [
+              1.0,
+              1.0642617707653153
+            ],
+            "geometric_mean_ratio": 1.0209774593826988,
+            "max_ratio": 1.1326531167125244,
+            "median_ratio": 1.0,
+            "min_ratio": 1.0,
+            "per_round": [
+              1.1326531167125244,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "round_to_round_log_stdev": 0.050852538573876754,
+            "valid_rounds": 6,
+            "worst_absolute_deviation_from_1": 0.13265311671252444
+          },
+          "selector_v2_vs_default": {
+            "bootstrap_log_mean_interval_95": [
+              7.970552973206291e-05,
+              0.06244079687506263
+            ],
+            "bootstrap_ratio_interval_95": [
+              1.0000797087063023,
+              1.064431439384908
+            ],
+            "geometric_mean_ratio": 1.0211402274543586,
+            "max_ratio": 1.1326531167125244,
+            "median_ratio": 1.0002391737750551,
+            "min_ratio": 1.0,
+            "per_round": [
+              1.0,
+              1.0,
+              1.0,
+              1.1326531167125244,
+              1.0004783475501102,
+              1.0004783475501102
+            ],
+            "round_to_round_log_stdev": 0.05077498394461122,
+            "valid_rounds": 6,
+            "worst_absolute_deviation_from_1": 0.13265311671252444
+          }
+        }
+      },
+      {
+        "N": 16777216,
+        "classification": "OPTIMIZED",
+        "current_interpretation": "Selector V2 recovers the Best Single regression; policy-mismatch recovery, not a weak regime",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "round_stability_log_stdev": 0.06599558082777342,
+        "selected_branch": "exact_N_16777216_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            -0.0015048468346041224,
+            0.04407786922476699
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9984962848796369,
+            1.0450637300225822
+          ],
+          "geometric_mean_ratio": 1.0143003922409535,
+          "max_ratio": 1.1412741538263138,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9972376766366156,
+          "round_to_round_log_stdev": 0.04427027683746688,
+          "worst_absolute_deviation_from_1": 0.1412741538263138
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            -0.04411140386414769,
+            0.04387247087048962
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9568473550424443,
+            1.0448490976956386
+          ],
+          "geometric_mean_ratio": 0.9998610761976101,
+          "max_ratio": 1.1412741538263138,
+          "median_ratio": 1.0,
+          "min_ratio": 0.8765132495399881,
+          "round_to_round_log_stdev": 0.06599558082777342,
+          "worst_absolute_deviation_from_1": 0.1412741538263138
+        }
+      },
+      {
+        "N": 67108864,
+        "classification": "OPTIMIZED",
+        "current_interpretation": "Selector V2 recovers the Best Single regression; policy-mismatch recovery, not a weak regime",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "round_stability_log_stdev": 0.0005799053546380005,
+        "selected_branch": "exact_N_67108864_confirmed_policy",
+        "selected_type": "PER_N_TUNED",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0004837176372760565,
+            0.04581538995435788
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0004838346475182,
+            1.0468811283436448
+          ],
+          "geometric_mean_ratio": 1.015880201330881,
+          "max_ratio": 1.1453437226017444,
+          "median_ratio": 1.0008710709091926,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.044984034857290855,
+          "worst_absolute_deviation_from_1": 0.14534372260174444
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.0004837176372760565,
+            0.0012084163320010756
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0004838346475182,
+            1.001209146761208
+          ],
+          "geometric_mean_ratio": 1.000846467116149,
+          "max_ratio": 1.0017421418183854,
+          "median_ratio": 1.0008710709091926,
+          "min_ratio": 1.0,
+          "round_to_round_log_stdev": 0.0005799053546380005,
+          "worst_absolute_deviation_from_1": 0.0017421418183853898
+        }
+      },
+      {
+        "N": 268435456,
+        "classification": "DEFAULT_EQUIVALENT",
+        "current_interpretation": "frozen selector uses Default and shows no distinct residual",
+        "historical_c_evidence": "ALREADY_GOOD_OR_LOW_PRIORITY",
+        "round_stability_log_stdev": 0.001604390291049909,
+        "selected_branch": "exact_N_268435456_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            -0.0017697363359505452,
+            0.0015797690043896167
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9982318287240148,
+            1.0015810174967998
+          ],
+          "geometric_mean_ratio": 0.9999368136600275,
+          "max_ratio": 1.0050914127945656,
+          "median_ratio": 1.0002303592305017,
+          "min_ratio": 0.9948180062774405,
+          "round_to_round_log_stdev": 0.002718786979729096,
+          "worst_absolute_deviation_from_1": 0.0051819937225594526
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            -0.0016250629202724661,
+            0.0001539794709014647
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9983762567795131,
+            1.0001539913263486
+          ],
+          "geometric_mean_ratio": 0.9994634280306972,
+          "max_ratio": 1.0005786162767454,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9952894076029718,
+          "round_to_round_log_stdev": 0.001604390291049909,
+          "worst_absolute_deviation_from_1": 0.0047105923970282015
+        }
+      }
+    ],
+    "source": "B/index8 final same-run plus C/index1--index5 canonical artifacts"
+  },
+  "correctness": {
+    "atol": 0.0001,
+    "rtol": 1e-05,
+    "semantics": "Primary FP32 SUM V1",
+    "unresolved_failures": 0
+  },
+  "environment_validity": {
+    "adaptive_thermal_v2": true,
+    "anchor_guard": "results/experiments/exp_5c14c62bf38fd6e0/raw/guard_calibration/guard_calibration.json",
+    "anchor_guard_v1": true,
+    "cccl": {
+      "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+      "dirty": false,
+      "upstream": "https://github.com/NVIDIA/cccl.git"
+    },
+    "valid": true
+  },
+  "frozen_binary_provenance": {
+    "Best_Single_Global_Direct": {
+      "actual_sha256": "46d5baf0aeaa67b0e4547e34a6ec7771c0a3b9637f51a34856ecea42caf18009",
+      "expected_sha256": "46d5baf0aeaa67b0e4547e34a6ec7771c0a3b9637f51a34856ecea42caf18009",
+      "match": true,
+      "path": "results/experiments/exp_acb52bb49b06df25/working/b4_binaries/best_single.exe"
+    },
+    "CUB_Default_Direct": {
+      "actual_sha256": "b824c20762815c83d05003cdeaca184c3367688dca95deac9bbfd790ecb02326",
+      "expected_sha256": "b824c20762815c83d05003cdeaca184c3367688dca95deac9bbfd790ecb02326",
+      "match": true,
+      "path": "results/experiments/exp_acb52bb49b06df25/working/b4_binaries/default_reused_index6.exe"
+    },
+    "Workload_Aware_Selector": {
+      "actual_sha256": "4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f",
+      "expected_sha256": "4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f",
+      "match": true,
+      "path": "results/experiments/exp_acb52bb49b06df25/working/b4_binaries/selector_v2_final.exe"
+    }
+  },
+  "historical_two_p20_status": "ORACLE_CONFLICT_UNRESOLVED",
+  "n1024_role": "positive_control",
+  "n65536_status": "CONFIRMED_SELECTOR_POSITIVE",
+  "new_policy_search_count": 0,
+  "primary_target": null,
+  "recommended_next_stage": "WEB_GPT_DECISION_REQUIRED",
+  "rounds_completed": 6,
+  "secondary_targets": [],
+  "stage": "C_weak_regime/index6",
+  "status": "PRIMARY_V1_FINAL_NO_ACTIONABLE_PROFILING_TARGET",
+  "targeted_confirmation": {
+    "any_structural_candidate": false,
+    "targets": {
+      "4194304": {
+        "N": 4194304,
+        "best_single_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            -0.062121974756134395,
+            0.06236109134533057
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9397682517966076,
+            1.0643466016942298
+          ],
+          "geometric_mean_ratio": 1.0001594237660822,
+          "max_ratio": 1.1326531167125244,
+          "median_ratio": 1.0002391737750551,
+          "min_ratio": 0.8828828396309505,
+          "per_round": [
+            0.8828828396309505,
+            1.0,
+            1.0,
+            1.1326531167125244,
+            1.0004783475501102,
+            1.0004783475501102
+          ],
+          "round_to_round_log_stdev": 0.07878080108189056,
+          "valid_rounds": 6,
+          "worst_absolute_deviation_from_1": 0.13265311671252444
+        },
+        "result": "CONFIRMED_SELECTOR_POSITIVE",
+        "selected_branch": "exact_N_4194304_confirmed_policy",
+        "selected_type": "BEST_SINGLE",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            0.0,
+            0.06228138581559851
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0,
+            1.0642617707653153
+          ],
+          "geometric_mean_ratio": 1.0209774593826988,
+          "max_ratio": 1.1326531167125244,
+          "median_ratio": 1.0,
+          "min_ratio": 1.0,
+          "per_round": [
+            1.1326531167125244,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "round_to_round_log_stdev": 0.050852538573876754,
+          "valid_rounds": 6,
+          "worst_absolute_deviation_from_1": 0.13265311671252444
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            7.970552973206291e-05,
+            0.06244079687506263
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0000797087063023,
+            1.064431439384908
+          ],
+          "geometric_mean_ratio": 1.0211402274543586,
+          "max_ratio": 1.1326531167125244,
+          "median_ratio": 1.0002391737750551,
+          "min_ratio": 1.0,
+          "per_round": [
+            1.0,
+            1.0,
+            1.0,
+            1.1326531167125244,
+            1.0004783475501102,
+            1.0004783475501102
+          ],
+          "round_to_round_log_stdev": 0.05077498394461122,
+          "valid_rounds": 6,
+          "worst_absolute_deviation_from_1": 0.13265311671252444
+        }
+      },
+      "65536": {
+        "N": 65536,
+        "best_single_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            -0.003484371924272391,
+            0.054710880452503205
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9965216914551802,
+            1.0562351922849864
+          ],
+          "geometric_mean_ratio": 1.017025744120891,
+          "max_ratio": 1.1162791619958121,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9930554815406933,
+          "per_round": [
+            1.0,
+            0.9930554815406933,
+            1.0,
+            1.0,
+            0.998263858049363,
+            1.1162791619958121
+          ],
+          "round_to_round_log_stdev": 0.04569835704215997,
+          "valid_rounds": 6,
+          "worst_absolute_deviation_from_1": 0.11627916199581212
+        },
+        "result": "CONFIRMED_SELECTOR_POSITIVE",
+        "selected_branch": "exact_N_65536_default",
+        "selected_type": "DEFAULT",
+        "selector_v2_vs_best_single": {
+          "bootstrap_log_mean_interval_95": [
+            -0.04889137725623898,
+            0.05889157333934145
+          ],
+          "bootstrap_ratio_interval_95": [
+            0.9522845638429187,
+            1.0606602306582886
+          ],
+          "geometric_mean_ratio": 1.0050961666939375,
+          "max_ratio": 1.1250001249000938,
+          "median_ratio": 1.0,
+          "min_ratio": 0.9020978948010184,
+          "per_round": [
+            1.0,
+            1.1250001249000938,
+            1.0,
+            1.0,
+            1.015873098621477,
+            0.9020978948010184
+          ],
+          "round_to_round_log_stdev": 0.0701163163963012,
+          "valid_rounds": 6,
+          "worst_absolute_deviation_from_1": 0.12500012490009382
+        },
+        "selector_v2_vs_default": {
+          "bootstrap_log_mean_interval_95": [
+            0.00116145730809081,
+            0.05774233268706091
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.001162132060837,
+            1.0594419769703747
+          ],
+          "geometric_mean_ratio": 1.022208676844957,
+          "max_ratio": 1.1171875407660028,
+          "median_ratio": 1.0034965410233336,
+          "min_ratio": 1.0,
+          "per_round": [
+            1.0,
+            1.1171875407660028,
+            1.0,
+            1.0,
+            1.0141093987184366,
+            1.0069930820466673
+          ],
+          "round_to_round_log_stdev": 0.04388566337347182,
+          "valid_rounds": 6,
+          "worst_absolute_deviation_from_1": 0.1171875407660028
+        }
+      }
+    }
+  },
+  "targeted_confirmation_executed": true
+}

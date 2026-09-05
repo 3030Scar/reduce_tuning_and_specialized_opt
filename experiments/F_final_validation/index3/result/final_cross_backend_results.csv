@@ -1,0 +1,155 @@
+N,backend,implementation,time_ms,correctness,rounds,samples_per_round,protocol,data_source,comparison_class
+256,GPU,G0,0.0640479993307963,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G1,0.05427200085250661,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G2,0.05529600093723275,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G3,0.05427200085250661,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G4,0.05529600093723275,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G5,0.05529600093723275,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G6,0.05488000169862062,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G7,0.05427200085250661,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G8,0.05427200085250661,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,G9,0.05836800119141117,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+256,GPU,CUB Default,0.004095999884157209,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+256,GPU,Best Single Global Tuned CUB,0.004095999884157209,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+256,GPU,Workload-Aware Tuned CUB V4,0.004095999884157209,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+256,CPU,C0-FP32,0.000123720004922,PASS,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+1024,GPU,G0,0.0798719993326813,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G1,0.05836800119141117,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G2,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G3,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G4,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G5,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G6,0.05945599696133286,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G7,0.05427200085250661,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G8,0.05529600093723275,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,G9,0.05734400110668503,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1024,GPU,CUB Default,0.005119999968883349,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+1024,GPU,Best Single Global Tuned CUB,0.005119999968883349,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+1024,GPU,Workload-Aware Tuned CUB V4,0.005119999968883349,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+1024,CPU,C0-FP32,0.0005855799827255001,PASS,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+4096,GPU,G0,0.08908800373319536,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G1,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G2,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G3,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G4,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G5,0.06041600136086345,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G6,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G7,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G8,0.05943999894952867,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,G9,0.05632000102195889,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4096,GPU,CUB Default,0.005119999968883349,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+4096,GPU,Best Single Global Tuned CUB,0.005119999968883349,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+4096,GPU,Workload-Aware Tuned CUB V4,0.005119999968883349,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+4096,CPU,C0-FP32,0.00289999996312,PASS,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+16384,GPU,G0,0.11468800221337005,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G1,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G2,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G3,0.05950400009169243,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G4,0.06041600136086345,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G5,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G6,0.059952000810881145,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G7,0.059984000472468324,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G8,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,G9,0.05947199861111585,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16384,GPU,CUB Default,0.008191999768314417,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+16384,GPU,Best Single Global Tuned CUB,0.008191999768314417,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+16384,GPU,Workload-Aware Tuned CUB V4,0.008191999768314417,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+16384,CPU,C0-FP32,0.0103000001982,PASS,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+65536,GPU,G0,0.12032000449835323,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G1,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G2,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G3,0.06041600136086345,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G4,0.06041600136086345,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G5,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G6,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G7,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G8,0.05939200127613731,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,G9,0.06246400153031573,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+65536,GPU,CUB Default,0.008191999768314417,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+65536,GPU,Best Single Global Tuned CUB,0.008191999768314417,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+65536,GPU,Workload-Aware Tuned CUB V4,0.008191999768314417,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+65536,CPU,C0-FP32,0.0399999991059,PASS,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+262144,GPU,G0,0.12287999561522156,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G1,0.06553599814651534,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G2,0.06553599814651534,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G3,0.06656000186922029,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G4,0.06246400153031573,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G5,0.06143999780761078,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G6,0.06259200017666444,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G7,0.06348799797706306,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G8,0.06246400153031573,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,G9,0.06348799797706306,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+262144,GPU,CUB Default,0.014336000276671257,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+262144,GPU,Best Single Global Tuned CUB,0.014336000276671257,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+262144,GPU,Workload-Aware Tuned CUB V4,0.013312000191945117,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+262144,CPU,C0-FP32,0.158600002527,PASS,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+1048576,GPU,G0,0.16230400069616735,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G1,0.09420800051884726,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G2,0.09420800051884726,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G3,0.09318400407209992,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G4,0.08191999950213358,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G5,0.08089599577942863,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G6,0.08097599493339658,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G7,0.08089599577942863,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G8,0.08089599577942863,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,G9,0.08191999950213358,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+1048576,GPU,CUB Default,0.03174399898853153,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+1048576,GPU,Best Single Global Tuned CUB,0.03174399898853153,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+1048576,GPU,Workload-Aware Tuned CUB V4,0.03174399898853153,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+1048576,CPU,C0-FP32,0.632650017738,FAIL,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+4194304,GPU,G0,0.2775040047708899,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G1,0.20070398750249296,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G2,0.19967999833170325,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G3,0.19967999833170325,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G4,0.15257600171025842,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G5,0.15052799426484853,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G6,0.1515520125394687,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G7,0.15052799426484853,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G8,0.15052799426484853,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,G9,0.15871999494265765,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+4194304,GPU,CUB Default,0.10137599747395143,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+4194304,GPU,Best Single Global Tuned CUB,0.10137599747395143,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+4194304,GPU,Workload-Aware Tuned CUB V4,0.10137599747395143,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+4194304,CPU,C0-FP32,2.52880001068,FAIL,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+16777216,GPU,G0,0.8703999919816852,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G1,0.6328320014290512,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G2,0.6133760325610638,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G3,0.6154239526949823,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G4,0.42188799125142395,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G5,0.4198400129098445,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G6,0.41881599463522434,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G7,0.41881599463522434,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G8,0.41881599463522434,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,G9,0.42188799125142395,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+16777216,GPU,CUB Default,0.37068797973915935,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+16777216,GPU,Best Single Global Tuned CUB,0.3716320206876844,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+16777216,GPU,Workload-Aware Tuned CUB V4,0.37068797973915935,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+16777216,CPU,C0-FP32,10.150750160200001,FAIL,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+67108864,GPU,G0,3.5476479679346085,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G1,2.1534720435738564,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G2,2.1135357674211264,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G3,2.1360639948397875,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G4,1.2432799558155239,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G5,1.239040051586926,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G6,1.239040051586926,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G7,1.235967967659235,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G8,1.235967967659235,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,G9,1.2406400637701154,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+67108864,GPU,CUB Default,1.1745280353352427,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+67108864,GPU,Best Single Global Tuned CUB,1.1745280353352427,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+67108864,GPU,Workload-Aware Tuned CUB V4,1.1743840295821428,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+67108864,CPU,C0-FP32,40.722000122050005,FAIL,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32
+268435456,GPU,G0,14.315520413219929,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G1,8.422400802373886,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G2,8.267776109278202,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G3,8.252928033471107,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G4,4.546080017462373,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G5,4.527712007984519,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G6,4.526080098003149,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G7,4.512319806963205,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G8,4.506624070927501,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,G9,4.508160054683685,PASS,9,100,g1_cross_backend_nvbench_compatible_v1,fresh_classic_nvbench,fresh_classic_nvbench
+268435456,GPU,CUB Default,4.396544070914388,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+268435456,GPU,Best Single Global Tuned CUB,4.398592049255967,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+268435456,GPU,Workload-Aware Tuned CUB V4,4.396032076328993,PASS,9,100,B/index10 formal frozen-V4,historical_b10_cub,historical_b10_cub
+268435456,CPU,C0-FP32,163.24155426049998,FAIL,9,100,f3_cpu_fp32_semantic_closure_v1,fresh_cpu_fp32,fresh_cpu_fp32

@@ -1,0 +1,74 @@
+reduce_tuning_and_specialized_opt/
+|-- AGENTS.md
+|-- CMakeLists.txt
+|-- CMakePresets.json
+|-- README.md
+|-- analysis/
+|   |-- load_results.py
+|   |-- oracle.py
+|   |-- plots.py
+|   |-- scoring.py
+|   |-- statistics.py
+|   `-- weak_regime.py
+|-- cmake/
+|   |-- CompilerOptions.cmake
+|   |-- CudaArch.cmake
+|   `-- Dependencies.cmake
+|-- configs/
+|   |-- experiments/examples/p0_smoke.json
+|   |-- protocols/{tuning_entropy_v1.yaml,final_cold_v1.yaml}
+|   |-- search_spaces/cub_official_v1.yaml
+|   `-- workloads/{core_v1.yaml,official_v1.yaml}
+|-- docs/
+|   |-- GPU_Reduce_多阶段实验与决策工作流.md
+|   |-- GPU_Reduce_工程框架设计.md
+|   |-- GPU_Reduce_统一评估框架设计思路.md
+|   `-- 研究方向.md
+|-- experiments/A_pilot/index1/
+|   |-- decision.md
+|   `-- result/
+|       |-- artifact_index.md
+|       |-- build_report.md
+|       |-- changes.md
+|       |-- dependency_lock.json
+|       |-- environment.json
+|       |-- git_status.txt
+|       |-- issues.md
+|       |-- smoke_results.json
+|       |-- summary.md
+|       |-- tree.txt
+|       `-- upstream_audit.md
+|-- runner/reduce_harness/
+|   |-- artifacts.py
+|   |-- cli.py
+|   |-- config.py
+|   |-- correctness.py
+|   |-- cub_tuner.py
+|   |-- environment.py
+|   |-- identity.py
+|   |-- nvbench.py
+|   |-- policy.py
+|   |-- scheduler.py
+|   |-- search_space.py
+|   |-- storage.py
+|   |-- telemetry.py
+|   `-- workload.py
+|-- scripts/
+|   |-- capture_environment.py
+|   |-- run_smoke.py
+|   |-- setup_dependencies.py
+|   `-- verify_third_party_clean.py
+|-- src/
+|   |-- benchmarks/{cub_reduce_project_bench.cu,correctness_probe.cu,smoke_reduce.cu}
+|   |-- common/{benchmark_common.cuh,cuda_check.cuh,types.cuh}
+|   `-- implementations/
+|       |-- cub/{cub_policy_selector.cuh,cub_reduce_adapter.cuh}
+|       |-- external/README.md
+|       `-- specialized/README.md
+|-- tests/
+|   |-- gpu_smoke/test_gpu_smoke.py
+|   |-- integration/test_analysis.py
+|   `-- unit/{test_artifacts.py,test_config.py,test_identity.py,test_nvbench.py,test_storage.py}
+|-- third_party/cccl/  [git submodule; internals omitted]
+|-- build/             [generated; omitted]
+`-- results/           [append-only runtime evidence; internals indexed in artifact_index.md]

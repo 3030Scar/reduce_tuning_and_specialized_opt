@@ -1,0 +1,49 @@
+{
+  "status": "CONTROLLED_ENV_FINAL_SELECTOR_V3_CONFIRMED",
+  "stage": "B_strong_cub/index9",
+  "protocol": "controlled_hybrid_rerank_v1",
+  "canonical_experiment": "results/experiments/exp_0d87445c3a3ac6e1",
+  "environment": {
+    "hybrid_mode_attested": true,
+    "room_temperature_control_attested": true,
+    "programmatically_verified": {
+      "cccl_commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+      "cccl_dirty": false,
+      "initial_gpu_state": "P8, 31 C, 8% utilization"
+    },
+    "not_programmatically_verified": ["Laptop MUX/Hybrid routing", "manufacturer performance mode", "room temperature"]
+  },
+  "binary_inventory": {
+    "eligible_retained_unique": 616,
+    "phase_c_applicable_states": 1965,
+    "invalid_or_superseded": 0,
+    "missing_historical": 10,
+    "recovered_missing": 10
+  },
+  "rerank": {"phase_c_successful_segments": 77, "recovery_rerank_states": 10, "core11_topk": "rerank_topk.md"},
+  "old_selector_v2_map": {"composition": {"default": 7, "best_single": 2, "per_n_tuned": 2}},
+  "final_selector_v3_map": {
+    "composition": {"default": 8, "best_single": 1, "per_n_tuned": 2},
+    "map_changed_N": [262144, 4194304, 268435456],
+    "unknown_N_fallback": "CUB_Default",
+    "details": "final_policy_map_v3.md"
+  },
+  "confirmation": {"rounds_per_N": 9, "correctness_unresolved_failures": 0},
+  "final_validation": {
+    "rounds": 9,
+    "v3_vs_default_gm": 1.007030226647853,
+    "best_single_vs_default_gm": 1.0042841281754136,
+    "v3_vs_best_single_gm": 1.0027343840208134,
+    "v3_vs_v2_gm": 0.9957513039536109
+  },
+  "variability": {
+    "controlled_environment_cross_round_log_stdev": {
+      "best_single_vs_default": 0.024461206075253757,
+      "v3_vs_default": 0.030909763411447244,
+      "v3_vs_best_single": 0.011638318209924609,
+      "v3_vs_v2": 0.008199964931671622
+    },
+    "conclusion": "No evidence supports claiming a material cross-round variability reduction."
+  },
+  "recommended_next_stage": "WEB_GPT_DECISION_REQUIRED"
+}

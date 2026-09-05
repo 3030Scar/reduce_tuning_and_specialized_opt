@@ -178,6 +178,30 @@ target_include_directories(c5_alignment_bench PRIVATE "${C5_GENERATED_DIR}")
 target_link_libraries(c5_alignment_bench PRIVATE reduce_common nvbench::main reduce_nvbench_helper)
 target_compile_options(c5_alignment_bench PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:--extended-lambda>)
 
+# C_weak_regime/index8 is deliberately independent of CUB/NVBench: it measures
+# only a device-to-device streaming copy with CUDA events.
+add_executable(c8_memory_bandwidth src/benchmarks/c8_memory_bandwidth.cu)
+target_link_libraries(c8_memory_bandwidth PRIVATE reduce_common)
+
+# F_final_validation/index1: independent historical teaching baselines.
+add_executable(classic_reduce_bench src/benchmarks/classic_reduce_bench.cu)
+target_link_libraries(classic_reduce_bench PRIVATE reduce_common)
+
+# F_final_validation/index3: semantic closure for the existing single-threaded
+# CPU serial reference.  This target deliberately has no CUDA, CUB, NVBench,
+# OpenMP, SIMD, or policy-search dependency; it changes only the accumulator
+# from the historical FP64 reference to strict FP32.
+add_executable(c0_fp32_serial src/benchmarks/c0_fp32_serial.cpp)
+
+# F_final_validation/index2 (whose decision names the G optional extension)
+# measures the already-frozen G0--G9 algorithms through the same pinned
+# NVBench dependency as the CUB experiments.  This is deliberately a single
+# binary: every benchmark entry below is a fixed existing implementation, not
+# a tuning dimension.
+add_executable(classic_reduce_nvbench src/benchmarks/classic_reduce_bench.cu)
+target_compile_definitions(classic_reduce_nvbench PRIVATE CLASSIC_REDUCE_NVBENCH=1)
+target_link_libraries(classic_reduce_nvbench PRIVATE reduce_common nvbench::main)
+
 add_executable(reduce_smoke src/benchmarks/smoke_reduce.cu)
 target_link_libraries(reduce_smoke PRIVATE reduce_common)
 

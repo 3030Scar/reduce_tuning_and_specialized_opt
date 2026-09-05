@@ -1,0 +1,343 @@
+{
+  "blockers": [],
+  "canonical_paths": {
+    "experiment": "results/experiments/exp_b501662c9d897e1e"
+  },
+  "composition": {
+    "best_single": 1,
+    "default": 4,
+    "per_n_tuned": 6
+  },
+  "correctness": {
+    "atol": 0.0001,
+    "rtol": 1e-05,
+    "unresolved_failures": 0
+  },
+  "cost": {
+    "build_attempts": {
+      "attempts": 989,
+      "wall_time_s": 9102.468000000012
+    },
+    "measurement_attempts": {
+      "attempts": 194,
+      "wall_time_s": 0.0
+    }
+  },
+  "docs_audit": {
+    "aggressive_optimization_principle_written": true,
+    "conflicting_current_rules_fixed": true,
+    "dispatch_principle_written": true
+  },
+  "environment_validity": {
+    "adaptive_thermal_v2": true,
+    "anchor_guard_v1": true,
+    "cccl": {
+      "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+      "dirty": false,
+      "upstream": "https://github.com/NVIDIA/cccl.git"
+    },
+    "valid": true
+  },
+  "final_dispatch": {
+    "best_single_core11_gm_vs_default": 1.0050849430381579,
+    "core11_gm_vs_best_single": 0.9987459675588071,
+    "core11_gm_vs_default": 1.0038245339134335,
+    "selection_rule": "report all valid results; no retrospective global/material/direction gate",
+    "valid_rounds": 9
+  },
+  "per_n": {
+    "1024": {
+      "N": 1024,
+      "candidate_count_new": 0,
+      "candidate_count_retained": 16,
+      "finalist_count": 2,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0251036509859985,
+        "speedup_vs_default": 1.080906741909816,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 4.412282153054883e-06,
+        "default_latency_geometric_mean_s": 5.119999968883353e-06,
+        "selected_latency_geometric_mean_s": 4.412282153054883e-06,
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.1603972255805246,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "B/index5 frozen confirmed N=1024 winner",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_16.tpb_256.vec_4.warp_reductions.load_ldg__single.ipt_10.tpb_1024.vec_1.raking_commutative_only.load_default",
+      "selected_type": "PER_N_TUNED"
+    },
+    "1048576": {
+      "N": 1048576,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 13,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0140041698430635,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 3.12639039646097e-05,
+        "default_latency_geometric_mean_s": 3.1207626480253004e-05,
+        "selected_latency_geometric_mean_s": 3.12639039646097e-05,
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 0.9981999214039164,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "CUB Default",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "CUB_Default",
+      "selected_type": "DEFAULT"
+    },
+    "16384": {
+      "N": 16384,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 16,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 7.606278003843572e-06,
+        "default_latency_geometric_mean_s": 7.606278003843572e-06,
+        "selected_latency_geometric_mean_s": 7.606278003843572e-06,
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "CUB Default",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_BOUNDARY_TOP_EXACTLY_1.0",
+      "selected_policy": "CUB_Default",
+      "selected_type": "DEFAULT"
+    },
+    "16777216": {
+      "N": 16777216,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 15,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.0147525896098684,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 0.00036977765319041317,
+        "default_latency_geometric_mean_s": 0.00036977765319041317,
+        "selected_latency_geometric_mean_s": 0.00036977765319041317,
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "Best Single Global candidate",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+      "selected_type": "BEST_SINGLE"
+    },
+    "256": {
+      "N": 256,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 16,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0251036509859983,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 4.5230465442769256e-06,
+        "default_latency_geometric_mean_s": 4.3042302588727706e-06,
+        "selected_latency_geometric_mean_s": 4.582628704160423e-06,
+        "speedup_vs_best_single": 0.9869982571729176,
+        "speedup_vs_default": 0.9392491813628924,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "CUB Default",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "CUB_Default",
+      "selected_type": "DEFAULT"
+    },
+    "262144": {
+      "N": 262144,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 14,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0169405421434097,
+        "speedup_vs_default": 1.0086012113871308,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 1.3863626970068045e-05,
+        "default_latency_geometric_mean_s": 1.3863626970068045e-05,
+        "selected_latency_geometric_mean_s": 1.374488243208142e-05,
+        "speedup_vs_best_single": 1.0086391817880853,
+        "speedup_vs_default": 1.0086391817880853,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "B/index6 Wave-1 3x discovery Top-3",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default",
+      "selected_type": "PER_N_TUNED"
+    },
+    "268435456": {
+      "N": 268435456,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 15,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0000412726247512,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 0.0044737454352372745,
+        "default_latency_geometric_mean_s": 0.0044060443410224165,
+        "selected_latency_geometric_mean_s": 0.004477892560905561,
+        "speedup_vs_best_single": 0.999073866643319,
+        "speedup_vs_default": 0.9839549031367079,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "CUB Default",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "CUB_Default",
+      "selected_type": "DEFAULT"
+    },
+    "4096": {
+      "N": 4096,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 15,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0251036509859983,
+        "speedup_vs_default": 1.0251036509859983,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 4.7529869015541805e-06,
+        "default_latency_geometric_mean_s": 4.7529869015541805e-06,
+        "selected_latency_geometric_mean_s": 4.7529869015541805e-06,
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.0,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "B/index6 Wave-1 3x discovery Top-3",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default",
+      "selected_type": "PER_N_TUNED"
+    },
+    "4194304": {
+      "N": 4194304,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 16,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0437041528197892,
+        "speedup_vs_default": 1.059677107824921,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 0.00010221070651199954,
+        "default_latency_geometric_mean_s": 0.00010237977188930615,
+        "selected_latency_geometric_mean_s": 0.00010198036980047217,
+        "speedup_vs_best_single": 1.0022586377356557,
+        "speedup_vs_default": 1.0039164604875968,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "B/index6 Wave-1 3x discovery Top-3",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_14.tpb_736.vec_1.warp_reductions.load_default__single.ipt_14.tpb_736.vec_1.warp_reductions.load_default",
+      "selected_type": "PER_N_TUNED"
+    },
+    "65536": {
+      "N": 65536,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 15,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0,
+        "speedup_vs_default": 1.0131730260897207,
+        "valid_rounds": 9
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 8.721859992738127e-06,
+        "default_latency_geometric_mean_s": 8.739201387899948e-06,
+        "selected_latency_geometric_mean_s": 8.95510137373175e-06,
+        "speedup_vs_best_single": 0.9739543561530423,
+        "speedup_vs_default": 0.9758908384370606,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "B/index6 Wave-1 3x discovery Top-3",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_10.tpb_160.vec_1.warp_reductions.load_default__single.ipt_10.tpb_160.vec_1.warp_reductions.load_default",
+      "selected_type": "PER_N_TUNED"
+    },
+    "67108864": {
+      "N": 67108864,
+      "candidate_count_new": 96,
+      "candidate_count_retained": 15,
+      "finalist_count": 4,
+      "finalist_h2h": {
+        "speedup_vs_best_single": 1.0284971523547317,
+        "speedup_vs_default": 1.0008710709091926,
+        "valid_rounds": 5
+      },
+      "fresh_selector": {
+        "best_single_latency_geometric_mean_s": 0.0012308663665655634,
+        "default_latency_geometric_mean_s": 0.0011945234773124882,
+        "selected_latency_geometric_mean_s": 0.0012116402980455788,
+        "speedup_vs_best_single": 1.0158678021447434,
+        "speedup_vs_default": 0.9858730179569793,
+        "valid_rounds": 9
+      },
+      "historical_recovery_notes": "PREVIOUSLY_REJECTED_BUT_NOW_RELEVANT: historical global/range/final-dispatch rules are not per-N ranking inputs",
+      "origin": "B/index6 Wave-1 3x discovery Top-3",
+      "search_boundary_status": "WAVE2_NOT_TRIGGERED_NO_POSITIVE_CONTINUING_SEARCHABLE_BOUNDARY",
+      "selected_policy": "multi.ipt_12.tpb_512.vec_4.warp_reductions.load_default__single.ipt_12.tpb_512.vec_4.warp_reductions.load_default",
+      "selected_type": "PER_N_TUNED"
+    }
+  },
+  "per_n_candidate_counts": {
+    "1048576": 96,
+    "16384": 96,
+    "16777216": 96,
+    "256": 96,
+    "262144": 96,
+    "268435456": 96,
+    "4096": 96,
+    "4194304": 96,
+    "65536": 96,
+    "67108864": 96
+  },
+  "protocol": {
+    "discovery": {
+      "design": "randomized/interleaved/anchor_guard_v1",
+      "rounds": 3,
+      "samples_per_state": 50
+    },
+    "final_selector": {
+      "rounds": 9,
+      "samples": 100
+    },
+    "finalist": {
+      "initial_rounds": 5,
+      "max_rounds": 9,
+      "samples": 100
+    }
+  },
+  "status": "PASS"
+}

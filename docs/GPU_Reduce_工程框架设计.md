@@ -23,6 +23,12 @@ Runtime Policy Dispatch
 
 当前 Primary FP32 SUM V1 可先以 `N` 作为 selector key，允许每个 Core N 对应不同 CUB policy；未知/未确认 workload 必须 fallback CUB Default。
 
+### 0.2 Exact-N selector contract and aggressive search boundary (B/index6)
+
+The project-side selector must implement real exact-N dispatch, not a Python-only theoretical Oracle. For a known N it chooses the fastest valid independently confirmed policy observed at that N among Default, Best Single Global, retained candidates, and new per-N candidates. If no tuned policy beats Default at that N, it selects Default; unknown, unsearched, or unconfirmed N also select Default. A candidate's other-N regression, global GM, or single-policy ranking is never a selector input for a different N.
+
+The runner must retain all valid positive discovery candidates per N, materialize only a small finalist set for final confirmation, and record policy identity, origin, binary hash, selected branch, correctness, raw timing, and the per-N candidate ranking. It must not enforce a uniform material gain threshold or historical global/range gate on workload-aware selection. Historical gates are retained as labelled historical evidence only.
+
 重要：**工程上要可迁移的是 autotuning + dispatch pipeline，不是把当前 RTX 4060 的固定 policy table 写死为跨 GPU 通用表。**
 
 原有 `external/`、`specialized/`、Nsight Compute 与 Specialized re-tuning 工程接口全部继续保留，作为 workload-aware CUB 之后可以继续扩展的优化层，不得删除。
@@ -345,7 +351,32 @@ third_party/cccl
 
 项目侧 benchmark 才由顶层 CMake 管理。
 
-### 5.3 Target 建议
+### 5.3 批量 Compile-Time Policy 搜索的隔离并行构建（B/index6 固化）
+
+当一个 policy 必须通过 build-tree generated header 在编译期物化、且候选量很大时，`cmake --build <one-build-tree> --parallel N` 只能并行**单一 target 内部**的编译，不能安全地并行多个 policy：它们会竞争同一份 generated header。因此项目后续任何同类批量搜索应优先采用 **isolated worker build trees**：
+
+```text
+candidate queue
+    -> worker 01: independent Ninja/CMake build tree + its own generated header
+    -> worker 02: independent Ninja/CMake build tree + its own generated header
+    -> ... bounded workers, each serially materializes its assigned policies
+    -> SHA-256 snapshot of every completed binary
+    -> serialized GPU measurement under the frozen benchmark protocol
+```
+
+当前 RTX 4060 Laptop 的已验证默认并发形态是 `2` 个 worker、每 worker `cmake --build ... --parallel 2`。这不是跨机器固定最优值；worker 数与每 worker job 数必须依据 CPU、内存、NVCC 资源和实际吞吐选择，并在实验 manifest 中记录。首次 worker build 会分别构建本地依赖，属于一次性启动成本；后续 candidate 只重编译相应 policy target。
+
+实施规则：
+
+1. 每个 worker 必须使用独立 CMake binary directory 与独立 generated policy header；**绝不**让两个 worker 同时修改同一 build tree/header。
+2. worker 可复用已经核验的、pinned CCCL/NVBench/fmt/nlohmann-json 源目录以避免重复下载；不得修改 `third_party/`，并应在 worker identity/provenance 中记录依赖来源、CCCL pin、generator、flags、SM arch、worker/job 配置和 binary SHA-256。
+3. compile queue 可以并发，GPU performance measurement、thermal precondition、anchor 和 final comparison 仍按已冻结 protocol 串行/随机交错执行；构建加速不得改变 workload、timed region、样本数、correctness 或 ranking 语义。
+4. build/configure failure、被暂停的实例和因**仅构建机械优化**产生的 superseded experiment 都是 append-only evidence；新 revision 必须说明 supersession 仅涉及 build mechanics，不能覆盖或重标旧 raw result。
+5. 跨 N 的 exact policy/binary 复用应先检查完整 policy identity、依赖/flags/SM compatibility 与 SHA-256；同一 policy 可以只编译一次并服务多个 N。
+
+该模式是后续 Official/Extended/per-N/Pass-Aware 等 compile-time policy search 的通用工程加速手段，不是新的研究搜索空间、测量协议或性能结论。
+
+### 5.4 Target 建议
 
 V1 至少：
 
@@ -928,3 +959,65 @@ CUB Default
 - 因此最终 selector 将来可以从“CUB policy dispatch”自然扩展为“implementation + policy dispatch”。
 
 这保持了原工程中 External/Specialized Adapter 的全部价值。
+
+### 20.6 B/index5 Final Evidence Closure 实现状态（2026-09-01）
+
+项目侧 `b5_final_bench` 与 `runner/reduce_harness/b5.py` 只表达本轮两个冻结候选：B/index4 的 exact N=1024 policy 和 B/index3 Fast-Track Best Single Global policy；不存在 policy generator、search loop 或新 candidate 入口。它分别构建 Default、N=1024 direct、N=1024 exact dispatch 和 Best Single Global binary，记录 requested implementation、selected policy、branch、fallback、binary SHA-256、CCCL commit 与 raw NVBench artifacts。实际 dispatch 只在 exact `N=1024` 选择冻结 policy，其他/unknown N fallback Default。
+
+同一 runner 对 A/A 使用两个逻辑标签但同一个 CUB Default binary，防止将 dispatch 误当 A/A；此前错误的 append-only attempt 被保留但不导入 analysis。最终 raw evidence 是 `results/experiments/exp_ce067c562294027c/`，紧凑 handoff 是 `experiments/B_strong_cub/index5/result/`。timer quantization、speedup、interval 与 classification 均是由 raw samples 派生的分析字段。
+
+### 20.7 B/index7 Selector Parity + Frozen V2 实现状态（2026-09-02）
+
+`runner/reduce_harness/b7.py` 只读取 index6 已确认候选及其 canonical provenance；它不提供 policy generator、扩大 search-space、NCU、external 或 specialized 入口。它首先构建/复用可 SHA-256 核验的 Default direct、Best Single direct、selected-policy direct 与 selector binaries，对全部 Core-11 做 expected/actual branch、policy identity、fallback、CCCL commit 与 unknown-N fallback audit。随后执行 randomized/interleaved direct-vs-selector parity；对于接近边界的 N，最多从 3 个有效 round 扩到 5 个，而不机械扩展全部 workload。
+
+通过 parity 后，runner 仅使用 Phase-B direct comparator 数据生成并冻结 `final_policy_map_v2.json`；进入 Phase-F 后不允许用最终比较数据改图。Phase-F 固定同一 round 内的 Default、Best Single、Selector V2 三 implementation，Core-11、100 cold/no_batch samples/state、Adaptive Thermal V2、`anchor_guard_v1` 和 FP32 SUM V1 correctness；derived speedup 与 raw NVBench artifacts 严格分离。`scripts/monitor_b7.py` 可直接以 `py -3 scripts/monitor_b7.py` 运行，并通过 project-root `sys.path` 设置及实际 B7 runner 进程检查避免旧 `metrics.json` 的 terminal 状态误报。
+
+### 20.8 B/index8 Reproducibility Closure 实现状态（2026-09-02）
+
+`runner/reduce_harness/b8.py` 是 freeze-only evidence runner：只读取 B/index7 `final_policy_map_v2.json`、B/index7 `binary_provenance_v2` 与 B/index5/index7 canonical metrics。它在运行前核验 Default、Best Single、Selector V2 的当前 SHA-256，若任一 hash、CCCL pin 或 frozen map 不匹配则停止；不调用 policy builder、candidate generator 或 CMake build。每个 raw state 仍保留 implementation、workload key、selected policy/branch、fallback、thermal trace、anchor 和 NVBench artifact。
+
+该 runner 为 `final_cold_v4_reproducibility` 额外记录静态环境、AC/power-plan query、GPU state/background-compute query 和平台未能程序化核验的 manufacturer performance mode / MUX 状态；无法查询的 laptop control 明确写为 `NOT_PROGRAMMATICALLY_VERIFIED`，不伪称锁频。它从 minimum 5 到 maximum 9 valid round 只能整组扩展三个冻结 implementation，所有 derived ratio、cross-run range 与 result hierarchy 均从 append-only raw round records 计算。`scripts/monitor_b8.py` 可用 `py -3 scripts/monitor_b8.py` 每 30 秒显示 progress，Ctrl+C 安全退出监视而不停止 runner。
+
+### 20.9 C/index6 Final Residual Refresh 实现状态（2026-09-02）
+
+`runner/reduce_harness/c6.py` 是 C/index6 的 evidence-reconstruction + minimal-confirmation runner。它直接读取 B/index5/index7/index8 与 C/index1–index5 的 canonical `results/experiments/*/analysis/metrics.json`，拒绝任何非 PASS 输入；首先生成 Core-11 的 final weak-regime matrix 和 profiling ranking。它没有 policy generator、CMake build、Selector map rewrite、NCU、external 或 specialized 入口。
+
+只有 B/index8 区间仍跨 1、且被预声明为 residual 的 N=65536/4194304 才能进入 confirmation；每个 N 始终以 SHA-256 核验过的 `{CUB Default, Best Single, Selector V2}` 全组运行，100 cold/no_batch samples/state、randomized/interleaved、Adaptive Thermal V2、`anchor_guard_v1`、post-timed-region FP32 SUM V1 correctness。5 round 后仅当任一 target 方向仍 ambiguous 才扩到最多 9 round，恢复运行会先分析已存在 raw record，不重复测量已足以结束的实验。raw artifacts 保留于 append-only `results/experiments/exp_732d4038683f41a3/`；`experiments/C_weak_regime/index6/result/` 只交付 compact Markdown/JSON。`scripts/monitor_c6.py` 支持 `py -3 scripts/monitor_c6.py` 的 30 秒安全轮询，Ctrl+C 不会停止 runner。
+
+### 20.10 B/index9 Controlled-Environment Re-Ranking + V3 实现状态（2026-09-02）
+
+`runner/reduce_harness/b9.py` 没有 candidate generator：它扫描历史 retained executable，SHA-256 去重、合并同一完整 policy identity，并只按 provenance 声明的 exact N 运行。Windows 对深层历史 executable 的 `CreateProcess` 路径限制以本轮 `working/fast_rerank_binaries/` 短路径缓存处理；仅长路径文件被 `copy2`，复制前后 SHA-256 与 source/cache provenance 都写入本轮 canonical evidence，既不 rebuild policy 也不修改历史 binary。此前 error-206 invalid attempt 保留，不能被误标为真实环境不稳定。
+
+Phase C 每段保留随机化、Default 前后 Core-11 anchors 与 `anchor_guard_v1`；Adaptive Thermal V2 只在首段和 invalid recovery 建立稳定窗口，避免把每 8 个候选重复预热的调度成本伪装成测量需求。Phase D 的 materialization 仅接受 historical Top-8/finalist/exact-winner near-winner，per-N 默认 cap 8；本轮实际补回 10 个，未进入完整历史重编译。Phase F 对每 N 的 `{Default, old V2, Best Single, current #1/#2}` 去重全组运行 100 cold/no_batch samples/state、5–9 independent rounds；Phase I 在 selector map 冻结后才构建 V3，final shootout 不允许反写 map。raw canonical evidence 为 `results/experiments/exp_0d87445c3a3ac6e1/`，compact handoff 为 `experiments/B_strong_cub/index9/result/`；`scripts/monitor_b9.py` 每 30 秒汇报全局 phase 进度，Ctrl+C 只退出 monitor。
+
+### 20.11 B/index10 Final Per-N Pass-Aware V4（2026-09-03）
+
+`runner/reduce_harness/b10.py` 复用 B9 的 SHA-256 inventory 与 retained rerank，按 exact N 构造 multi/single component pool；真正的 CUB path 依据 pinned `dispatch_reduce.cuh` 的 single-tile threshold 区分 `SINGLE_DOMINATED` 与 `MULTI_PLUS_SINGLE`。它按 Wave-1 multi、Wave-2 single、Top-4×Top-4 interaction、5–9 round finalist confirmation 和 frozen-map final shootout 执行，未知 N fallback Default。
+
+实现修复：当同一 pair 在一个 discovery segment 对应多个 target N 时，segment 内先合并 target list，避免以 policy ID 为键的结果表覆盖记录并误报 benchmark failure；既有 invalid attempts 保留。首次 V4 shootout 的 binary 实际执行正确但 state provenance 使用了 placeholder label，保留在 `raw/final_shootout/` 并不进入 formal analysis；正式结果使用同一 frozen V4 map 的 `raw/final_shootout_v2_frozen_v4/` 九轮完整实现组。canonical evidence 为 `results/experiments/exp_03fffd1eeb2d3899/`，compact handoff 为 `experiments/B_strong_cub/index10/result/`。
+
+### 20.12 C/index7 Existing-Evidence Scaling / Bandwidth Audit（2026-09-03）
+
+`runner/reduce_harness/c7.py` 是严格 analysis-only 的 canonical-evidence runner，不含 CUDA build、GPU measurement、policy generator、selector map rewrite、NCU、External 或 Specialized 入口。它只接受 C/index1、C/index2、B/index5/7/8/9/10 与 C/index6 的预期 canonical statuses；对每个 source metrics 记录路径与 SHA-256。C/index1 的 3 个 SUCCESS round record 按 round 去重，重建其 26 N × 7 inherited fixed-policy 的 median time、logical bytes/bandwidth、相邻 N ratio 和仅在 log-span 近对称时使用的 local log-log residual，避免跨不规则采样间隔制造异常。
+
+`c7.py` 将 absolute scaling/bandwidth 限制在 C/index1 内；其它 experiment 仅补充 direction、policy sensitivity、confirmation state 和 final-map provenance，禁止拼接绝对 timing。它生成 `evidence_inventory.json`、`scaling_curves.json`、`bandwidth_ceiling.json`、`scaling_residuals.json`、`multi_policy_persistence.json`、`weakness_ranking.json`、`metrics.json` 到 `results/experiments/exp_4fc69748855ef7d9/analysis/`，并写 compact `summary.md` / `metrics.json` / ranking 至 `experiments/C_weak_regime/index7/result/`。logical-throughput reference 是分析派生值，不是 raw measurement、DRAM-copy calibration 或 theoretical ceiling。
+
+### 20.13 C/index8 Minimal Device-Memory Bandwidth Calibration（2026-09-03）
+
+`c8_memory_bandwidth` 与 `runner/reduce_harness/c8.py` 是一个与 CUB/NVBench 无关的最小 CUDA Event benchmark：只分配 source/destination 两个 device buffer，在 256 MiB、512 MiB 两个 cache-exceeding size 上分别 warm-up 5 次、计时 25 次 `cudaMemcpyDeviceToDevice`。计时区域严格仅是一条 D2D copy；allocation、initialization、event creation、host probe 与 correctness 都在外部。每个 size 在最终 copy 后检查首尾 byte，逐次 GPU-event time、build log、环境快照和 C/index7 source SHA-256 均 append-only 存于 `results/experiments/exp_23b0103ef2c7549a/`。
+
+对 D2D copy，runner 同时报告 payload byte rate 与 primary 的 aggregate read+write device-memory traffic rate，避免把 copy 的一读一写只算成一个 direction 后与 large-N Reduce logical input throughput 作不透明比较。它从 C/index7 canonical `scaling_curves.json` 自动读取 CUB Default `N=2^28` 的 logical bandwidth，绝不重跑 CUB。原始样本足够时 runner 只重生成 derived analysis，不重新运行 GPU；`scripts/monitor_c8.py` 每 30 秒显示 `progress.json` 的 global percent，Ctrl+C 只停止 monitor。
+
+### 20.14 F/index1 Classic Baseline / Final Consolidation（2026-09-03）
+
+`classic_reduce_bench` 是 F/index1 唯一新增 GPU binary，包含 G0–G9 selector 而非十个独立 executable；它无 CUB dependency、policy generator、selector、NCU、external 或 specialized 入口。`runner/reduce_harness/f1.py` 为每个 Core-11 classic state 保存 append-only command/stdout/stderr/measurement JSON，并以 `state/progress.json` 写入 completed/total/global percent；`scripts/monitor_f1.py` 每 30 秒读取该文件且 Ctrl+C 不会停止 runner。`analysis/f1_final_consolidation.py` 只读取 F fresh JSON 与已有 B/index10/B/index5/C/index8 canonical JSON/raw record，自动生成 CSV、中文图与紧凑 handoff，明确区分 fresh classic、historical CUB 与 derived presentation metric。
+
+### 20.15 G/index1 backend/algorithm selector（2026-09-03）
+
+`classic_reduce_nvbench` 是唯一新增 classic GPU NVBench binary，包含固定 G0–G9 benchmark entry，不提供 TPB/IPT/Vec search。`runner/reduce_harness/g1.py` 先 hash-verified import B/index10 `raw/final_shootout_v2_frozen_v4`，再生成 append-only `exp_620044c32a35799f` fresh `9×100` CPU/classic evidence；`runner/reduce_harness/g1_selector.py` 是冻结 exact-N selector，N=257 audit returns CUB Default. Compact result lives in `experiments/F_final_validation/index2/result/`; raw tie-break and selector identity audit remain canonical.
+
+### 20.16 F/index3 strict CPU FP32 closure（2026-09-03）
+
+`c0_fp32_serial` is a standalone CPU-only target: no CUDA/CUB/NVBench/OpenMP/SIMD/policy-search dependency, and its only algorithmic distinction from the historical C0 reference is FP32 rather than FP64 accumulation. `runner/reduce_harness/f3.py` records one append-only state for every randomized Core-11 `9×100` CPU measurement, including the binary hash, monotonic timer, batch K, cache-eviction metadata, FP64 reference, FP32 output, frozen-tolerance correctness, command/stdout/stderr, and build log in `results/experiments/exp_d79b908684effaa5/`.
+
+The runner imports G/index1 accepted CSV/JSON only after status and SHA-256 audit, substitutes C0-FP32 for the old CPU reference, and keeps failed FP32 states out of the final winner map. Its data-driven `f3_selector.py` emits the frozen exact-N configuration and audits all Core N plus unknown N=257 fallback. `analysis/f3_defense_artifacts.py` is presentation-only: it reads the frozen handoff plus accepted historical CUB/classic evidence and emits the `images.md`-required 10 PNG/PDF figure pairs and 8 CSV/Markdown/PNG table sets with a machine-readable consistency report; it never builds or runs a benchmark. The compact final handoff is `experiments/F_final_validation/index3/result/`; only its CPU-derived data is fresh. `scripts/monitor_f3.py` reports a Ctrl+C-safe 30-second global `completed/99` progress indicator. No GPU/CUB path is built or run by this closure.

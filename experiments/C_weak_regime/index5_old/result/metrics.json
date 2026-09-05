@@ -1,0 +1,265 @@
+{
+  "alignment": {
+    "adapter": {
+      "buffer_elements": "N+3",
+      "logical_reduce_length": "N",
+      "only_variable": "device input pointer element offset"
+    },
+    "confirmation_valid_rounds": 3,
+    "confirmed_candidate_count": 1,
+    "discovery_state_count": 24,
+    "discovery_valid": true,
+    "executed": true,
+    "per_candidate": [
+      {
+        "N": 268435456,
+        "aligned_policy_speedups": [
+          0.999883330123144,
+          1.0011659495439855,
+          1.0002331779520413
+        ],
+        "default_alignment_slowdown": {
+          "bootstrap_log_mean_interval_95": [
+            0.0006984792452790435,
+            0.0017480341588931184
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.000698723238712,
+            1.001749562861215
+          ],
+          "geometric_mean_ratio": 1.0010879006539553,
+          "max_ratio": 1.001749562861215,
+          "median_ratio": 1.0008157470932817,
+          "min_ratio": 1.000698723238712,
+          "round_to_round_log_stdev": 0.0005751838420696238,
+          "worst_absolute_deviation_from_1": 0.0017495628612149705
+        },
+        "discovery_default_alignment_slowdown": 1.0016324207979443,
+        "discovery_fast_track_alignment_slowdown": 1.0142224840473817,
+        "fast_track_alignment_slowdown": {
+          "bootstrap_log_mean_interval_95": [
+            0.0025611448688241884,
+            0.004072387418038721
+          ],
+          "bootstrap_ratio_interval_95": [
+            1.0025644274020933,
+            1.0040806908554585
+          ],
+          "geometric_mean_ratio": 1.0031477705553034,
+          "max_ratio": 1.0040806908554585,
+          "median_ratio": 1.0027988573140134,
+          "min_ratio": 1.0025644274020933,
+          "round_to_round_log_stdev": 0.0008134668420299512,
+          "worst_absolute_deviation_from_1": 0.00408069085545848
+        },
+        "misaligned_policy_speedups": [
+          0.9988370863783576,
+          0.997793799425789,
+          0.9984885638258079
+        ],
+        "offset": 1,
+        "policy_sensitive": true,
+        "profiling_gate": {
+          "conditions": {
+            "A_material_slowdown": false,
+            "B_repeated_direction": true,
+            "C_policy_resistant": false,
+            "D_correctness": true,
+            "E_environment": true,
+            "F_timer_precision": true,
+            "not_policy_sensitive": false
+          },
+          "passed": false
+        },
+        "round_directions": {
+          "default": 3,
+          "fast_track": 3
+        },
+        "timer_quantization": {
+          "effect_raw_timing_steps": [
+            242.5514705882353,
+            388.06617647058823,
+            97.01470588235294,
+            565.9264705882352,
+            113.18382352941177,
+            355.7279411764706
+          ],
+          "minimum_positive_raw_delta_s": 3.166496753692627e-08,
+          "timer_quantization_risk": "LOW",
+          "unique_raw_timing_levels": 106
+        },
+        "timer_quantization_risk": "LOW"
+      }
+    ],
+    "policies": [
+      "CUB_Default",
+      "Fast_Track_Strong_CUB"
+    ],
+    "policy_sensitive_exists": true,
+    "profiling_candidate_exists": false,
+    "selected_candidates": [
+      {
+        "N": 268435456,
+        "offset": 1
+      }
+    ],
+    "workloads": [
+      {
+        "N": 1048576,
+        "offset": 0
+      },
+      {
+        "N": 1048576,
+        "offset": 1
+      },
+      {
+        "N": 1048576,
+        "offset": 2
+      },
+      {
+        "N": 1048576,
+        "offset": 3
+      },
+      {
+        "N": 16777216,
+        "offset": 0
+      },
+      {
+        "N": 16777216,
+        "offset": 1
+      },
+      {
+        "N": 16777216,
+        "offset": 2
+      },
+      {
+        "N": 16777216,
+        "offset": 3
+      },
+      {
+        "N": 268435456,
+        "offset": 0
+      },
+      {
+        "N": 268435456,
+        "offset": 1
+      },
+      {
+        "N": 268435456,
+        "offset": 2
+      },
+      {
+        "N": 268435456,
+        "offset": 3
+      }
+    ]
+  },
+  "blockers": [],
+  "c4_acceptance": {
+    "d2_core_gm_vs_fast_track": 0.9984500997039039,
+    "d3_core_gm_vs_fast_track": 0.9939305729263279,
+    "n_65536_anomaly_reproduced": false,
+    "stable_regression_summary": {
+      "d2": [
+        {
+          "N": 1025,
+          "comparator": "Fast_Track_Strong_CUB",
+          "direction_count": 9,
+          "median": 0.8333333209975221,
+          "round_ratios": [
+            0.7999999822364315,
+            0.7999999822364315,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8031249492072963,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221
+          ]
+        },
+        {
+          "N": 2048,
+          "comparator": "Fast_Track_Strong_CUB",
+          "direction_count": 7,
+          "median": 0.8333333209975221,
+          "round_ratios": [
+            0.8333333209975221,
+            0.9937500660582703,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221,
+            1.0,
+            0.8333333209975221,
+            0.916666660498761,
+            0.9062500138777879
+          ]
+        }
+      ],
+      "d3": [
+        {
+          "N": 1025,
+          "comparator": "Fast_Track_Strong_CUB",
+          "direction_count": 8,
+          "median": 0.8333333209975221,
+          "round_ratios": [
+            0.7999999822364315,
+            0.7999999822364315,
+            0.8333333209975221,
+            1.0,
+            0.8031249492072963,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221
+          ]
+        },
+        {
+          "N": 2048,
+          "comparator": "Fast_Track_Strong_CUB",
+          "direction_count": 7,
+          "median": 0.8333333209975221,
+          "round_ratios": [
+            0.8333333209975221,
+            0.9937500660582703,
+            0.8333333209975221,
+            0.8333333209975221,
+            0.8333333209975221,
+            1.0,
+            0.8333333209975221,
+            0.916666660498761,
+            0.9062500138777879
+          ]
+        }
+      ]
+    },
+    "stage_outcome": "DISPATCH_POTENTIAL_NOT_CONFIRMED",
+    "status": "PASS"
+  },
+  "canonical_paths": {
+    "c4_parent": "results/experiments/exp_b37d421f45727523",
+    "discovery_matrix": "results/experiments/exp_01e00ff04b0a3184/analysis/discovery_matrix.json",
+    "experiment": "results/experiments/exp_01e00ff04b0a3184"
+  },
+  "correctness": {
+    "basis": "all successful C5 NVBench states use post-timed-region FP32 SUM V1 validation",
+    "unresolved_failures": 0
+  },
+  "cost": {
+    "exact_policy_rebuild_count": 8,
+    "measurement_wall_time_s": 474.25,
+    "new_policy_search_count": 0
+  },
+  "environment_validity": {
+    "anchor_guard_source": "results/experiments/exp_5c14c62bf38fd6e0/raw/guard_calibration/guard_calibration.json",
+    "cccl": {
+      "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+      "dirty": false,
+      "upstream": "https://github.com/NVIDIA/cccl.git"
+    },
+    "invalid_round_blockers": [],
+    "valid": true
+  },
+  "stage_c_outcome": "PRIMARY_V1_NO_ACTIONABLE_WEAK_REGIME",
+  "status": "PASS"
+}

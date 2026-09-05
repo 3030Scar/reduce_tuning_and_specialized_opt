@@ -1,0 +1,2318 @@
+{
+  "blockers": [],
+  "boundary_hits": {
+    "nominal": {
+      "basis": "requested nominal TPB",
+      "labels": [
+        "ipt_8.tpb_512.ipv_1",
+        "ipt_8.tpb_512.ipv_2",
+        "ipt_18.tpb_448.ipv_2",
+        "ipt_12.tpb_768.ipv_2",
+        "ipt_11.tpb_448.ipv_1",
+        "ipt_12.tpb_448.ipv_1",
+        "ipt_8.tpb_736.ipv_2",
+        "ipt_16.tpb_928.ipv_2",
+        "ipt_16.tpb_448.ipv_2",
+        "ipt_12.tpb_448.ipv_2",
+        "ipt_16.tpb_896.ipv_2",
+        "ipt_15.tpb_448.ipv_2",
+        "ipt_12.tpb_768.ipv_1",
+        "ipt_10.tpb_448.ipv_2",
+        "ipt_16.tpb_768.ipv_1",
+        "ipt_15.tpb_448.ipv_1",
+        "ipt_9.tpb_800.ipv_1",
+        "ipt_11.tpb_800.ipv_2",
+        "ipt_8.tpb_800.ipv_1",
+        "ipt_16.tpb_992.ipv_2"
+      ],
+      "lower_boundary_hits": 0,
+      "top_count": 20,
+      "tpb_lower_boundary": 128,
+      "tpb_upper_boundary": 1024,
+      "upper_boundary_hits": 0
+    },
+    "resolved": {
+      "basis": "resolved execution TPB",
+      "labels": [
+        "ipt_8.tpb_512.ipv_1",
+        "ipt_8.tpb_512.ipv_2",
+        "ipt_18.tpb_448.ipv_2",
+        "ipt_12.tpb_768.ipv_2",
+        "ipt_11.tpb_448.ipv_1",
+        "ipt_12.tpb_448.ipv_1",
+        "ipt_8.tpb_736.ipv_2",
+        "ipt_16.tpb_928.ipv_2",
+        "ipt_16.tpb_448.ipv_2",
+        "ipt_12.tpb_448.ipv_2",
+        "ipt_16.tpb_896.ipv_2",
+        "ipt_15.tpb_448.ipv_2",
+        "ipt_12.tpb_768.ipv_1",
+        "ipt_10.tpb_448.ipv_2",
+        "ipt_16.tpb_768.ipv_1",
+        "ipt_15.tpb_448.ipv_1",
+        "ipt_9.tpb_800.ipv_1",
+        "ipt_11.tpb_800.ipv_2",
+        "ipt_8.tpb_800.ipv_1",
+        "ipt_16.tpb_992.ipv_2"
+      ],
+      "lower_boundary_hits": 0,
+      "top_count": 20,
+      "tpb_lower_boundary": 128,
+      "tpb_upper_boundary": 1024,
+      "upper_boundary_hits": 0
+    }
+  },
+  "canonical_mapping": "results/experiments/exp_3ddcd44ce15a0dc7/resolved_policy_mapping.json",
+  "canonical_path": "results/experiments/exp_3ddcd44ce15a0dc7",
+  "competitive_pool": {
+    "alias_checks": [
+      {
+        "allowance": 0.00027707434478121306,
+        "labels": [
+          "ipt_24.tpb_1024.ipv_1",
+          "ipt_24.tpb_512.ipv_1",
+          "ipt_24.tpb_544.ipv_1",
+          "ipt_24.tpb_576.ipv_1",
+          "ipt_24.tpb_608.ipv_1",
+          "ipt_24.tpb_640.ipv_1",
+          "ipt_24.tpb_672.ipv_1",
+          "ipt_24.tpb_704.ipv_1",
+          "ipt_24.tpb_736.ipv_1",
+          "ipt_24.tpb_768.ipv_1",
+          "ipt_24.tpb_800.ipv_1",
+          "ipt_24.tpb_832.ipv_1",
+          "ipt_24.tpb_864.ipv_1",
+          "ipt_24.tpb_896.ipv_1",
+          "ipt_24.tpb_928.ipv_1",
+          "ipt_24.tpb_960.ipv_1",
+          "ipt_24.tpb_992.ipv_1"
+        ],
+        "log_score_spread": 0.0029340699017749786,
+        "resolved_policy_id": "e3e6cd7d1b7db3841f9585ae851f72ade8a5a47c8af4a3ce185bd409a15fa82f",
+        "supported": false
+      },
+      {
+        "allowance": 0.00027707434478121306,
+        "labels": [
+          "ipt_24.tpb_1024.ipv_2",
+          "ipt_24.tpb_512.ipv_2",
+          "ipt_24.tpb_544.ipv_2",
+          "ipt_24.tpb_576.ipv_2",
+          "ipt_24.tpb_608.ipv_2",
+          "ipt_24.tpb_640.ipv_2",
+          "ipt_24.tpb_672.ipv_2",
+          "ipt_24.tpb_704.ipv_2",
+          "ipt_24.tpb_736.ipv_2",
+          "ipt_24.tpb_768.ipv_2",
+          "ipt_24.tpb_800.ipv_2",
+          "ipt_24.tpb_832.ipv_2",
+          "ipt_24.tpb_864.ipv_2",
+          "ipt_24.tpb_896.ipv_2",
+          "ipt_24.tpb_928.ipv_2",
+          "ipt_24.tpb_960.ipv_2",
+          "ipt_24.tpb_992.ipv_2"
+        ],
+        "log_score_spread": 0.0038075937011531197,
+        "resolved_policy_id": "a7d1c0b03c00aa41e201cffe3f968ecc4f6f53048d125812b8f724a2e4ad5ac6",
+        "supported": false
+      },
+      {
+        "allowance": 0.00027707434478121306,
+        "labels": [
+          "ipt_23.tpb_1024.ipv_1",
+          "ipt_23.tpb_544.ipv_1",
+          "ipt_23.tpb_576.ipv_1",
+          "ipt_23.tpb_608.ipv_1",
+          "ipt_23.tpb_640.ipv_1",
+          "ipt_23.tpb_672.ipv_1",
+          "ipt_23.tpb_704.ipv_1",
+          "ipt_23.tpb_736.ipv_1",
+          "ipt_23.tpb_768.ipv_1",
+          "ipt_23.tpb_800.ipv_1",
+          "ipt_23.tpb_832.ipv_1",
+          "ipt_23.tpb_864.ipv_1",
+          "ipt_23.tpb_896.ipv_1",
+          "ipt_23.tpb_928.ipv_1",
+          "ipt_23.tpb_960.ipv_1",
+          "ipt_23.tpb_992.ipv_1"
+        ],
+        "log_score_spread": 0.012491337592027118,
+        "resolved_policy_id": "9f4bc26519c2eac8563c4fcac44d772b9f6ea6b57090837d0c04fce7bfeba597",
+        "supported": false
+      }
+    ],
+    "nominal": {
+      "labels": [
+        "ipt_10.tpb_1024.ipv_1",
+        "ipt_10.tpb_1024.ipv_2",
+        "ipt_10.tpb_128.ipv_1",
+        "ipt_10.tpb_128.ipv_2",
+        "ipt_10.tpb_160.ipv_1",
+        "ipt_10.tpb_160.ipv_2",
+        "ipt_10.tpb_192.ipv_1",
+        "ipt_10.tpb_192.ipv_2",
+        "ipt_10.tpb_224.ipv_1",
+        "ipt_10.tpb_224.ipv_2",
+        "ipt_10.tpb_288.ipv_1",
+        "ipt_10.tpb_288.ipv_2",
+        "ipt_10.tpb_320.ipv_2",
+        "ipt_10.tpb_352.ipv_2",
+        "ipt_10.tpb_416.ipv_1",
+        "ipt_10.tpb_448.ipv_2",
+        "ipt_10.tpb_800.ipv_2",
+        "ipt_11.tpb_192.ipv_1",
+        "ipt_11.tpb_384.ipv_1",
+        "ipt_11.tpb_448.ipv_1",
+        "ipt_11.tpb_448.ipv_2",
+        "ipt_11.tpb_480.ipv_2",
+        "ipt_11.tpb_672.ipv_1",
+        "ipt_11.tpb_800.ipv_2",
+        "ipt_12.tpb_352.ipv_2",
+        "ipt_12.tpb_384.ipv_2",
+        "ipt_12.tpb_448.ipv_1",
+        "ipt_12.tpb_448.ipv_2",
+        "ipt_12.tpb_704.ipv_2",
+        "ipt_12.tpb_768.ipv_1",
+        "ipt_12.tpb_768.ipv_2",
+        "ipt_12.tpb_896.ipv_2",
+        "ipt_12.tpb_992.ipv_2",
+        "ipt_13.tpb_448.ipv_1",
+        "ipt_13.tpb_448.ipv_2",
+        "ipt_13.tpb_576.ipv_2",
+        "ipt_13.tpb_928.ipv_2",
+        "ipt_13.tpb_960.ipv_1",
+        "ipt_15.tpb_448.ipv_1",
+        "ipt_15.tpb_448.ipv_2",
+        "ipt_15.tpb_480.ipv_2",
+        "ipt_15.tpb_800.ipv_1",
+        "ipt_15.tpb_832.ipv_1",
+        "ipt_16.tpb_1024.ipv_2",
+        "ipt_16.tpb_224.ipv_2",
+        "ipt_16.tpb_256.ipv_1",
+        "ipt_16.tpb_320.ipv_2",
+        "ipt_16.tpb_448.ipv_1",
+        "ipt_16.tpb_448.ipv_2",
+        "ipt_16.tpb_512.ipv_1",
+        "ipt_16.tpb_768.ipv_1",
+        "ipt_16.tpb_768.ipv_2",
+        "ipt_16.tpb_896.ipv_2",
+        "ipt_16.tpb_928.ipv_2",
+        "ipt_16.tpb_992.ipv_1",
+        "ipt_16.tpb_992.ipv_2",
+        "ipt_17.tpb_192.ipv_1",
+        "ipt_17.tpb_448.ipv_1",
+        "ipt_18.tpb_288.ipv_1",
+        "ipt_18.tpb_448.ipv_1",
+        "ipt_18.tpb_448.ipv_2",
+        "ipt_18.tpb_576.ipv_2",
+        "ipt_19.tpb_1024.ipv_2",
+        "ipt_19.tpb_256.ipv_2",
+        "ipt_19.tpb_768.ipv_1",
+        "ipt_20.tpb_192.ipv_1",
+        "ipt_21.tpb_512.ipv_2",
+        "ipt_21.tpb_672.ipv_1",
+        "ipt_21.tpb_896.ipv_1",
+        "ipt_22.tpb_512.ipv_2",
+        "ipt_22.tpb_960.ipv_1",
+        "ipt_23.tpb_800.ipv_2",
+        "ipt_23.tpb_832.ipv_2",
+        "ipt_24.tpb_352.ipv_2",
+        "ipt_7.tpb_640.ipv_1",
+        "ipt_7.tpb_992.ipv_2",
+        "ipt_8.tpb_448.ipv_1",
+        "ipt_8.tpb_512.ipv_1",
+        "ipt_8.tpb_512.ipv_2",
+        "ipt_8.tpb_736.ipv_2",
+        "ipt_8.tpb_768.ipv_1",
+        "ipt_8.tpb_768.ipv_2",
+        "ipt_8.tpb_800.ipv_1",
+        "ipt_9.tpb_1024.ipv_1",
+        "ipt_9.tpb_800.ipv_1",
+        "ipt_9.tpb_992.ipv_1"
+      ],
+      "sources": {
+        "N_1024_top5": [
+          "ipt_10.tpb_1024.ipv_1",
+          "ipt_10.tpb_1024.ipv_2",
+          "ipt_10.tpb_192.ipv_1",
+          "ipt_10.tpb_192.ipv_2",
+          "ipt_10.tpb_352.ipv_2"
+        ],
+        "N_1048576_top5": [
+          "ipt_20.tpb_192.ipv_1",
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_16.tpb_224.ipv_2",
+          "ipt_21.tpb_896.ipv_1",
+          "ipt_19.tpb_768.ipv_1"
+        ],
+        "N_16384_top5": [
+          "ipt_10.tpb_1024.ipv_1",
+          "ipt_10.tpb_1024.ipv_2",
+          "ipt_10.tpb_160.ipv_1",
+          "ipt_10.tpb_160.ipv_2",
+          "ipt_10.tpb_192.ipv_1"
+        ],
+        "N_16777216_top5": [
+          "ipt_15.tpb_832.ipv_1",
+          "ipt_16.tpb_992.ipv_1",
+          "ipt_9.tpb_1024.ipv_1",
+          "ipt_21.tpb_672.ipv_1",
+          "ipt_7.tpb_992.ipv_2"
+        ],
+        "N_256_top5": [
+          "ipt_10.tpb_1024.ipv_1",
+          "ipt_10.tpb_1024.ipv_2",
+          "ipt_10.tpb_128.ipv_1",
+          "ipt_10.tpb_128.ipv_2",
+          "ipt_10.tpb_160.ipv_1"
+        ],
+        "N_262144_top5": [
+          "ipt_10.tpb_224.ipv_2",
+          "ipt_10.tpb_288.ipv_1",
+          "ipt_10.tpb_288.ipv_2",
+          "ipt_10.tpb_320.ipv_2",
+          "ipt_10.tpb_416.ipv_1"
+        ],
+        "N_268435456_top5": [
+          "ipt_12.tpb_896.ipv_2",
+          "ipt_16.tpb_320.ipv_2",
+          "ipt_19.tpb_1024.ipv_2",
+          "ipt_13.tpb_960.ipv_1",
+          "ipt_21.tpb_512.ipv_2"
+        ],
+        "N_4096_top5": [
+          "ipt_10.tpb_448.ipv_2",
+          "ipt_11.tpb_448.ipv_1",
+          "ipt_11.tpb_800.ipv_2",
+          "ipt_12.tpb_448.ipv_1",
+          "ipt_12.tpb_448.ipv_2"
+        ],
+        "N_4194304_top5": [
+          "ipt_23.tpb_800.ipv_2",
+          "ipt_15.tpb_480.ipv_2",
+          "ipt_24.tpb_352.ipv_2",
+          "ipt_11.tpb_672.ipv_1",
+          "ipt_12.tpb_352.ipv_2"
+        ],
+        "N_65536_top5": [
+          "ipt_10.tpb_160.ipv_2",
+          "ipt_10.tpb_192.ipv_1",
+          "ipt_10.tpb_192.ipv_2",
+          "ipt_10.tpb_224.ipv_1",
+          "ipt_10.tpb_224.ipv_2"
+        ],
+        "N_67108864_top5": [
+          "ipt_15.tpb_832.ipv_1",
+          "ipt_12.tpb_992.ipv_2",
+          "ipt_18.tpb_288.ipv_1",
+          "ipt_18.tpb_448.ipv_1",
+          "ipt_22.tpb_960.ipv_1"
+        ],
+        "large_top12": [
+          "ipt_12.tpb_896.ipv_2",
+          "ipt_16.tpb_320.ipv_2",
+          "ipt_19.tpb_1024.ipv_2",
+          "ipt_12.tpb_384.ipv_2",
+          "ipt_13.tpb_960.ipv_1",
+          "ipt_21.tpb_512.ipv_2",
+          "ipt_13.tpb_928.ipv_2",
+          "ipt_7.tpb_640.ipv_1",
+          "ipt_23.tpb_832.ipv_2",
+          "ipt_8.tpb_448.ipv_1",
+          "ipt_9.tpb_992.ipv_1",
+          "ipt_11.tpb_480.ipv_2"
+        ],
+        "medium_top12": [
+          "ipt_20.tpb_192.ipv_1",
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_17.tpb_192.ipv_1",
+          "ipt_18.tpb_576.ipv_2",
+          "ipt_24.tpb_352.ipv_2",
+          "ipt_19.tpb_256.ipv_2",
+          "ipt_11.tpb_384.ipv_1",
+          "ipt_11.tpb_192.ipv_1",
+          "ipt_12.tpb_704.ipv_2",
+          "ipt_13.tpb_576.ipv_2",
+          "ipt_16.tpb_256.ipv_1",
+          "ipt_16.tpb_512.ipv_1"
+        ],
+        "project_global_top32": [
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_8.tpb_512.ipv_2",
+          "ipt_18.tpb_448.ipv_2",
+          "ipt_12.tpb_768.ipv_2",
+          "ipt_11.tpb_448.ipv_1",
+          "ipt_12.tpb_448.ipv_1",
+          "ipt_8.tpb_736.ipv_2",
+          "ipt_16.tpb_928.ipv_2",
+          "ipt_16.tpb_448.ipv_2",
+          "ipt_12.tpb_448.ipv_2",
+          "ipt_16.tpb_896.ipv_2",
+          "ipt_15.tpb_448.ipv_2",
+          "ipt_12.tpb_768.ipv_1",
+          "ipt_10.tpb_448.ipv_2",
+          "ipt_16.tpb_768.ipv_1",
+          "ipt_15.tpb_448.ipv_1",
+          "ipt_9.tpb_800.ipv_1",
+          "ipt_11.tpb_800.ipv_2",
+          "ipt_8.tpb_800.ipv_1",
+          "ipt_16.tpb_992.ipv_2",
+          "ipt_16.tpb_1024.ipv_2",
+          "ipt_18.tpb_448.ipv_1",
+          "ipt_11.tpb_448.ipv_2",
+          "ipt_16.tpb_448.ipv_1",
+          "ipt_10.tpb_800.ipv_2",
+          "ipt_13.tpb_448.ipv_1",
+          "ipt_22.tpb_512.ipv_2",
+          "ipt_18.tpb_576.ipv_2",
+          "ipt_8.tpb_768.ipv_1",
+          "ipt_16.tpb_768.ipv_2",
+          "ipt_8.tpb_768.ipv_2",
+          "ipt_13.tpb_448.ipv_2"
+        ],
+        "small_top12": [
+          "ipt_10.tpb_448.ipv_2",
+          "ipt_11.tpb_448.ipv_1",
+          "ipt_11.tpb_800.ipv_2",
+          "ipt_12.tpb_448.ipv_1",
+          "ipt_12.tpb_448.ipv_2",
+          "ipt_13.tpb_448.ipv_1",
+          "ipt_15.tpb_448.ipv_2",
+          "ipt_15.tpb_800.ipv_1",
+          "ipt_16.tpb_1024.ipv_2",
+          "ipt_16.tpb_448.ipv_2",
+          "ipt_16.tpb_928.ipv_2",
+          "ipt_17.tpb_448.ipv_1"
+        ],
+        "within_1pct": [
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_8.tpb_512.ipv_2",
+          "ipt_18.tpb_448.ipv_2",
+          "ipt_12.tpb_768.ipv_2",
+          "ipt_11.tpb_448.ipv_1"
+        ]
+      },
+      "within_1pct_count": 5,
+      "within_1pct_retained": 5
+    },
+    "resolved": {
+      "labels": [
+        "ipt_10.tpb_1024.ipv_1",
+        "ipt_10.tpb_1024.ipv_2",
+        "ipt_10.tpb_128.ipv_1",
+        "ipt_10.tpb_128.ipv_2",
+        "ipt_10.tpb_160.ipv_1",
+        "ipt_10.tpb_160.ipv_2",
+        "ipt_10.tpb_192.ipv_1",
+        "ipt_10.tpb_192.ipv_2",
+        "ipt_10.tpb_224.ipv_1",
+        "ipt_10.tpb_224.ipv_2",
+        "ipt_10.tpb_288.ipv_1",
+        "ipt_10.tpb_288.ipv_2",
+        "ipt_10.tpb_320.ipv_2",
+        "ipt_10.tpb_352.ipv_2",
+        "ipt_10.tpb_416.ipv_1",
+        "ipt_10.tpb_448.ipv_2",
+        "ipt_10.tpb_800.ipv_2",
+        "ipt_11.tpb_192.ipv_1",
+        "ipt_11.tpb_384.ipv_1",
+        "ipt_11.tpb_448.ipv_1",
+        "ipt_11.tpb_448.ipv_2",
+        "ipt_11.tpb_480.ipv_2",
+        "ipt_11.tpb_672.ipv_1",
+        "ipt_11.tpb_800.ipv_2",
+        "ipt_12.tpb_352.ipv_2",
+        "ipt_12.tpb_384.ipv_2",
+        "ipt_12.tpb_448.ipv_1",
+        "ipt_12.tpb_448.ipv_2",
+        "ipt_12.tpb_704.ipv_2",
+        "ipt_12.tpb_768.ipv_1",
+        "ipt_12.tpb_768.ipv_2",
+        "ipt_12.tpb_896.ipv_2",
+        "ipt_12.tpb_992.ipv_2",
+        "ipt_13.tpb_448.ipv_1",
+        "ipt_13.tpb_448.ipv_2",
+        "ipt_13.tpb_576.ipv_2",
+        "ipt_13.tpb_928.ipv_2",
+        "ipt_13.tpb_960.ipv_1",
+        "ipt_15.tpb_448.ipv_1",
+        "ipt_15.tpb_448.ipv_2",
+        "ipt_15.tpb_480.ipv_2",
+        "ipt_15.tpb_800.ipv_1",
+        "ipt_15.tpb_832.ipv_1",
+        "ipt_16.tpb_1024.ipv_2",
+        "ipt_16.tpb_224.ipv_2",
+        "ipt_16.tpb_256.ipv_1",
+        "ipt_16.tpb_320.ipv_2",
+        "ipt_16.tpb_448.ipv_1",
+        "ipt_16.tpb_448.ipv_2",
+        "ipt_16.tpb_512.ipv_1",
+        "ipt_16.tpb_768.ipv_1",
+        "ipt_16.tpb_768.ipv_2",
+        "ipt_16.tpb_896.ipv_2",
+        "ipt_16.tpb_928.ipv_2",
+        "ipt_16.tpb_992.ipv_1",
+        "ipt_16.tpb_992.ipv_2",
+        "ipt_17.tpb_192.ipv_1",
+        "ipt_17.tpb_448.ipv_1",
+        "ipt_18.tpb_288.ipv_1",
+        "ipt_18.tpb_448.ipv_1",
+        "ipt_18.tpb_448.ipv_2",
+        "ipt_18.tpb_576.ipv_2",
+        "ipt_19.tpb_1024.ipv_2",
+        "ipt_19.tpb_256.ipv_2",
+        "ipt_19.tpb_768.ipv_1",
+        "ipt_20.tpb_192.ipv_1",
+        "ipt_21.tpb_512.ipv_2",
+        "ipt_21.tpb_672.ipv_1",
+        "ipt_21.tpb_896.ipv_1",
+        "ipt_22.tpb_512.ipv_2",
+        "ipt_22.tpb_960.ipv_1",
+        "ipt_23.tpb_800.ipv_2",
+        "ipt_23.tpb_832.ipv_2",
+        "ipt_24.tpb_352.ipv_2",
+        "ipt_7.tpb_640.ipv_1",
+        "ipt_7.tpb_992.ipv_2",
+        "ipt_8.tpb_448.ipv_1",
+        "ipt_8.tpb_512.ipv_1",
+        "ipt_8.tpb_512.ipv_2",
+        "ipt_8.tpb_736.ipv_2",
+        "ipt_8.tpb_768.ipv_1",
+        "ipt_8.tpb_768.ipv_2",
+        "ipt_8.tpb_800.ipv_1",
+        "ipt_9.tpb_1024.ipv_1",
+        "ipt_9.tpb_800.ipv_1",
+        "ipt_9.tpb_992.ipv_1"
+      ],
+      "sources": {
+        "N_1024_top5": [
+          "ipt_10.tpb_1024.ipv_1",
+          "ipt_10.tpb_1024.ipv_2",
+          "ipt_10.tpb_192.ipv_1",
+          "ipt_10.tpb_192.ipv_2",
+          "ipt_10.tpb_352.ipv_2"
+        ],
+        "N_1048576_top5": [
+          "ipt_20.tpb_192.ipv_1",
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_16.tpb_224.ipv_2",
+          "ipt_21.tpb_896.ipv_1",
+          "ipt_19.tpb_768.ipv_1"
+        ],
+        "N_16384_top5": [
+          "ipt_10.tpb_1024.ipv_1",
+          "ipt_10.tpb_1024.ipv_2",
+          "ipt_10.tpb_160.ipv_1",
+          "ipt_10.tpb_160.ipv_2",
+          "ipt_10.tpb_192.ipv_1"
+        ],
+        "N_16777216_top5": [
+          "ipt_15.tpb_832.ipv_1",
+          "ipt_16.tpb_992.ipv_1",
+          "ipt_9.tpb_1024.ipv_1",
+          "ipt_21.tpb_672.ipv_1",
+          "ipt_7.tpb_992.ipv_2"
+        ],
+        "N_256_top5": [
+          "ipt_10.tpb_1024.ipv_1",
+          "ipt_10.tpb_1024.ipv_2",
+          "ipt_10.tpb_128.ipv_1",
+          "ipt_10.tpb_128.ipv_2",
+          "ipt_10.tpb_160.ipv_1"
+        ],
+        "N_262144_top5": [
+          "ipt_10.tpb_224.ipv_2",
+          "ipt_10.tpb_288.ipv_1",
+          "ipt_10.tpb_288.ipv_2",
+          "ipt_10.tpb_320.ipv_2",
+          "ipt_10.tpb_416.ipv_1"
+        ],
+        "N_268435456_top5": [
+          "ipt_12.tpb_896.ipv_2",
+          "ipt_16.tpb_320.ipv_2",
+          "ipt_19.tpb_1024.ipv_2",
+          "ipt_13.tpb_960.ipv_1",
+          "ipt_21.tpb_512.ipv_2"
+        ],
+        "N_4096_top5": [
+          "ipt_10.tpb_448.ipv_2",
+          "ipt_11.tpb_448.ipv_1",
+          "ipt_11.tpb_800.ipv_2",
+          "ipt_12.tpb_448.ipv_1",
+          "ipt_12.tpb_448.ipv_2"
+        ],
+        "N_4194304_top5": [
+          "ipt_23.tpb_800.ipv_2",
+          "ipt_15.tpb_480.ipv_2",
+          "ipt_24.tpb_352.ipv_2",
+          "ipt_11.tpb_672.ipv_1",
+          "ipt_12.tpb_352.ipv_2"
+        ],
+        "N_65536_top5": [
+          "ipt_10.tpb_160.ipv_2",
+          "ipt_10.tpb_192.ipv_1",
+          "ipt_10.tpb_192.ipv_2",
+          "ipt_10.tpb_224.ipv_1",
+          "ipt_10.tpb_224.ipv_2"
+        ],
+        "N_67108864_top5": [
+          "ipt_15.tpb_832.ipv_1",
+          "ipt_12.tpb_992.ipv_2",
+          "ipt_18.tpb_288.ipv_1",
+          "ipt_18.tpb_448.ipv_1",
+          "ipt_22.tpb_960.ipv_1"
+        ],
+        "large_top12": [
+          "ipt_12.tpb_896.ipv_2",
+          "ipt_16.tpb_320.ipv_2",
+          "ipt_19.tpb_1024.ipv_2",
+          "ipt_12.tpb_384.ipv_2",
+          "ipt_13.tpb_960.ipv_1",
+          "ipt_21.tpb_512.ipv_2",
+          "ipt_13.tpb_928.ipv_2",
+          "ipt_7.tpb_640.ipv_1",
+          "ipt_23.tpb_832.ipv_2",
+          "ipt_8.tpb_448.ipv_1",
+          "ipt_9.tpb_992.ipv_1",
+          "ipt_11.tpb_480.ipv_2"
+        ],
+        "medium_top12": [
+          "ipt_20.tpb_192.ipv_1",
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_17.tpb_192.ipv_1",
+          "ipt_18.tpb_576.ipv_2",
+          "ipt_24.tpb_352.ipv_2",
+          "ipt_19.tpb_256.ipv_2",
+          "ipt_11.tpb_384.ipv_1",
+          "ipt_11.tpb_192.ipv_1",
+          "ipt_12.tpb_704.ipv_2",
+          "ipt_13.tpb_576.ipv_2",
+          "ipt_16.tpb_256.ipv_1",
+          "ipt_16.tpb_512.ipv_1"
+        ],
+        "project_global_top32": [
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_8.tpb_512.ipv_2",
+          "ipt_18.tpb_448.ipv_2",
+          "ipt_12.tpb_768.ipv_2",
+          "ipt_11.tpb_448.ipv_1",
+          "ipt_12.tpb_448.ipv_1",
+          "ipt_8.tpb_736.ipv_2",
+          "ipt_16.tpb_928.ipv_2",
+          "ipt_16.tpb_448.ipv_2",
+          "ipt_12.tpb_448.ipv_2",
+          "ipt_16.tpb_896.ipv_2",
+          "ipt_15.tpb_448.ipv_2",
+          "ipt_12.tpb_768.ipv_1",
+          "ipt_10.tpb_448.ipv_2",
+          "ipt_16.tpb_768.ipv_1",
+          "ipt_15.tpb_448.ipv_1",
+          "ipt_9.tpb_800.ipv_1",
+          "ipt_11.tpb_800.ipv_2",
+          "ipt_8.tpb_800.ipv_1",
+          "ipt_16.tpb_992.ipv_2",
+          "ipt_16.tpb_1024.ipv_2",
+          "ipt_18.tpb_448.ipv_1",
+          "ipt_11.tpb_448.ipv_2",
+          "ipt_16.tpb_448.ipv_1",
+          "ipt_10.tpb_800.ipv_2",
+          "ipt_13.tpb_448.ipv_1",
+          "ipt_22.tpb_512.ipv_2",
+          "ipt_18.tpb_576.ipv_2",
+          "ipt_8.tpb_768.ipv_1",
+          "ipt_16.tpb_768.ipv_2",
+          "ipt_8.tpb_768.ipv_2",
+          "ipt_13.tpb_448.ipv_2"
+        ],
+        "small_top12": [
+          "ipt_10.tpb_448.ipv_2",
+          "ipt_11.tpb_448.ipv_1",
+          "ipt_11.tpb_800.ipv_2",
+          "ipt_12.tpb_448.ipv_1",
+          "ipt_12.tpb_448.ipv_2",
+          "ipt_13.tpb_448.ipv_1",
+          "ipt_15.tpb_448.ipv_2",
+          "ipt_15.tpb_800.ipv_1",
+          "ipt_16.tpb_1024.ipv_2",
+          "ipt_16.tpb_448.ipv_2",
+          "ipt_16.tpb_928.ipv_2",
+          "ipt_17.tpb_448.ipv_1"
+        ],
+        "within_1pct": [
+          "ipt_8.tpb_512.ipv_1",
+          "ipt_8.tpb_512.ipv_2",
+          "ipt_18.tpb_448.ipv_2",
+          "ipt_12.tpb_768.ipv_2",
+          "ipt_11.tpb_448.ipv_1"
+        ]
+      },
+      "within_1pct_count": 5,
+      "within_1pct_retained": 5
+    }
+  },
+  "completion": {
+    "binary_reused": 225,
+    "competitive_pool_size_nominal": 86,
+    "competitive_pool_size_resolved": 86,
+    "compiled": 1079,
+    "correctness_failed": 0,
+    "correctness_passed": 1044,
+    "correctness_reused": 0,
+    "pass1_valid": 1044,
+    "pass2_valid": 86
+  },
+  "cost": {
+    "build_attempts": {
+      "attempts": 1079,
+      "wall_time_s": 19288.284999999887
+    },
+    "measurement_attempts": {
+      "attempts": 1162,
+      "wall_time_s": 5946.595000000132
+    }
+  },
+  "current_experiment": "results/experiments/exp_3ddcd44ce15a0dc7",
+  "environment_validity": {
+    "hard_failure_count": 0,
+    "invalid_retries": 0,
+    "invalid_segments": 2,
+    "mixed_power_only_exceedance_count": 72,
+    "valid_segments": 72
+  },
+  "guard_calibration": {
+    "epochs": 3,
+    "global_guard_envelope": [
+      0.9999190696811849,
+      1.000277112733423
+    ],
+    "per_n_guard_envelopes": {
+      "1024": [
+        1.0,
+        1.0
+      ],
+      "1048576": [
+        1.0,
+        1.0
+      ],
+      "16384": [
+        1.0,
+        1.0
+      ],
+      "16777216": [
+        0.9991096297877152,
+        1.0005122617437294
+      ],
+      "256": [
+        1.0,
+        1.0
+      ],
+      "262144": [
+        1.0,
+        1.0
+      ],
+      "268435456": [
+        0.9968824800661684,
+        1.0006443604088728
+      ],
+      "4096": [
+        1.0,
+        1.0
+      ],
+      "4194304": [
+        0.9967285232377586,
+        1.003389857687301
+      ],
+      "65536": [
+        1.0,
+        1.0
+      ],
+      "67108864": [
+        0.9990673094957481,
+        1.0001898341275848
+      ]
+    },
+    "rounds": 9,
+    "status": "PASS"
+  },
+  "parameter_concentration": {
+    "nominal": {
+      "top10pct": {
+        "basis": "official nominal labels",
+        "count": 105,
+        "ipt_frequency": {
+          "10": 3,
+          "11": 6,
+          "12": 5,
+          "13": 3,
+          "14": 1,
+          "15": 5,
+          "16": 14,
+          "17": 5,
+          "18": 4,
+          "19": 10,
+          "20": 9,
+          "21": 17,
+          "22": 1,
+          "23": 3,
+          "24": 3,
+          "7": 3,
+          "8": 11,
+          "9": 2
+        },
+        "tpb_frequency": {
+          "1024": 7,
+          "256": 2,
+          "384": 4,
+          "416": 2,
+          "448": 18,
+          "480": 2,
+          "512": 8,
+          "544": 7,
+          "576": 3,
+          "608": 3,
+          "640": 2,
+          "672": 5,
+          "704": 2,
+          "736": 5,
+          "768": 9,
+          "800": 8,
+          "832": 2,
+          "864": 4,
+          "896": 3,
+          "928": 3,
+          "960": 2,
+          "992": 4
+        },
+        "vec_frequency": {
+          "2": 52,
+          "4": 53
+        }
+      },
+      "top1pct": {
+        "basis": "official nominal labels",
+        "count": 11,
+        "ipt_frequency": {
+          "11": 1,
+          "12": 3,
+          "16": 3,
+          "18": 1,
+          "8": 3
+        },
+        "tpb_frequency": {
+          "448": 5,
+          "512": 2,
+          "736": 1,
+          "768": 1,
+          "896": 1,
+          "928": 1
+        },
+        "vec_frequency": {
+          "2": 3,
+          "4": 8
+        }
+      },
+      "top5pct": {
+        "basis": "official nominal labels",
+        "count": 53,
+        "ipt_frequency": {
+          "10": 2,
+          "11": 4,
+          "12": 4,
+          "13": 3,
+          "14": 1,
+          "15": 2,
+          "16": 11,
+          "17": 4,
+          "18": 4,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 3,
+          "24": 2,
+          "8": 9,
+          "9": 1
+        },
+        "tpb_frequency": {
+          "1024": 1,
+          "256": 1,
+          "384": 1,
+          "416": 1,
+          "448": 17,
+          "480": 2,
+          "512": 7,
+          "544": 4,
+          "576": 3,
+          "736": 2,
+          "768": 6,
+          "800": 4,
+          "896": 1,
+          "928": 1,
+          "992": 2
+        },
+        "vec_frequency": {
+          "2": 23,
+          "4": 30
+        }
+      }
+    },
+    "resolved": {
+      "top10pct": {
+        "basis": "resolved execution fields",
+        "count": 105,
+        "ipt_frequency": {
+          "10": 3,
+          "11": 6,
+          "12": 5,
+          "13": 3,
+          "14": 1,
+          "15": 5,
+          "16": 14,
+          "17": 5,
+          "18": 4,
+          "19": 10,
+          "20": 9,
+          "21": 17,
+          "22": 1,
+          "23": 3,
+          "24": 3,
+          "7": 3,
+          "8": 11,
+          "9": 2
+        },
+        "tpb_frequency": {
+          "1024": 3,
+          "256": 2,
+          "384": 4,
+          "416": 2,
+          "448": 18,
+          "480": 2,
+          "512": 8,
+          "544": 7,
+          "576": 3,
+          "608": 17,
+          "640": 8,
+          "672": 9,
+          "704": 1,
+          "736": 2,
+          "768": 13,
+          "800": 6
+        },
+        "vec_frequency": {
+          "2": 52,
+          "4": 53
+        }
+      },
+      "top1pct": {
+        "basis": "resolved execution fields",
+        "count": 11,
+        "ipt_frequency": {
+          "11": 1,
+          "12": 3,
+          "16": 3,
+          "18": 1,
+          "8": 3
+        },
+        "tpb_frequency": {
+          "448": 5,
+          "512": 2,
+          "736": 1,
+          "768": 3
+        },
+        "vec_frequency": {
+          "2": 3,
+          "4": 8
+        }
+      },
+      "top5pct": {
+        "basis": "resolved execution fields",
+        "count": 53,
+        "ipt_frequency": {
+          "10": 2,
+          "11": 4,
+          "12": 4,
+          "13": 3,
+          "14": 1,
+          "15": 2,
+          "16": 11,
+          "17": 4,
+          "18": 4,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 3,
+          "24": 2,
+          "8": 9,
+          "9": 1
+        },
+        "tpb_frequency": {
+          "256": 1,
+          "384": 1,
+          "416": 1,
+          "448": 17,
+          "480": 2,
+          "512": 7,
+          "544": 4,
+          "576": 3,
+          "704": 1,
+          "736": 2,
+          "768": 10,
+          "800": 4
+        },
+        "vec_frequency": {
+          "2": 23,
+          "4": 30
+        }
+      }
+    }
+  },
+  "parent_experiment": "results/experiments/exp_8af767071430ad16",
+  "per_n_oracle": {
+    "1024": {
+      "label": "ipt_9.tpb_992.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.2499999715782895,
+      "time_s": 4.0959999896585945e-06
+    },
+    "1048576": {
+      "label": "ipt_8.tpb_512.ipv_1",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0333333454599296,
+      "time_s": 3.071999922394752e-05
+    },
+    "16384": {
+      "label": "ipt_9.tpb_896.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 0.9999999999999998,
+      "time_s": 7.168000098317862e-06
+    },
+    "16777216": {
+      "label": "ipt_15.tpb_832.ipv_1",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0139665058801937,
+      "time_s": 0.0003665919899940491
+    },
+    "256": {
+      "label": "ipt_9.tpb_992.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0,
+      "time_s": 4.0959999896585945e-06
+    },
+    "262144": {
+      "label": "ipt_9.tpb_736.ipv_1",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 0.9999999999999993,
+      "time_s": 1.3311999849975109e-05
+    },
+    "268435456": {
+      "label": "ipt_12.tpb_896.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0320815156888605,
+      "time_s": 0.004445184230804444
+    },
+    "4096": {
+      "label": "ipt_8.tpb_736.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0,
+      "time_s": 4.0959999896585945e-06
+    },
+    "4194304": {
+      "label": "ipt_23.tpb_800.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.015450840390943,
+      "time_s": 9.932799637317657e-05
+    },
+    "65536": {
+      "label": "ipt_9.tpb_960.ipv_2",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0,
+      "time_s": 8.191999979317189e-06
+    },
+    "67108864": {
+      "label": "ipt_15.tpb_832.ipv_1",
+      "name": "Official-Space Per-N Oracle Diagnostic",
+      "speedup_vs_cub_default": 1.0034965301822505,
+      "time_s": 0.001171455979347229
+    }
+  },
+  "protocol": {
+    "candidate_manifest_inherited": true,
+    "core_sizes": [
+      256,
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "discovery_protocol_version": "tuning_entropy_v3",
+    "official_space_count": 1044,
+    "performance_validity_version": "anchor_guard_v1",
+    "shard_manifest_inherited": true,
+    "thermal_protocol_version": "adaptive_thermal_v2"
+  },
+  "protocol_gate": {
+    "discovery_guard": "PASS",
+    "pass1": {
+      "binary_reused": 0,
+      "failed_labels": [],
+      "status": "PASS"
+    },
+    "pass2": {
+      "binary_reused": 0,
+      "failed_labels": [],
+      "status": "PASS"
+    }
+  },
+  "ranking_stability": {
+    "kendall_tau": 0.7433652530779754,
+    "pass_score_deltas": [
+      {
+        "label": "ipt_8.tpb_512.ipv_1",
+        "pass1": 1.0236402954173138,
+        "pass2": 1.0165997540407816,
+        "relative_delta": -0.006877944731222163
+      },
+      {
+        "label": "ipt_18.tpb_448.ipv_2",
+        "pass1": 1.0192916446760687,
+        "pass2": 1.0202567701918086,
+        "relative_delta": 0.0009468590474384087
+      },
+      {
+        "label": "ipt_8.tpb_512.ipv_2",
+        "pass1": 1.0195061047894953,
+        "pass2": 1.019829377317378,
+        "relative_delta": 0.000317087388063797
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_2",
+        "pass1": 1.017879051767108,
+        "pass2": 0.9961926684029628,
+        "relative_delta": -0.021305461907773826
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_2",
+        "pass1": 1.010623826944082,
+        "pass2": 1.0174579807428998,
+        "relative_delta": 0.006762312164638962
+      },
+      {
+        "label": "ipt_11.tpb_448.ipv_1",
+        "pass1": 1.0137627253232513,
+        "pass2": 1.0039244574318396,
+        "relative_delta": -0.00970470470619711
+      },
+      {
+        "label": "ipt_18.tpb_448.ipv_1",
+        "pass1": 1.0020365849905943,
+        "pass2": 1.0136277386242252,
+        "relative_delta": 0.011567595242782058
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_1",
+        "pass1": 1.0125180536252891,
+        "pass2": 1.009917195448761,
+        "relative_delta": -0.0025687030144458944
+      },
+      {
+        "label": "ipt_8.tpb_736.ipv_2",
+        "pass1": 1.011930017203206,
+        "pass2": 0.9788925472459251,
+        "relative_delta": -0.03264797900608829
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_2",
+        "pass1": 1.0103298138790677,
+        "pass2": 1.0112918856857462,
+        "relative_delta": 0.0009522353923068216
+      },
+      {
+        "label": "ipt_16.tpb_928.ipv_2",
+        "pass1": 1.0110360709704789,
+        "pass2": 0.9904151003808598,
+        "relative_delta": -0.020395880208136763
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_1",
+        "pass1": 1.0015899376892665,
+        "pass2": 1.0099278332332462,
+        "relative_delta": 0.00832465985352826
+      },
+      {
+        "label": "ipt_16.tpb_1024.ipv_2",
+        "pass1": 1.003501704278577,
+        "pass2": 1.0098103749646823,
+        "relative_delta": 0.006286656673533564
+      },
+      {
+        "label": "ipt_13.tpb_448.ipv_1",
+        "pass1": 1.0006621110713936,
+        "pass2": 1.00912378029069,
+        "relative_delta": 0.008456070361489543
+      },
+      {
+        "label": "ipt_16.tpb_896.ipv_2",
+        "pass1": 1.0089009714537802,
+        "pass2": 1.0007136806794945,
+        "relative_delta": -0.008115058866965064
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_2",
+        "pass1": 1.0087136976808737,
+        "pass2": 1.0063439615366012,
+        "relative_delta": -0.002349265356186514
+      },
+      {
+        "label": "ipt_16.tpb_768.ipv_1",
+        "pass1": 1.0070773243240914,
+        "pass2": 1.0085163056712627,
+        "relative_delta": 0.0014288687794028476
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_1",
+        "pass1": 1.0074958528330564,
+        "pass2": 0.9900029562594606,
+        "relative_delta": -0.01736274797003501
+      },
+      {
+        "label": "ipt_10.tpb_448.ipv_2",
+        "pass1": 1.0073588412327419,
+        "pass2": 0.9898384862558096,
+        "relative_delta": -0.017392367307256684
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_1",
+        "pass1": 1.0056206487230508,
+        "pass2": 1.0063650683022851,
+        "relative_delta": 0.0007402588443063962
+      },
+      {
+        "label": "ipt_9.tpb_800.ipv_1",
+        "pass1": 1.0054763659124342,
+        "pass2": 1.0061466913264776,
+        "relative_delta": 0.0006666744607519703
+      },
+      {
+        "label": "ipt_13.tpb_448.ipv_2",
+        "pass1": 1.0002861274885742,
+        "pass2": 1.0059425357789704,
+        "relative_delta": 0.005654790299449486
+      },
+      {
+        "label": "ipt_11.tpb_800.ipv_2",
+        "pass1": 1.0052238666411446,
+        "pass2": 1.0030992108413386,
+        "relative_delta": -0.00211361455921788
+      },
+      {
+        "label": "ipt_11.tpb_448.ipv_2",
+        "pass1": 1.0016165686618292,
+        "pass2": 1.004293254247534,
+        "relative_delta": 0.002672365523346709
+      },
+      {
+        "label": "ipt_8.tpb_800.ipv_1",
+        "pass1": 1.0039834939935237,
+        "pass2": 1.003248752661998,
+        "relative_delta": -0.0007318261066256992
+      },
+      {
+        "label": "ipt_16.tpb_992.ipv_2",
+        "pass1": 1.0038377184853167,
+        "pass2": 0.9821530831011678,
+        "relative_delta": -0.021601734010222917
+      },
+      {
+        "label": "ipt_10.tpb_800.ipv_2",
+        "pass1": 1.0008039063773062,
+        "pass2": 1.0002624456748992,
+        "relative_delta": -0.0005410257683415853
+      },
+      {
+        "label": "ipt_22.tpb_512.ipv_2",
+        "pass1": 1.0006470434588584,
+        "pass2": 0.9967914969800142,
+        "relative_delta": -0.003853053385854177
+      },
+      {
+        "label": "ipt_18.tpb_576.ipv_2",
+        "pass1": 1.0005890592727886,
+        "pass2": 0.9931102093767589,
+        "relative_delta": -0.007474447003713247
+      },
+      {
+        "label": "ipt_8.tpb_768.ipv_1",
+        "pass1": 1.0004243429978559,
+        "pass2": 0.9971250710691941,
+        "relative_delta": -0.003297872499558707
+      },
+      {
+        "label": "ipt_16.tpb_768.ipv_2",
+        "pass1": 1.0004033292723826,
+        "pass2": 0.9904098237172825,
+        "relative_delta": -0.009989476506809147
+      },
+      {
+        "label": "ipt_8.tpb_768.ipv_2",
+        "pass1": 1.0002988337832992,
+        "pass2": 0.9894961534017926,
+        "relative_delta": -0.010799453140067139
+      }
+    ],
+    "spearman": 0.8963347327704136,
+    "top10_jaccard": 0.42857142857142855,
+    "top20_jaccard": 0.5384615384615384,
+    "top5_jaccard": 0.42857142857142855
+  },
+  "regime_rankings": {
+    "large": [
+      {
+        "label": "ipt_12.tpb_896.ipv_2",
+        "score": 1.0105814760009826
+      },
+      {
+        "label": "ipt_16.tpb_320.ipv_2",
+        "score": 1.0105405933740577
+      },
+      {
+        "label": "ipt_19.tpb_1024.ipv_2",
+        "score": 1.0099006381314737
+      },
+      {
+        "label": "ipt_12.tpb_384.ipv_2",
+        "score": 1.0098278653330999
+      },
+      {
+        "label": "ipt_13.tpb_960.ipv_1",
+        "score": 1.0098232092032593
+      },
+      {
+        "label": "ipt_21.tpb_512.ipv_2",
+        "score": 1.0097457679682516
+      },
+      {
+        "label": "ipt_13.tpb_928.ipv_2",
+        "score": 1.0091429331238675
+      },
+      {
+        "label": "ipt_7.tpb_640.ipv_1",
+        "score": 1.0090080694087693
+      },
+      {
+        "label": "ipt_23.tpb_832.ipv_2",
+        "score": 1.008930296829765
+      },
+      {
+        "label": "ipt_8.tpb_448.ipv_1",
+        "score": 1.0087543679597395
+      },
+      {
+        "label": "ipt_9.tpb_992.ipv_1",
+        "score": 1.008694626139869
+      },
+      {
+        "label": "ipt_11.tpb_480.ipv_2",
+        "score": 1.0083615263156673
+      },
+      {
+        "label": "ipt_14.tpb_160.ipv_2",
+        "score": 1.008324510402351
+      },
+      {
+        "label": "ipt_14.tpb_704.ipv_1",
+        "score": 1.0079015688211057
+      },
+      {
+        "label": "ipt_15.tpb_832.ipv_1",
+        "score": 1.0078663360115687
+      },
+      {
+        "label": "ipt_16.tpb_992.ipv_2",
+        "score": 1.0078242041716161
+      },
+      {
+        "label": "ipt_13.tpb_160.ipv_1",
+        "score": 1.0077814606012498
+      },
+      {
+        "label": "ipt_11.tpb_320.ipv_1",
+        "score": 1.0077468632701243
+      },
+      {
+        "label": "ipt_13.tpb_832.ipv_2",
+        "score": 1.0077468632701243
+      },
+      {
+        "label": "ipt_21.tpb_480.ipv_1",
+        "score": 1.0071453128307086
+      }
+    ],
+    "medium": [
+      {
+        "label": "ipt_20.tpb_192.ipv_1",
+        "score": 1.0107933852566182
+      },
+      {
+        "label": "ipt_8.tpb_512.ipv_1",
+        "score": 1.0082311498013878
+      },
+      {
+        "label": "ipt_17.tpb_192.ipv_1",
+        "score": 1.002541317490275
+      },
+      {
+        "label": "ipt_18.tpb_576.ipv_2",
+        "score": 1.0022877969368142
+      },
+      {
+        "label": "ipt_24.tpb_352.ipv_2",
+        "score": 1.0015907223437572
+      },
+      {
+        "label": "ipt_19.tpb_256.ipv_2",
+        "score": 1.0011113821848072
+      },
+      {
+        "label": "ipt_11.tpb_384.ipv_1",
+        "score": 1.0008118367476047
+      },
+      {
+        "label": "ipt_11.tpb_192.ipv_1",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_12.tpb_704.ipv_2",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_13.tpb_576.ipv_2",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_16.tpb_256.ipv_1",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_16.tpb_512.ipv_1",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_16.tpb_512.ipv_2",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_17.tpb_544.ipv_1",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_19.tpb_256.ipv_1",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_21.tpb_416.ipv_1",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_7.tpb_320.ipv_2",
+        "score": 1.0
+      },
+      {
+        "label": "ipt_11.tpb_256.ipv_1",
+        "score": 0.9997083065038824
+      },
+      {
+        "label": "ipt_16.tpb_128.ipv_2",
+        "score": 0.9994950724663746
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_2",
+        "score": 0.9993999351547799
+      }
+    ],
+    "small": [
+      {
+        "label": "ipt_10.tpb_448.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_11.tpb_448.ipv_1",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_11.tpb_800.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_1",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_13.tpb_448.ipv_1",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_15.tpb_800.ipv_1",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_16.tpb_1024.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_16.tpb_928.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_17.tpb_448.ipv_1",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_18.tpb_448.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_7.tpb_800.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_8.tpb_512.ipv_1",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_8.tpb_512.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_8.tpb_736.ipv_2",
+        "score": 1.057371257430104
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_1",
+        "score": 1.0553161185415594
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_1",
+        "score": 1.0553161185415594
+      },
+      {
+        "label": "ipt_16.tpb_768.ipv_2",
+        "score": 1.0553161185415594
+      }
+    ]
+  },
+  "resolved_space": {
+    "alias_class_count": 24,
+    "alias_equivalence_status": "NOT_SUPPORTED",
+    "alias_multiplicity_distribution": {
+      "1": 780,
+      "10": 2,
+      "11": 2,
+      "12": 2,
+      "13": 2,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "17": 2,
+      "3": 2,
+      "5": 2,
+      "7": 2,
+      "9": 2
+    },
+    "interpretation_note": "Alias equivalence was not supported, so resolved-policy summaries are descriptive views of nominal measurements and were not collapsed for pass2.",
+    "max_alias_multiplicity": 17,
+    "nominal_count": 1044,
+    "requested_tpb_to_resolved_tpb": {
+      "1024": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832,
+        896,
+        960,
+        1024
+      ],
+      "128": [
+        128
+      ],
+      "160": [
+        160
+      ],
+      "192": [
+        192
+      ],
+      "224": [
+        224
+      ],
+      "256": [
+        256
+      ],
+      "288": [
+        288
+      ],
+      "320": [
+        320
+      ],
+      "352": [
+        352
+      ],
+      "384": [
+        384
+      ],
+      "416": [
+        416
+      ],
+      "448": [
+        448
+      ],
+      "480": [
+        480
+      ],
+      "512": [
+        512
+      ],
+      "544": [
+        512,
+        544
+      ],
+      "576": [
+        512,
+        544,
+        576
+      ],
+      "608": [
+        512,
+        544,
+        576,
+        608
+      ],
+      "640": [
+        512,
+        544,
+        576,
+        608,
+        640
+      ],
+      "672": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672
+      ],
+      "704": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704
+      ],
+      "736": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736
+      ],
+      "768": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768
+      ],
+      "800": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        800
+      ],
+      "832": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832
+      ],
+      "864": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832,
+        864
+      ],
+      "896": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832,
+        896
+      ],
+      "928": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832,
+        896,
+        928
+      ],
+      "960": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832,
+        896,
+        960
+      ],
+      "992": [
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        832,
+        896,
+        960,
+        992
+      ]
+    },
+    "unique_resolved_policy_count": 804
+  },
+  "score_distribution": {
+    "nvidia_native": {
+      "maximum": 1.0087672167036543,
+      "median": 0.9780398379849127,
+      "minimum": 0.9555710969653612
+    },
+    "project_global": {
+      "pass1": {
+        "maximum": 1.0236402954173138,
+        "median": 0.9742602526501497,
+        "minimum": 0.9088648271301293
+      },
+      "two_pass_competitive": {
+        "maximum": 1.020113950766028,
+        "minimum": 0.9292953872921031
+      }
+    }
+  },
+  "stage_b_extended_inputs": {
+    "decision_boundary": "Evidence only; whether to enter Extended-Space remains for the web GPT.",
+    "native_vs_project_score_disagreement": [
+      {
+        "label": "ipt_8.tpb_512.ipv_1",
+        "nvidia_native_rank": 1,
+        "project_rank": 1
+      },
+      {
+        "label": "ipt_8.tpb_512.ipv_2",
+        "nvidia_native_rank": 38,
+        "project_rank": 2
+      },
+      {
+        "label": "ipt_18.tpb_448.ipv_2",
+        "nvidia_native_rank": 120,
+        "project_rank": 3
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_2",
+        "nvidia_native_rank": 97,
+        "project_rank": 4
+      },
+      {
+        "label": "ipt_11.tpb_448.ipv_1",
+        "nvidia_native_rank": 382,
+        "project_rank": 5
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_1",
+        "nvidia_native_rank": 131,
+        "project_rank": 6
+      },
+      {
+        "label": "ipt_8.tpb_736.ipv_2",
+        "nvidia_native_rank": 139,
+        "project_rank": 7
+      },
+      {
+        "label": "ipt_16.tpb_928.ipv_2",
+        "nvidia_native_rank": 194,
+        "project_rank": 8
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_2",
+        "nvidia_native_rank": 189,
+        "project_rank": 9
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_2",
+        "nvidia_native_rank": 262,
+        "project_rank": 10
+      },
+      {
+        "label": "ipt_16.tpb_896.ipv_2",
+        "nvidia_native_rank": 163,
+        "project_rank": 11
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_2",
+        "nvidia_native_rank": 586,
+        "project_rank": 12
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_1",
+        "nvidia_native_rank": 167,
+        "project_rank": 13
+      },
+      {
+        "label": "ipt_10.tpb_448.ipv_2",
+        "nvidia_native_rank": 879,
+        "project_rank": 14
+      },
+      {
+        "label": "ipt_16.tpb_768.ipv_1",
+        "nvidia_native_rank": 286,
+        "project_rank": 15
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_1",
+        "nvidia_native_rank": 829,
+        "project_rank": 16
+      },
+      {
+        "label": "ipt_9.tpb_800.ipv_1",
+        "nvidia_native_rank": 53,
+        "project_rank": 17
+      },
+      {
+        "label": "ipt_11.tpb_800.ipv_2",
+        "nvidia_native_rank": 37,
+        "project_rank": 18
+      },
+      {
+        "label": "ipt_8.tpb_800.ipv_1",
+        "nvidia_native_rank": 59,
+        "project_rank": 19
+      },
+      {
+        "label": "ipt_16.tpb_992.ipv_2",
+        "nvidia_native_rank": 308,
+        "project_rank": 20
+      }
+    ],
+    "promising_ipt_region_resolved": {
+      "10": 3,
+      "11": 6,
+      "12": 5,
+      "13": 3,
+      "14": 1,
+      "15": 5,
+      "16": 14,
+      "17": 5,
+      "18": 4,
+      "19": 10,
+      "20": 9,
+      "21": 17,
+      "22": 1,
+      "23": 3,
+      "24": 3,
+      "7": 3,
+      "8": 11,
+      "9": 2
+    },
+    "promising_tpb_region_resolved": {
+      "1024": 3,
+      "256": 2,
+      "384": 4,
+      "416": 2,
+      "448": 18,
+      "480": 2,
+      "512": 8,
+      "544": 7,
+      "576": 3,
+      "608": 17,
+      "640": 8,
+      "672": 9,
+      "704": 1,
+      "736": 2,
+      "768": 13,
+      "800": 6
+    },
+    "suggested_extended_seeds": [
+      "ipt_8.tpb_512.ipv_1",
+      "ipt_18.tpb_448.ipv_2",
+      "ipt_8.tpb_512.ipv_2",
+      "ipt_16.tpb_448.ipv_2",
+      "ipt_12.tpb_448.ipv_1",
+      "ipt_12.tpb_448.ipv_2",
+      "ipt_11.tpb_448.ipv_1",
+      "ipt_18.tpb_448.ipv_1",
+      "ipt_16.tpb_768.ipv_1",
+      "ipt_15.tpb_448.ipv_2",
+      "ipt_12.tpb_768.ipv_2",
+      "ipt_16.tpb_1024.ipv_2",
+      "ipt_15.tpb_448.ipv_1",
+      "ipt_9.tpb_800.ipv_1",
+      "ipt_16.tpb_448.ipv_1",
+      "ipt_13.tpb_448.ipv_1",
+      "ipt_16.tpb_896.ipv_2",
+      "ipt_11.tpb_800.ipv_2",
+      "ipt_8.tpb_800.ipv_1",
+      "ipt_13.tpb_448.ipv_2",
+      "ipt_11.tpb_448.ipv_2",
+      "ipt_16.tpb_928.ipv_2",
+      "ipt_10.tpb_800.ipv_2",
+      "ipt_16.tpb_512.ipv_1",
+      "ipt_16.tpb_256.ipv_1",
+      "ipt_8.tpb_768.ipv_1",
+      "ipt_22.tpb_512.ipv_2",
+      "ipt_12.tpb_768.ipv_1",
+      "ipt_10.tpb_448.ipv_2",
+      "ipt_11.tpb_384.ipv_1",
+      "ipt_18.tpb_576.ipv_2",
+      "ipt_17.tpb_448.ipv_1"
+    ],
+    "vec_findings": {
+      "official_space_contains_vec_1": false,
+      "top10pct_resolved_vec_frequency": {
+        "2": 52,
+        "4": 53
+      }
+    }
+  },
+  "status": "PASS",
+  "third_party_cccl": {
+    "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+    "dirty": false,
+    "upstream": "https://github.com/NVIDIA/cccl.git"
+  },
+  "top_global": {
+    "pass1_top": [
+      {
+        "label": "ipt_8.tpb_512.ipv_1",
+        "score_nvidia_native": 1.0087672167036543,
+        "score_project_global": 1.0236402954173138
+      },
+      {
+        "label": "ipt_8.tpb_512.ipv_2",
+        "score_nvidia_native": 0.9997614122222718,
+        "score_project_global": 1.0195061047894953
+      },
+      {
+        "label": "ipt_18.tpb_448.ipv_2",
+        "score_nvidia_native": 0.9959173335302225,
+        "score_project_global": 1.0192916446760687
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_2",
+        "score_nvidia_native": 0.9992584713640851,
+        "score_project_global": 1.017879051767108
+      },
+      {
+        "label": "ipt_11.tpb_448.ipv_1",
+        "score_nvidia_native": 0.9822081167273895,
+        "score_project_global": 1.0137627253232513
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_1",
+        "score_nvidia_native": 0.9954940616913672,
+        "score_project_global": 1.0125180536252891
+      },
+      {
+        "label": "ipt_8.tpb_736.ipv_2",
+        "score_nvidia_native": 0.9953538453854796,
+        "score_project_global": 1.011930017203206
+      },
+      {
+        "label": "ipt_16.tpb_928.ipv_2",
+        "score_nvidia_native": 0.9915410346758866,
+        "score_project_global": 1.0110360709704789
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_2",
+        "score_nvidia_native": 0.9915742660799434,
+        "score_project_global": 1.010623826944082
+      },
+      {
+        "label": "ipt_12.tpb_448.ipv_2",
+        "score_nvidia_native": 0.9911039767293023,
+        "score_project_global": 1.0103298138790677
+      },
+      {
+        "label": "ipt_16.tpb_896.ipv_2",
+        "score_nvidia_native": 0.9936603686649019,
+        "score_project_global": 1.0089009714537802
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_2",
+        "score_nvidia_native": 0.975961837629558,
+        "score_project_global": 1.0087136976808737
+      },
+      {
+        "label": "ipt_12.tpb_768.ipv_1",
+        "score_nvidia_native": 0.9930911482513904,
+        "score_project_global": 1.0074958528330564
+      },
+      {
+        "label": "ipt_10.tpb_448.ipv_2",
+        "score_nvidia_native": 0.9714316569801504,
+        "score_project_global": 1.0073588412327419
+      },
+      {
+        "label": "ipt_16.tpb_768.ipv_1",
+        "score_nvidia_native": 0.990207066299706,
+        "score_project_global": 1.0070773243240914
+      },
+      {
+        "label": "ipt_15.tpb_448.ipv_1",
+        "score_nvidia_native": 0.9720524142558215,
+        "score_project_global": 1.0056206487230508
+      },
+      {
+        "label": "ipt_9.tpb_800.ipv_1",
+        "score_nvidia_native": 0.999668184111451,
+        "score_project_global": 1.0054763659124342
+      },
+      {
+        "label": "ipt_11.tpb_800.ipv_2",
+        "score_nvidia_native": 0.9997634577824739,
+        "score_project_global": 1.0052238666411446
+      },
+      {
+        "label": "ipt_8.tpb_800.ipv_1",
+        "score_nvidia_native": 0.9996308351900313,
+        "score_project_global": 1.0039834939935237
+      },
+      {
+        "label": "ipt_16.tpb_992.ipv_2",
+        "score_nvidia_native": 0.9880378762351941,
+        "score_project_global": 1.0038377184853167
+      },
+      {
+        "label": "ipt_16.tpb_1024.ipv_2",
+        "score_nvidia_native": 0.9820119783598923,
+        "score_project_global": 1.003501704278577
+      },
+      {
+        "label": "ipt_18.tpb_448.ipv_1",
+        "score_nvidia_native": 0.9837181387074769,
+        "score_project_global": 1.0020365849905943
+      },
+      {
+        "label": "ipt_11.tpb_448.ipv_2",
+        "score_nvidia_native": 0.9639959447944754,
+        "score_project_global": 1.0016165686618292
+      },
+      {
+        "label": "ipt_16.tpb_448.ipv_1",
+        "score_nvidia_native": 0.97672986749569,
+        "score_project_global": 1.0015899376892665
+      },
+      {
+        "label": "ipt_10.tpb_800.ipv_2",
+        "score_nvidia_native": 0.9911430915422084,
+        "score_project_global": 1.0008039063773062
+      },
+      {
+        "label": "ipt_13.tpb_448.ipv_1",
+        "score_nvidia_native": 0.9762071510846781,
+        "score_project_global": 1.0006621110713936
+      },
+      {
+        "label": "ipt_22.tpb_512.ipv_2",
+        "score_nvidia_native": 1.0003480268086946,
+        "score_project_global": 1.0006470434588584
+      },
+      {
+        "label": "ipt_18.tpb_576.ipv_2",
+        "score_nvidia_native": 0.9994730572129584,
+        "score_project_global": 1.0005890592727886
+      },
+      {
+        "label": "ipt_8.tpb_768.ipv_1",
+        "score_nvidia_native": 0.9746053897317777,
+        "score_project_global": 1.0004243429978559
+      },
+      {
+        "label": "ipt_16.tpb_768.ipv_2",
+        "score_nvidia_native": 0.9745394144418067,
+        "score_project_global": 1.0004033292723826
+      },
+      {
+        "label": "ipt_8.tpb_768.ipv_2",
+        "score_nvidia_native": 0.9959523321869816,
+        "score_project_global": 1.0002988337832992
+      },
+      {
+        "label": "ipt_13.tpb_448.ipv_2",
+        "score_nvidia_native": 0.9784481956418887,
+        "score_project_global": 1.0002861274885742
+      }
+    ],
+    "two_pass_competitive_top": [
+      {
+        "aggregate_score_project_global": 1.020113950766028,
+        "label": "ipt_8.tpb_512.ipv_1",
+        "pass1": 1.0236402954173138,
+        "pass2": 1.0165997540407816
+      },
+      {
+        "aggregate_score_project_global": 1.0197740932582582,
+        "label": "ipt_18.tpb_448.ipv_2",
+        "pass1": 1.0192916446760687,
+        "pass2": 1.0202567701918086
+      },
+      {
+        "aggregate_score_project_global": 1.0196677282422626,
+        "label": "ipt_8.tpb_512.ipv_2",
+        "pass1": 1.0195061047894953,
+        "pass2": 1.019829377317378
+      },
+      {
+        "aggregate_score_project_global": 1.0140351464585373,
+        "label": "ipt_16.tpb_448.ipv_2",
+        "pass1": 1.010623826944082,
+        "pass2": 1.0174579807428998
+      },
+      {
+        "aggregate_score_project_global": 1.011216788358703,
+        "label": "ipt_12.tpb_448.ipv_1",
+        "pass1": 1.0125180536252891,
+        "pass2": 1.009917195448761
+      },
+      {
+        "aggregate_score_project_global": 1.0108107353220441,
+        "label": "ipt_12.tpb_448.ipv_2",
+        "pass1": 1.0103298138790677,
+        "pass2": 1.0112918856857462
+      },
+      {
+        "aggregate_score_project_global": 1.0088315984269962,
+        "label": "ipt_11.tpb_448.ipv_1",
+        "pass1": 1.0137627253232513,
+        "pass2": 1.0039244574318396
+      },
+      {
+        "aggregate_score_project_global": 1.0078154978282272,
+        "label": "ipt_18.tpb_448.ipv_1",
+        "pass1": 1.0020365849905943,
+        "pass2": 1.0136277386242252
+      },
+      {
+        "aggregate_score_project_global": 1.007796558166693,
+        "label": "ipt_16.tpb_768.ipv_1",
+        "pass1": 1.0070773243240914,
+        "pass2": 1.0085163056712627
+      },
+      {
+        "aggregate_score_project_global": 1.007528132897739,
+        "label": "ipt_15.tpb_448.ipv_2",
+        "pass1": 1.0087136976808737,
+        "pass2": 1.0063439615366012
+      },
+      {
+        "aggregate_score_project_global": 1.0069774817200992,
+        "label": "ipt_12.tpb_768.ipv_2",
+        "pass1": 1.017879051767108,
+        "pass2": 0.9961926684029628
+      },
+      {
+        "aggregate_score_project_global": 1.006651097588061,
+        "label": "ipt_16.tpb_1024.ipv_2",
+        "pass1": 1.003501704278577,
+        "pass2": 1.0098103749646823
+      },
+      {
+        "aggregate_score_project_global": 1.0059927896552545,
+        "label": "ipt_15.tpb_448.ipv_1",
+        "pass1": 1.0056206487230508,
+        "pass2": 1.0063650683022851
+      },
+      {
+        "aggregate_score_project_global": 1.0058114727769645,
+        "label": "ipt_9.tpb_800.ipv_1",
+        "pass1": 1.0054763659124342,
+        "pass2": 1.0061466913264776
+      },
+      {
+        "aggregate_score_project_global": 1.005750245119902,
+        "label": "ipt_16.tpb_448.ipv_1",
+        "pass1": 1.0015899376892665,
+        "pass2": 1.0099278332332462
+      },
+      {
+        "aggregate_score_project_global": 1.0048840392393676,
+        "label": "ipt_13.tpb_448.ipv_1",
+        "pass1": 1.0006621110713936,
+        "pass2": 1.00912378029069
+      },
+      {
+        "aggregate_score_project_global": 1.0047989871534655,
+        "label": "ipt_16.tpb_896.ipv_2",
+        "pass1": 1.0089009714537802,
+        "pass2": 1.0007136806794945
+      },
+      {
+        "aggregate_score_project_global": 1.0041609768093018,
+        "label": "ipt_11.tpb_800.ipv_2",
+        "pass1": 1.0052238666411446,
+        "pass2": 1.0030992108413386
+      },
+      {
+        "aggregate_score_project_global": 1.0036160560902945,
+        "label": "ipt_8.tpb_800.ipv_1",
+        "pass1": 1.0039834939935237,
+        "pass2": 1.003248752661998
+      },
+      {
+        "aggregate_score_project_global": 1.0031103446731984,
+        "label": "ipt_13.tpb_448.ipv_2",
+        "pass1": 1.0002861274885742,
+        "pass2": 1.0059425357789704
+      },
+      {
+        "aggregate_score_project_global": 1.0029540185121335,
+        "label": "ipt_11.tpb_448.ipv_2",
+        "pass1": 1.0016165686618292,
+        "pass2": 1.004293254247534
+      },
+      {
+        "aggregate_score_project_global": 1.000672469751665,
+        "label": "ipt_16.tpb_928.ipv_2",
+        "pass1": 1.0110360709704789,
+        "pass2": 0.9904151003808598
+      },
+      {
+        "aggregate_score_project_global": 1.0005331393981696,
+        "label": "ipt_10.tpb_800.ipv_2",
+        "pass1": 1.0008039063773062,
+        "pass2": 1.0002624456748992
+      },
+      {
+        "aggregate_score_project_global": 1.0001395412767158,
+        "label": "ipt_16.tpb_512.ipv_1",
+        "pass1": 1.0001684845839094,
+        "pass2": 1.000110598807096
+      },
+      {
+        "aggregate_score_project_global": 0.9998469252693086,
+        "label": "ipt_16.tpb_256.ipv_1",
+        "pass1": 0.9997334033707577,
+        "pass2": 0.9999604600585177
+      },
+      {
+        "aggregate_score_project_global": 0.9987733447139491,
+        "label": "ipt_8.tpb_768.ipv_1",
+        "pass1": 1.0004243429978559,
+        "pass2": 0.9971250710691941
+      },
+      {
+        "aggregate_score_project_global": 0.998717409680026,
+        "label": "ipt_22.tpb_512.ipv_2",
+        "pass1": 1.0006470434588584,
+        "pass2": 0.9967914969800142
+      },
+      {
+        "aggregate_score_project_global": 0.9987111057377265,
+        "label": "ipt_12.tpb_768.ipv_1",
+        "pass1": 1.0074958528330564,
+        "pass2": 0.9900029562594606
+      },
+      {
+        "aggregate_score_project_global": 0.9985602388049625,
+        "label": "ipt_10.tpb_448.ipv_2",
+        "pass1": 1.0073588412327419,
+        "pass2": 0.9898384862558096
+      },
+      {
+        "aggregate_score_project_global": 0.9984229033124905,
+        "label": "ipt_11.tpb_384.ipv_1",
+        "pass1": 1.000194995942095,
+        "pass2": 0.996653950382945
+      },
+      {
+        "aggregate_score_project_global": 0.996842620554766,
+        "label": "ipt_18.tpb_576.ipv_2",
+        "pass1": 1.0005890592727886,
+        "pass2": 0.9931102093767589
+      },
+      {
+        "aggregate_score_project_global": 0.996770430852251,
+        "label": "ipt_17.tpb_448.ipv_1",
+        "pass1": 0.996743259042404,
+        "pass2": 0.9967976034028175
+      }
+    ]
+  }
+}

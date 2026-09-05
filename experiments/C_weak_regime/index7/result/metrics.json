@@ -1,0 +1,322 @@
+{
+  "analysis_version": "c7_existing_evidence_audit_v1",
+  "bandwidth": {
+    "all_policy_large_point_median_gbps": 233.6020052171353,
+    "analysis_version": "c7_observed_streaming_ceiling_v1",
+    "caveat": "logical bytes / GPU timing, not a measured DRAM-copy bandwidth or a theoretical hardware ceiling",
+    "default_large_N_efficiency": {
+      "134217728": 1.0227171619876387,
+      "16777216": 0.7728722503573087,
+      "16777217": 0.7684388848705218,
+      "268435455": 1.033314038326573,
+      "268435456": 1.0462018344788162,
+      "268435457": 1.0427984060617226,
+      "33554432": 0.8975365998146442,
+      "67108864": 0.9772828380123612
+    },
+    "definition": "median CUB Default logical bandwidth across C/index1 N >= 2^24; other policies retained as a cross-policy check",
+    "observed_streaming_ceiling_gbps": 233.65643845739692,
+    "per_policy": {
+      "CUB_Default": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          180.58657740104235,
+          179.5506930110198,
+          209.7152052978517,
+          228.34842729550547,
+          238.96444961928836,
+          241.44047800341718,
+          244.45179455191527,
+          243.65656158943247
+        ],
+        "median_large_N_bandwidth_gbps": 233.65643845739692,
+        "spread_ratio_max_over_min": 1.3614639434274542
+      },
+      "Extended_large_best": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          180.53994586828549,
+          179.79698764608113,
+          209.88836375726606,
+          228.34842729550547,
+          239.02573373391638,
+          244.42687859231904,
+          242.16536296623553,
+          244.19561906995045
+        ],
+        "median_large_N_bandwidth_gbps": 233.68708051471094,
+        "spread_ratio_max_over_min": 1.3594603657846467
+      },
+      "Fast_Track_Strong_CUB": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          180.53994586828549,
+          157.91808621028252,
+          209.7152052978517,
+          228.34842729550547,
+          238.85558313876507,
+          244.39483206714124,
+          243.65656068174104,
+          244.4803186098268
+        ],
+        "median_large_N_bandwidth_gbps": 233.6020052171353,
+        "spread_ratio_max_over_min": 1.548146412338601
+      },
+      "Official_large_best": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          180.53994586828549,
+          180.53995662930484,
+          209.7152052978517,
+          228.34842729550547,
+          239.07341538419763,
+          244.45180659892642,
+          241.5517149887171,
+          244.05353072218446
+        ],
+        "median_large_N_bandwidth_gbps": 233.71092133985155,
+        "spread_ratio_max_over_min": 1.354003987445905
+      },
+      "Official_leader": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          180.53994586828549,
+          157.91808621028252,
+          210.05128380622935,
+          228.34842729550547,
+          239.01892008270804,
+          244.5088077012751,
+          241.58041322216812,
+          244.56495527461854
+        ],
+        "median_large_N_bandwidth_gbps": 233.68367368910674,
+        "spread_ratio_max_over_min": 1.548682365292584
+      },
+      "Official_medium_best": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          158.29951739482038,
+          180.53995662930484,
+          209.7152052978517,
+          228.14969273522257,
+          238.85558313876507,
+          243.6848590036256,
+          243.82653206938426,
+          244.05353072218446
+        ],
+        "median_large_N_bandwidth_gbps": 233.50263793699384,
+        "spread_ratio_max_over_min": 1.5417199921935452
+      },
+      "Official_small_best": {
+        "large_N": [
+          16777216,
+          16777217,
+          33554432,
+          67108864,
+          134217728,
+          268435455,
+          268435456,
+          268435457
+        ],
+        "large_N_logical_bandwidth_gbps": [
+          181.03868392825214,
+          180.53995662930484,
+          209.7152052978517,
+          228.15899363492943,
+          238.85558313876507,
+          244.45180659892642,
+          243.0626128821197,
+          244.51236163100515
+        ],
+        "median_large_N_bandwidth_gbps": 233.50728838684725,
+        "spread_ratio_max_over_min": 1.3543393174346008
+      }
+    },
+    "plateau_detected": false
+  },
+  "canonical_paths": {
+    "analysis": "results/experiments/exp_4fc69748855ef7d9/analysis",
+    "experiment": "results/experiments/exp_4fc69748855ef7d9"
+  },
+  "confirmation": {
+    "fresh_confirmation_triggered": false,
+    "reason": "no candidate satisfies every decision-defined minimal fresh confirmation gate",
+    "rounds": {},
+    "targets": []
+  },
+  "coverage": {
+    "c1_samples_per_state": 50,
+    "c1_valid_rounds": 3,
+    "core_N": [
+      256,
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "dense_same_experiment_N": [
+      256,
+      512,
+      1024,
+      2048,
+      4095,
+      4096,
+      4097,
+      8192,
+      16384,
+      65535,
+      65536,
+      65537,
+      262144,
+      1048575,
+      1048576,
+      1048577,
+      4194304,
+      16777215,
+      16777216,
+      16777217,
+      33554432,
+      67108864,
+      134217728,
+      268435455,
+      268435456,
+      268435457
+    ],
+    "policies_analyzed": 7
+  },
+  "profiling_gate": {
+    "ready": false,
+    "reason": "no evidence-supported policy-resistant scaling anomaly survives C/index1 persistence and later canonical cross-review",
+    "targets": []
+  },
+  "protocol": "existing_evidence_scaling_bandwidth_audit_v1",
+  "recommended_next_stage": "WEB_GPT_DECISION_REQUIRED",
+  "reuse": {
+    "experiments_audited": [
+      "exp_5c14c62bf38fd6e0",
+      "exp_15b9c493f331effa",
+      "exp_ce067c562294027c",
+      "exp_acb52bb49b06df25",
+      "exp_076b92be10f3d929",
+      "exp_0d87445c3a3ac6e1",
+      "exp_03fffd1eeb2d3899",
+      "exp_732d4038683f41a3"
+    ],
+    "gpu_benchmark_runs": 0,
+    "historical_binaries_reused": 0,
+    "new_binaries_built": 0,
+    "new_policy_search_count": 0
+  },
+  "scaling": {
+    "anomalous_N": [
+      1024,
+      1048576,
+      4194304
+    ],
+    "insufficient_evidence_N": [
+      1048576
+    ],
+    "policy_resistant_N": [],
+    "policy_sensitive_N": [
+      1024,
+      4194304
+    ]
+  },
+  "stage": "C_weak_regime/index7",
+  "status": "SCALING_AND_BANDWIDTH_AUDIT_NO_ACTIONABLE_WEAK_REGIME",
+  "weakness_ranking": [
+    {
+      "N": 1024,
+      "classification": "POLICY_SENSITIVE_ANOMALY",
+      "cross_experiment_review": "B/index5 independently confirmed a +25% exact-N dispatch positive control.",
+      "fresh_confirmation_needed": false,
+      "policies_inspected": 7,
+      "profiling_priority": "CLOSED",
+      "regime": "tiny/latency",
+      "same_experiment_median_local_bandwidth_ratio": 0.8944271810697794,
+      "same_experiment_median_local_residual": 1.1180340011625642
+    },
+    {
+      "N": 1048576,
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "cross_experiment_review": "C/index2 remains ORACLE_CONFLICT_UNRESOLVED; B/index10 V4 retains Default fallback rather than proving a structural anomaly.",
+      "fresh_confirmation_needed": false,
+      "policies_inspected": 7,
+      "profiling_priority": "P2",
+      "regime": "transition/occupancy",
+      "same_experiment_median_local_bandwidth_ratio": 1.015504794837445,
+      "same_experiment_median_local_residual": 0.9847319334027094
+    },
+    {
+      "N": 4194304,
+      "classification": "POLICY_SENSITIVE_ANOMALY",
+      "cross_experiment_review": "C/index6 final confirmation was positive for its frozen Best Single branch; B/index10 V4 retains Default fallback.",
+      "fresh_confirmation_needed": false,
+      "policies_inspected": 7,
+      "profiling_priority": "CLOSED",
+      "regime": "transition/occupancy",
+      "same_experiment_median_local_bandwidth_ratio": 1.060801206130611,
+      "same_experiment_median_local_residual": 0.9426836943819188
+    }
+  ]
+}

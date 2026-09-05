@@ -1,0 +1,1249 @@
+{
+  "blockers": [],
+  "canonical_paths": {
+    "b2": "results/experiments/exp_3ddcd44ce15a0dc7",
+    "b3": "results/experiments/exp_b1e903c028bdf21d_attempt_20260831T170000",
+    "c1": "results/experiments/exp_5c14c62bf38fd6e0",
+    "c2": "results/experiments/exp_15b9c493f331effa",
+    "dispatch_validation": "results/experiments/exp_d45303e76164caf3/analysis/dispatch_validation_final.json",
+    "experiment": "results/experiments/exp_d45303e76164caf3",
+    "initial_dispatch_validation": "results/experiments/exp_d45303e76164caf3/analysis/dispatch_validation.json",
+    "per_n_final": "results/experiments/exp_d45303e76164caf3/analysis/final_deployment_policy_map.json",
+    "per_n_remining": "results/experiments/exp_d45303e76164caf3/analysis/per_n_remining.json",
+    "phase_c_per_n_final": "results/experiments/exp_d45303e76164caf3/analysis/per_n_final_selection.json",
+    "recovery_manifest": "results/experiments/exp_d45303e76164caf3/recovery_manifest.json"
+  },
+  "correctness": {
+    "protocol": "FP32 SUM V1 rtol=1e-5 atol=1e-4 outside timed region",
+    "unresolved_failures": 0
+  },
+  "cost": {
+    "accounting_note": "This append-only experiment was resumed multiple times; latest_resume_wall_time_s is only the current invocation, so no misleading end-to-end wall total is reported. Build-attempt wall time remains cumulative in completion.sqlite.",
+    "build_attempts": {
+      "attempts": 322,
+      "wall_time_s": 5763.012000000192
+    },
+    "latest_resume_wall_time_s": 9.54700000000048,
+    "measurement_attempts": {
+      "attempts": 42,
+      "wall_time_s": 0.0
+    },
+    "total_wall_time_s": null
+  },
+  "dispatch": {
+    "best_single_global_gm_vs_default": 1.020884277529108,
+    "core11_gm_vs_default": 1.000560908359688,
+    "fallback": "CUB Default",
+    "fast_same_slow_counts": {
+      "fast": 1,
+      "rule": "FAST/SLOW require GM direction plus at least 4/5 rounds; all other rows are SAME_OR_AMBIGUOUS",
+      "same_or_ambiguous": 10,
+      "slow": 0
+    },
+    "implementation": "project-side exact-N Workload-Aware CUB Dispatch V1",
+    "incremental_gm_vs_best_single": 0.9800923869465308,
+    "non_default_workload_count": 0,
+    "outcome": "WORKLOAD_AWARE_CUB_OPTIMIZATION_NOT_CONFIRMED",
+    "selected_implementations_confirmed": true
+  },
+  "environment_validity": {
+    "adaptive_thermal_v2": true,
+    "anchor_guard_v1": true,
+    "third_party_cccl": {
+      "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+      "dirty": false,
+      "upstream": "https://github.com/NVIDIA/cccl.git"
+    },
+    "valid": true
+  },
+  "historical_evidence": {
+    "extended_counts": {
+      "E1": 120,
+      "E2": 10,
+      "pass_aware_final": 4,
+      "pass_aware_screen": 15
+    },
+    "fast_track_selection_global": 1.0110125849731428,
+    "n2p10_historical": 1.1603972255805246,
+    "official_1044_complete": true,
+    "official_competitive_pass2_complete": true,
+    "official_global_discovery": {
+      "aggregate_score_project_global": 1.020113950766028,
+      "label": "ipt_8.tpb_512.ipv_1",
+      "pass1": 1.0236402954173138,
+      "pass2": 1.0165997540407816
+    },
+    "official_pass1_success": 1044,
+    "official_pass2_success": 86
+  },
+  "objective": {
+    "device_specific": true,
+    "exact_per_n_dispatch_allowed": true,
+    "method_portability_claim": true,
+    "universal_policy_required": false,
+    "workload_specific": true
+  },
+  "per_n_final": [
+    {
+      "N": 256,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_AMBIGUOUS",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "MATERIAL",
+      "used_default": true,
+      "valid_rounds": 9
+    },
+    {
+      "N": 1024,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_PHASE_E_NOT_CONFIRMED",
+      "origin": "CUB_Default fallback after Phase E contradiction",
+      "phase_c_confirmed_speedup": 1.1857203241970615,
+      "phase_c_selected_policy": {
+        "label": "multi.ipt_16.tpb_256.vec_4.warp_reductions.load_ldg__single.ipt_10.tpb_1024.vec_1.raking_commutative_only.load_default",
+        "multi_tile": {
+          "algorithm": "WARP_REDUCTIONS",
+          "ipt": 16,
+          "load": "LOAD_LDG",
+          "tpb": 256,
+          "vec": 4
+        },
+        "origin": "B/index4_refinement_N1024",
+        "policy_id": "36502d8757ed638466fed451ef28a7c22aaadbcc72bc9484c03c9326c07713a3",
+        "single_tile": {
+          "algorithm": "RAKING_COMMUTATIVE_ONLY",
+          "ipt": 10,
+          "load": "LOAD_DEFAULT",
+          "tpb": 1024,
+          "vec": 1
+        }
+      },
+      "phase_e_dispatch_confirmation": {
+        "direction_count": 5,
+        "speedup": 1.1319803850707135,
+        "status": "NOT_CONFIRMED",
+        "valid_rounds": 9
+      },
+      "prior_phase_e_dispatch_confirmation": {
+        "direction_count": 4,
+        "speedup": 1.1954406459728382,
+        "status": "CONFIRMED_POSITIVE",
+        "valid_rounds": 5
+      },
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "MATERIAL",
+      "used_default": true,
+      "valid_rounds": 9
+    },
+    {
+      "N": 4096,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_NEGATIVE",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_APPLICABLE",
+      "used_default": true,
+      "valid_rounds": 5
+    },
+    {
+      "N": 16384,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_NEGATIVE",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_APPLICABLE",
+      "used_default": true,
+      "valid_rounds": 5
+    },
+    {
+      "N": 65536,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_AMBIGUOUS",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_TINY",
+      "used_default": true,
+      "valid_rounds": 9
+    },
+    {
+      "N": 262144,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_AMBIGUOUS",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_TINY",
+      "used_default": true,
+      "valid_rounds": 9
+    },
+    {
+      "N": 1048576,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_NEGATIVE",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_APPLICABLE",
+      "used_default": true,
+      "valid_rounds": 5
+    },
+    {
+      "N": 4194304,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_AMBIGUOUS",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_TINY",
+      "used_default": true,
+      "valid_rounds": 9
+    },
+    {
+      "N": 16777216,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_PHASE_E_NOT_CONFIRMED",
+      "origin": "CUB_Default fallback after Phase E contradiction",
+      "phase_c_confirmed_speedup": 1.0561385453674819,
+      "phase_c_selected_policy": {
+        "label": "multi.ipt_15.tpb_832.vec_2.warp_reductions.load_default__single.ipt_15.tpb_832.vec_2.warp_reductions.load_default",
+        "multi_tile": {
+          "algorithm": "WARP_REDUCTIONS",
+          "ipt": 15,
+          "load": "LOAD_DEFAULT",
+          "tpb": 832,
+          "vec": 2
+        },
+        "origin": "B/index2_official_resolved",
+        "policy_id": "14f4762e52dbd7ff1942999ae1de642139f230cb58df38175bcc9967f10fb2a9",
+        "single_tile": {
+          "algorithm": "WARP_REDUCTIONS",
+          "ipt": 15,
+          "load": "LOAD_DEFAULT",
+          "tpb": 832,
+          "vec": 2
+        }
+      },
+      "phase_e_dispatch_confirmation": {
+        "direction_count": 2,
+        "speedup": 0.975024090882526,
+        "status": "NOT_CONFIRMED",
+        "valid_rounds": 5
+      },
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_TINY",
+      "used_default": true,
+      "valid_rounds": 5
+    },
+    {
+      "N": 67108864,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_AMBIGUOUS",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_TINY",
+      "used_default": true,
+      "valid_rounds": 9
+    },
+    {
+      "N": 268435456,
+      "confirmed_speedup": 1.0,
+      "direction_count": null,
+      "evidence": "DEFAULT_FALLBACK_AMBIGUOUS",
+      "origin": "CUB_Default fallback",
+      "phase_c_confirmed_speedup": null,
+      "phase_c_selected_policy": null,
+      "phase_e_dispatch_confirmation": null,
+      "prior_phase_e_dispatch_confirmation": null,
+      "selected_policy": {
+        "kind": "CUB_Default"
+      },
+      "timer_quantization_risk": "NOT_TINY",
+      "used_default": true,
+      "valid_rounds": 9
+    }
+  ],
+  "per_n_recovery_search": {
+    "boundary_probe_count": 4,
+    "new_candidate_count": 303,
+    "pass_aware_candidate_count": 14,
+    "per_n_candidate_counts": {
+      "1024": 48,
+      "1048576": 48,
+      "16384": 48,
+      "16777216": 48,
+      "256": 48,
+      "262144": 48,
+      "268435456": 48,
+      "4096": 48,
+      "4194304": 48,
+      "65536": 48,
+      "67108864": 48
+    }
+  },
+  "per_n_remining": [
+    {
+      "N": 256,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": false,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": false,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.raking_commutative_only.load_ldg__single.ipt_10.tpb_448.vec_1.raking_commutative_only.load_ldg",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_ldg__single.ipt_10.tpb_448.vec_1.warp_reductions.load_ldg",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_2.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.raking_commutative_only.load_default",
+            "speedup": 1.0
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg__single.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg",
+          "speedup": 1.0
+        },
+        "official": [
+          {
+            "label": "ipt_10.tpb_1024.ipv_1",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_1024.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_128.ipv_1",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_128.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_160.ipv_1",
+            "speedup": 1.0
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "N": 1024,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": true,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": true,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.raking_commutative_only.load_ldg__single.ipt_10.tpb_448.vec_1.raking_commutative_only.load_ldg",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_2.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.raking_commutative_only.load_default",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_2.raking_commutative_only.load_ldg__single.ipt_10.tpb_448.vec_2.raking_commutative_only.load_ldg",
+            "speedup": 1.2499999715782895
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg__single.ipt_9.tpb_800.vec_4.warp_reductions.load_ldg",
+          "speedup": 1.2499999715782895
+        },
+        "official": [
+          {
+            "label": "ipt_10.tpb_1024.ipv_1",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "ipt_10.tpb_1024.ipv_2",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "ipt_10.tpb_192.ipv_1",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "ipt_10.tpb_192.ipv_2",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "ipt_10.tpb_352.ipv_2",
+            "speedup": 1.2499999715782895
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.2499999715782895
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.2499999715782895
+          }
+        ]
+      }
+    },
+    {
+      "N": 4096,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": false,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": false,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_ldg__single.ipt_10.tpb_448.vec_1.warp_reductions.load_ldg",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_2.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.raking_commutative_only.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_4.warp_reductions.load_default__single.ipt_10.tpb_448.vec_4.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_4.warp_reductions.load_ldg__single.ipt_10.tpb_448.vec_4.warp_reductions.load_ldg",
+            "speedup": 1.0
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_9.tpb_800.vec_1.warp_reductions.load_default__single.ipt_9.tpb_800.vec_1.warp_reductions.load_default",
+          "speedup": 1.0
+        },
+        "official": [
+          {
+            "label": "ipt_10.tpb_448.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_11.tpb_448.ipv_1",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_12.tpb_448.ipv_1",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_12.tpb_448.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_13.tpb_448.ipv_1",
+            "speedup": 1.0
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "N": 16384,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": false,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": false,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.raking_commutative_only.load_ldg__single.ipt_10.tpb_448.vec_1.raking_commutative_only.load_ldg",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_ldg__single.ipt_10.tpb_448.vec_1.warp_reductions.load_ldg",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_2.warp_reductions.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_4.raking_commutative_only.load_ldg__single.ipt_10.tpb_448.vec_4.raking_commutative_only.load_ldg",
+            "speedup": 0.9999999999999998
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+          "speedup": 1.0
+        },
+        "official": [
+          {
+            "label": "ipt_10.tpb_1024.ipv_1",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "ipt_10.tpb_1024.ipv_2",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "ipt_10.tpb_160.ipv_1",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "ipt_10.tpb_160.ipv_2",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "ipt_10.tpb_192.ipv_1",
+            "speedup": 0.9999999999999998
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 0.9999999999999998
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 0.9999999999999998
+          }
+        ]
+      }
+    },
+    {
+      "N": 65536,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": false,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": false,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_12.tpb_448.vec_1.warp_reductions.load_default__single.ipt_12.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_1.warp_reductions.load_ldg__single.ipt_12.tpb_448.vec_1.warp_reductions.load_ldg",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_2.warp_reductions.load_default__single.ipt_12.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_12.tpb_448.vec_2.warp_reductions.load_ldg",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_4.warp_reductions.load_default__single.ipt_12.tpb_448.vec_4.warp_reductions.load_default",
+            "speedup": 1.0
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_9.tpb_800.vec_4.warp_reductions.load_default__single.ipt_9.tpb_800.vec_4.warp_reductions.load_default",
+          "speedup": 1.0
+        },
+        "official": [
+          {
+            "label": "ipt_10.tpb_160.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_192.ipv_1",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_192.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_224.ipv_2",
+            "speedup": 1.0
+          },
+          {
+            "label": "ipt_10.tpb_384.ipv_1",
+            "speedup": 1.0
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "N": 262144,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": false,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": false,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_12.tpb_768.vec_4.warp_reductions.load_ldg__single.ipt_12.tpb_768.vec_4.warp_reductions.load_ldg",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_ldg__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_ldg",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.warp_reductions.load_default__single.ipt_16.tpb_256.vec_1.warp_reductions.load_default",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.warp_reductions.load_ldg__single.ipt_16.tpb_256.vec_1.warp_reductions.load_ldg",
+            "speedup": 0.9999999999999993
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+          "speedup": 1.0
+        },
+        "official": [
+          {
+            "label": "ipt_10.tpb_288.ipv_1",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "ipt_10.tpb_416.ipv_1",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "ipt_10.tpb_416.ipv_2",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "ipt_10.tpb_544.ipv_2",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "ipt_10.tpb_576.ipv_2",
+            "speedup": 0.9999999999999993
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 0.9999999999999993
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 0.9999999999999993
+          }
+        ]
+      }
+    },
+    {
+      "N": 1048576,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": true,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": true,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0165300514298288
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_2.raking_commutative_only.load_ldg__single.ipt_8.tpb_512.vec_2.raking_commutative_only.load_ldg",
+            "speedup": 1.0165300514298288
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg__single.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg",
+            "speedup": 1.0165300514298288
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0000000000000007
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.warp_reductions.load_default__single.ipt_16.tpb_256.vec_1.warp_reductions.load_default",
+            "speedup": 1.0000000000000007
+          }
+        ],
+        "historical_oracle": {
+          "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg__single.ipt_8.tpb_512.vec_2.warp_reductions.load_ldg",
+          "speedup": 1.0333333454599296
+        },
+        "official": [
+          {
+            "label": "ipt_20.tpb_224.ipv_1",
+            "speedup": 1.0175883940521666
+          },
+          {
+            "label": "ipt_15.tpb_672.ipv_1",
+            "speedup": 1.017059360403707
+          },
+          {
+            "label": "ipt_14.tpb_288.ipv_2",
+            "speedup": 1.0165300514298297
+          },
+          {
+            "label": "ipt_22.tpb_192.ipv_1",
+            "speedup": 1.0165300514298297
+          },
+          {
+            "label": "ipt_20.tpb_192.ipv_1",
+            "speedup": 1.0165300514298288
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0000000000000007
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0000000000000007
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0000000000000007
+          }
+        ]
+      }
+    },
+    {
+      "N": 4194304,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": true,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": true,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_12.tpb_448.vec_1.raking_commutative_only.load_default__single.ipt_12.tpb_448.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0046130824611204
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_1.raking_commutative_only.load_ldg__single.ipt_12.tpb_448.vec_1.raking_commutative_only.load_ldg",
+            "speedup": 1.0046130824611204
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_1.warp_reductions.load_default__single.ipt_12.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 1.0046130824611204
+          },
+          {
+            "label": "multi.ipt_12.tpb_448.vec_1.warp_reductions.load_ldg__single.ipt_12.tpb_448.vec_1.warp_reductions.load_ldg",
+            "speedup": 1.0046130824611204
+          },
+          {
+            "label": "multi.ipt_16.tpb_448.vec_4.raking_commutative_only.load_default__single.ipt_16.tpb_448.vec_4.raking_commutative_only.load_default",
+            "speedup": 1.0046130824611204
+          }
+        ],
+        "historical_oracle": {
+          "label": "ipt_23.tpb_800.ipv_2",
+          "speedup": 1.015450840390943
+        },
+        "official": [
+          {
+            "label": "ipt_14.tpb_288.ipv_2",
+            "speedup": 1.0102040854206369
+          },
+          {
+            "label": "ipt_14.tpb_480.ipv_2",
+            "speedup": 1.0102040854206369
+          },
+          {
+            "label": "ipt_14.tpb_736.ipv_1",
+            "speedup": 1.0102040854206369
+          },
+          {
+            "label": "ipt_15.tpb_256.ipv_1",
+            "speedup": 1.0102040854206369
+          },
+          {
+            "label": "ipt_15.tpb_288.ipv_1",
+            "speedup": 1.0102040854206369
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0000000000000004
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0000000000000004
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0000000000000004
+          }
+        ]
+      }
+    },
+    {
+      "N": 16777216,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": true,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": true,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_12.tpb_896.vec_4.raking_commutative_only.load_default__single.ipt_12.tpb_896.vec_4.raking_commutative_only.load_default",
+            "speedup": 1.002762452037972
+          },
+          {
+            "label": "multi.ipt_12.tpb_896.vec_4.warp_reductions.load_default__single.ipt_12.tpb_896.vec_4.warp_reductions.load_default",
+            "speedup": 1.002762452037972
+          },
+          {
+            "label": "multi.ipt_12.tpb_896.vec_4.warp_reductions.load_ldg__single.ipt_12.tpb_896.vec_4.warp_reductions.load_ldg",
+            "speedup": 1.002762452037972
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.002762452037972
+          },
+          {
+            "label": "multi.ipt_16.tpb_256.vec_1.raking_commutative_only.load_ldg__single.ipt_16.tpb_256.vec_1.raking_commutative_only.load_ldg",
+            "speedup": 1.002762452037972
+          }
+        ],
+        "historical_oracle": {
+          "label": "ipt_15.tpb_832.ipv_1",
+          "speedup": 1.0139665058801937
+        },
+        "official": [
+          {
+            "label": "ipt_15.tpb_832.ipv_1",
+            "speedup": 1.0069590388293825
+          },
+          {
+            "label": "ipt_16.tpb_992.ipv_1",
+            "speedup": 1.0027662377493098
+          },
+          {
+            "label": "ipt_12.tpb_544.ipv_1",
+            "speedup": 1.0026758742594744
+          },
+          {
+            "label": "ipt_21.tpb_608.ipv_1",
+            "speedup": 1.0026758742594744
+          },
+          {
+            "label": "ipt_10.tpb_896.ipv_1",
+            "speedup": 1.0025897950708114
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0000000000000002
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.0000000000000002
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0000000000000002
+          }
+        ]
+      }
+    },
+    {
+      "N": 67108864,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": true,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": true,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_default__single.ipt_16.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.0021757271031895
+          },
+          {
+            "label": "multi.ipt_16.tpb_448.vec_4.raking_commutative_only.load_ldg__single.ipt_16.tpb_448.vec_4.raking_commutative_only.load_ldg",
+            "speedup": 1.0021077103424914
+          },
+          {
+            "label": "multi.ipt_16.tpb_448.vec_4.warp_reductions.load_default__single.ipt_16.tpb_448.vec_4.warp_reductions.load_default",
+            "speedup": 1.0021077103424914
+          },
+          {
+            "label": "multi.ipt_16.tpb_448.vec_4.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_4.warp_reductions.load_ldg",
+            "speedup": 1.0021077103424914
+          },
+          {
+            "label": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default",
+            "speedup": 1.0015222475324823
+          }
+        ],
+        "historical_oracle": {
+          "label": "ipt_15.tpb_832.ipv_1",
+          "speedup": 1.0034965301822505
+        },
+        "official": [
+          {
+            "label": "ipt_7.tpb_1024.ipv_1",
+            "speedup": 1.0021753508353706
+          },
+          {
+            "label": "ipt_9.tpb_512.ipv_2",
+            "speedup": 1.0021753508353706
+          },
+          {
+            "label": "ipt_15.tpb_832.ipv_1",
+            "speedup": 1.001317896640191
+          },
+          {
+            "label": "ipt_18.tpb_448.ipv_1",
+            "speedup": 1.0013046428900225
+          },
+          {
+            "label": "ipt_16.tpb_512.ipv_1",
+            "speedup": 1.0013046419037217
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 1.000869571819394
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 1.000869571819394
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 0.9999999999999998
+          }
+        ]
+      }
+    },
+    {
+      "N": 268435456,
+      "missed_opportunity_audit": {
+        "extended_has_positive_per_n_candidate": true,
+        "historical_global_winner_is_retained_top_candidate": true,
+        "historical_global_winner_label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+        "historical_regime_winner_is_per_n_top_candidate": true,
+        "historical_regime_winner_labels": {
+          "large": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+          "medium": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+          "small": "multi.ipt_10.tpb_448.vec_1.warp_reductions.load_default__single.ipt_10.tpb_448.vec_1.warp_reductions.load_default"
+        },
+        "pass_aware_has_positive_per_n_candidate": true,
+        "per_n_recovery_needed": true,
+        "recovery_reason": "B/index3 Extended seeds were selected for historical global/regime objectives; no N-specific local categorical refinement was executed for this Core workload"
+      },
+      "recovery_needed": true,
+      "retained_top_candidates": {
+        "extended": [
+          {
+            "label": "multi.ipt_16.tpb_448.vec_2.raking_commutative_only.load_default__single.ipt_16.tpb_448.vec_2.raking_commutative_only.load_default",
+            "speedup": 1.0026674492517464
+          },
+          {
+            "label": "multi.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg__single.ipt_16.tpb_448.vec_2.warp_reductions.load_ldg",
+            "speedup": 1.001565733363199
+          },
+          {
+            "label": "multi.ipt_16.tpb_448.vec_2.raking_commutative_only.load_ldg__single.ipt_16.tpb_448.vec_2.raking_commutative_only.load_ldg",
+            "speedup": 1.0013328905052767
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_2.raking_commutative_only.load_ldg__single.ipt_8.tpb_512.vec_2.raking_commutative_only.load_ldg",
+            "speedup": 1.0006355763176367
+          },
+          {
+            "label": "multi.ipt_12.tpb_896.vec_2.raking_commutative_only.load_default__single.ipt_12.tpb_896.vec_2.raking_commutative_only.load_default",
+            "speedup": 1.000581365929354
+          }
+        ],
+        "historical_oracle": {
+          "label": "ipt_12.tpb_896.ipv_2",
+          "speedup": 1.0320815156888605
+        },
+        "official": [
+          {
+            "label": "ipt_14.tpb_160.ipv_2",
+            "speedup": 1.0265210483112208
+          },
+          {
+            "label": "ipt_13.tpb_160.ipv_1",
+            "speedup": 1.0248633918496508
+          },
+          {
+            "label": "ipt_14.tpb_704.ipv_1",
+            "speedup": 1.023446845695606
+          },
+          {
+            "label": "ipt_11.tpb_320.ipv_1",
+            "speedup": 1.0229756431158428
+          },
+          {
+            "label": "ipt_13.tpb_832.ipv_2",
+            "speedup": 1.0229756431158428
+          }
+        ],
+        "pass_aware": [
+          {
+            "label": "multi.ipt_8.tpb_512.vec_2.warp_reductions.load_default__single.ipt_8.tpb_512.vec_2.warp_reductions.load_default",
+            "speedup": 1.0001162732290556
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default",
+            "speedup": 0.9996514236341344
+          },
+          {
+            "label": "multi.ipt_8.tpb_512.vec_1.raking_commutative_only.load_default__single.ipt_10.tpb_448.vec_2.warp_reductions.load_default",
+            "speedup": 0.9994191067791259
+          }
+        ]
+      }
+    }
+  ],
+  "status": "PASS"
+}

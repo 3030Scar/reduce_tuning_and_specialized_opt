@@ -1,0 +1,78 @@
+{
+  "known_core_n": {
+    "1024": {
+      "backend": "CPU",
+      "fallback": false,
+      "implementation": "C0-FP32",
+      "input_residency": "host"
+    },
+    "1048576": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    },
+    "16384": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    },
+    "16777216": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    },
+    "256": {
+      "backend": "CPU",
+      "fallback": false,
+      "implementation": "C0-FP32",
+      "input_residency": "host"
+    },
+    "262144": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "Workload-Aware Tuned CUB V4",
+      "input_residency": "device"
+    },
+    "268435456": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    },
+    "4096": {
+      "backend": "CPU",
+      "fallback": false,
+      "implementation": "C0-FP32",
+      "input_residency": "host"
+    },
+    "4194304": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    },
+    "65536": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    },
+    "67108864": {
+      "backend": "GPU",
+      "fallback": false,
+      "implementation": "CUB Default",
+      "input_residency": "device"
+    }
+  },
+  "stage": "F_final_validation/index3",
+  "unknown": {
+    "backend": "GPU",
+    "fallback": true,
+    "implementation": "CUB Default",
+    "input_residency": "device",
+    "reason": "unknown_or_unconfirmed_N"
+  }
+}

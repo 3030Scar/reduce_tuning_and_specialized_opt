@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "figure_png_pdf_pairs": 10,
+  "table_csv_md_png_sets": 8,
+  "counts": {
+    "figure_png": 10,
+    "figure_pdf": 10,
+    "table_csv": 8,
+    "table_md": 8,
+    "table_png": 8
+  },
+  "inputs": {
+    "cub_family": "experiments/G_performance_settlement/CUB-Family.md",
+    "selector": "experiments/G_performance_settlement/Selector.md",
+    "frozen_final": "experiments/F_final_validation/index3/result"
+  },
+  "note": "Presentation-only derived artifacts; no benchmark/build/search was run."
+}

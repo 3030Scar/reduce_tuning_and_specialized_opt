@@ -1,0 +1,91 @@
+{
+  "os": {
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.22631",
+    "machine": ""
+  },
+  "python": "3.11.9",
+  "gpu_query": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,compute_cap,driver_version,memory.total",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 8.9, 561.09, 8188",
+    "stderr": ""
+  },
+  "nvcc": {
+    "command": [
+      "nvcc",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Sep_12_02:55:00_Pacific_Daylight_Time_2024\nCuda compilation tools, release 12.6, V12.6.77\nBuild cuda_12.6.r12.6/compiler.34841621_0",
+    "stderr": ""
+  },
+  "cxx_compiler": {
+    "command": [
+      "cl"
+    ],
+    "returncode": 0,
+    "stdout": "用法: cl [ 选项... ] 文件名... [ /link 链接选项... ]",
+    "stderr": "用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35228 版\n版权所有(C) Microsoft Corporation。保留所有权利。"
+  },
+  "cmake": {
+    "command": [
+      "cmake",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "cmake version 3.31.2\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "stderr": ""
+  },
+  "git": {
+    "command": [
+      "git",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "git version 2.51.0.windows.1",
+    "stderr": ""
+  },
+  "project_git": {
+    "command": [
+      "git",
+      "-C",
+      "D:\\DockFiles\\other_files\\projects\\ASC\\reduce_tuning_and_specialized_opt",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "returncode": 0,
+    "stdout": "## main...origin/main",
+    "stderr": ""
+  },
+  "cccl_commit": {
+    "command": [
+      "git",
+      "-C",
+      "D:\\DockFiles\\other_files\\projects\\ASC\\reduce_tuning_and_specialized_opt\\third_party\\cccl",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+    "stderr": ""
+  },
+  "cccl_dirty": {
+    "command": [
+      "git",
+      "-C",
+      "D:\\DockFiles\\other_files\\projects\\ASC\\reduce_tuning_and_specialized_opt\\third_party\\cccl",
+      "status",
+      "--porcelain"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

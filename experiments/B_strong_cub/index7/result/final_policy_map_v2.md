@@ -1,0 +1,19 @@
+# B_strong_cub/index7 final exact-N policy map V2
+
+This map was selected from the allowed existing candidates using Phase-B direct comparator evidence and frozen before the Phase-F final same-run validation. It was not modified from Phase-F results. `Phase-B selected-direct SHA-256` identifies the audit comparator for the index6-selected policy; the V2 runtime realization is one selector binary shared across rows.
+
+| N | selected type | policy identity | origin | selector branch | Phase-B selected-direct SHA-256 | V2 selector SHA-256 |
+|---:|---|---|---|---|---|---|
+| 256 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_256_default` | `b824c20762815c83d05003cdeaca184c3367688dca95deac9bbfd790ecb02326` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 1024 | `BEST_SINGLE` | `05e630b314979d1d78699b2bab9eb5f34662b06ecd2fb639306a6a440f912a56` | B/index7 parity direct comparator: Best Single fastest observed | `exact_N_1024_confirmed_policy` | `9d90ca1a948fa5c833352f9e4806cb73f2793cb33b78a88faf1933c290abd1d7` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 4096 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_4096_default` | `002775ad7682b6595dd9ceda3165d91d85ae6da63b3e4b18a158926759c60f6d` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 16384 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_16384_default` | `b824c20762815c83d05003cdeaca184c3367688dca95deac9bbfd790ecb02326` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 65536 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_65536_default` | `65061e1020b45f6403b734a273ae5a2f806fddc92ffb0946747b3408134a1ef6` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 262144 | `PER_N_TUNED` | `06745fbdaad7c7253c194790f544bf858406fba3bec3a368123e3b664d25f844` | B/index6 confirmed winner retained after B/index7 direct parity comparator | `exact_N_262144_confirmed_policy` | `002775ad7682b6595dd9ceda3165d91d85ae6da63b3e4b18a158926759c60f6d` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 1048576 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_1048576_default` | `b824c20762815c83d05003cdeaca184c3367688dca95deac9bbfd790ecb02326` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 4194304 | `BEST_SINGLE` | `05e630b314979d1d78699b2bab9eb5f34662b06ecd2fb639306a6a440f912a56` | B/index7 parity direct comparator: Best Single fastest observed | `exact_N_4194304_confirmed_policy` | `425b80e6977b1274f143bf3da5becd31462c5b2c420555d9f154421e75985e37` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 16777216 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_16777216_default` | `46d5baf0aeaa67b0e4547e34a6ec7771c0a3b9637f51a34856ecea42caf18009` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 67108864 | `PER_N_TUNED` | `c1d84fa023518363927d8db084792646b439bc654b0de8bf2ef045f040c26453` | B/index6 confirmed winner retained after B/index7 direct parity comparator | `exact_N_67108864_confirmed_policy` | `aa8cb2f87b78855a0cf54e81e8e21e645e9257702864222a778a8677dd334256` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+| 268435456 | `DEFAULT` | `CUB_Default` | B/index7 parity direct comparator: Default fastest observed | `exact_N_268435456_default` | `b824c20762815c83d05003cdeaca184c3367688dca95deac9bbfd790ecb02326` | `4406984cb038c8508610dbecb8b3da2adb0df713d920528c13448b07d92dab7f` |
+
+Unknown, unsearched, or unconfirmed N -> `CUB Default`.

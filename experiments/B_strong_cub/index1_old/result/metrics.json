@@ -1,0 +1,76 @@
+{
+  "status": "BLOCKED",
+  "blockers": ["REPEATED_INVALID_ENVIRONMENT_SHARD_1"],
+  "protocol": {
+    "official_space_count": 1044,
+    "candidate_manifest_hash": "eb4d0c9a16bbfdc9b4a98e16ea527a5883a1fea4400d6cbf7bfba682025bd9f7",
+    "shard_size": 64,
+    "shard_count": 17,
+    "shuffle_seed": 2026083001,
+    "shard_manifest_hash": "6ff478de4c6f7e4807babc120fe50208a6dfd95171e0753b22937c69416216ea",
+    "discovery_protocol_version": "tuning_entropy_v2",
+    "thermal_protocol_version": "adaptive_thermal_v2",
+    "correctness": {"rtol": 1e-5, "atol": 1e-4},
+    "core_sizes": [256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456]
+  },
+  "preflight": {
+    "status": "PASS",
+    "representative_labels": ["ipt_7.tpb_128.ipv_1", "ipt_16.tpb_576.ipv_1", "ipt_24.tpb_1024.ipv_2"],
+    "aggregate_project_over_native_time_ratio_gm": 1.0000203875961768,
+    "scope_guard": [0.75, 1.25],
+    "correctness": "PASS",
+    "resolved_high_boundary": {"requested_tpb": 1024, "resolved_tpb": 512, "ipt": 24, "vec": 4}
+  },
+  "completion": {
+    "compiled": 64,
+    "build_attempts": 64,
+    "build_retries": 0,
+    "correct": 0,
+    "pass1_valid": 0,
+    "competitive_pool_size": 0,
+    "pass2_valid": 0,
+    "failed_labels": [],
+    "invalid_environment_retries": 3,
+    "invalid_candidate_attempts_retained": 14,
+    "next_unstarted_shard": 2
+  },
+  "environment_blocker": {
+    "segments": [
+      {"segment": 1, "thermal_ready_s": 80.0, "power_medians_w": [53.74, 53.11, 56.35], "power_relative_spread": 0.0602902865649424, "invalid_candidate_attempts": 5},
+      {"segment": 2, "thermal_ready_s": 60.0, "power_medians_w": [50.94, 54.675, 54.245], "power_relative_spread": 0.0688542722831597, "invalid_candidate_attempts": 4},
+      {"segment": 3, "thermal_ready_s": 60.0, "power_medians_w": [53.42, 55.185, 56.64], "power_relative_spread": 0.0583491890912385, "invalid_candidate_attempts": 5}
+    ],
+    "frozen_power_limit": 0.03,
+    "ranking_rows_accepted": 0
+  },
+  "cost": {
+    "actual_total_wall_time_s": 1662.6658864,
+    "compile_wall_time_s": 1240.51300000002,
+    "benchmark_wall_time_s": 128.874000000025,
+    "thermal_wall_time_s": 290.0,
+    "resume_savings": {"completed_labels_skipped_before_build": 0},
+    "storage_peak": {"retained_shard_binary_cache_bytes": 200991744, "binary_count": 64}
+  },
+  "score_distribution": {"project_global": null, "nvidia_native": null},
+  "top_global": {"pass1_top": [], "two_pass_competitive_top": []},
+  "regime_rankings": {"small": [], "medium": [], "large": []},
+  "per_n_oracle": {},
+  "ranking_stability": {"spearman_or_kendall": null, "top5_jaccard": null, "top10_jaccard": null, "top20_jaccard": null, "pass_score_deltas": []},
+  "parameter_concentration": {"top1pct": null, "top5pct": null, "top10pct": null},
+  "boundary_hits": null,
+  "stage_b_index2_inputs": {
+    "competitive_pool": [],
+    "promising_tpb_region": null,
+    "promising_ipt_region": null,
+    "vec_findings": null,
+    "score_disagreement_native_vs_project": null,
+    "suggested_extended_seeds": [],
+    "status": "UNAVAILABLE_DUE_TO_INVALID_ENVIRONMENT"
+  },
+  "third_party_cccl": {
+    "commit": "592fafa3d5e579339318b0aeef0e138833eac2b6",
+    "dirty": false,
+    "upstream": "https://github.com/NVIDIA/cccl.git"
+  },
+  "canonical_path": "results/experiments/exp_8af767071430ad16"
+}

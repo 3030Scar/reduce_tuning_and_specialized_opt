@@ -1,0 +1,11 @@
+{
+  "name": "p2_official_stratified_v1",
+  "kind": "official_space_stratified_project_adapter",
+  "policy_grid": {"TPB": [128, 256, 512, 1024], "IPT": [8, 16, 24], "Vec": [2, 4], "algorithm": "WARP_REDUCTIONS", "load": "LOAD_DEFAULT", "relationship": "multi_tile == single_tile"},
+  "workloads": [256, 4095, 4096, 4097, 65536, 1048576, 16777216, 268435456],
+  "passes": 2,
+  "protocol": "tuning_entropy_v1",
+  "nvbench_throttle_threshold": 0,
+  "nvbench_throttle_note": "Pinned NVBench clock filter is disabled for sub-5us kernels; Adaptive Thermal Protocol V2 remains the environment validity gate",
+  "thermal_protocol": "final_cold_v2"
+}

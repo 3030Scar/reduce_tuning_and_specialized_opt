@@ -1,0 +1,8 @@
+{
+  "stage": "A_pilot/index1/P0",
+  "workload_config": "configs/workloads/core_v1.yaml",
+  "workload_subset": [4096, 65536, 1048576],
+  "implementation": "CUB_DEFAULT",
+  "protocol": "smoke_cold_no_batch",
+  "rounds": 1
+}

@@ -1,0 +1,124 @@
+{
+  "classic_gpu_correctness_passed": 10,
+  "classic_gpu_implementations_completed": 10,
+  "classic_gpu_implementations_requested": 10,
+  "classic_protocol": {
+    "cold_no_batch_samples_per_round": 20,
+    "cpu_timed_repetitions": 20,
+    "rounds": 3
+  },
+  "core11": [
+    256,
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "cpu_serial_completed": true,
+  "cub_benchmarks_rerun": 0,
+  "cub_historical_sources": [
+    {
+      "best_single_vs_default_gm": 1.0038865885546702,
+      "experiment": "exp_03fffd1eeb2d3899",
+      "metrics_path": "results/experiments/exp_03fffd1eeb2d3899/analysis/metrics.json",
+      "metrics_sha256": "1c938090c62e303f47daf23878941bfe48cc58e2530f4758b6bf1def5b27f86c",
+      "raw_phase": "raw/final_shootout_v2_frozen_v4",
+      "round_count": 9,
+      "round_records": [
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_01/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_02/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_03/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_04/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_05/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_06/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_07/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_08/attempt_01/round_record.json",
+        "results/experiments/exp_03fffd1eeb2d3899/raw/final_shootout_v2_frozen_v4/round_09/attempt_01/round_record.json"
+      ],
+      "v4_vs_default_gm": 1.0074968008793828
+    },
+    {
+      "experiment": "exp_ce067c562294027c",
+      "metrics_path": "results/experiments/exp_ce067c562294027c/analysis/metrics.json",
+      "metrics_sha256": "ccc4d263dbe67f8bae5d7193c7cfe11cce62d893b8ecd023bd13c9cda549b2f4"
+    },
+    {
+      "experiment": "exp_23b0103ef2c7549a",
+      "metrics_path": "results/experiments/exp_23b0103ef2c7549a/analysis/metrics.json",
+      "metrics_sha256": "69f591500b4f22868914ad605aaeef099446b0cff1db8f6ab16af397d34243d6"
+    }
+  ],
+  "cub_new_binaries_built": 0,
+  "cub_policy_search_runs": 0,
+  "external_sota_runs": 0,
+  "figures": [
+    "results/experiments/exp_242468a2709d0259/analysis/figures/runtime_scaling.png",
+    "results/experiments/exp_242468a2709d0259/analysis/figures/classic_evolution_n2p24.png",
+    "results/experiments/exp_242468a2709d0259/analysis/figures/cub_research_result.png"
+  ],
+  "fresh_classic_gpu_benchmarks_run": 110,
+  "g9_to_cub_default_time_ratio": {
+    "1024": 1.0093750067838614,
+    "1048576": 0.48387097093687725,
+    "16384": 1.6250000276475927,
+    "16777216": 0.7486188175895809,
+    "256": 1.7382812907769427,
+    "262144": 0.7142856824551955,
+    "268435456": 0.9870589122611582,
+    "4096": 1.2062500064168868,
+    "4194304": 0.36332072658238446,
+    "65536": 1.5507813356803806,
+    "67108864": 0.9245177312307086
+  },
+  "g9_vs_cub_comparison_limitation": "F/index1 fresh CUDA-event and B/index10 historical NVBench data use compatible Primary FP32 SUM V1 semantics but are not a same-run direct comparator; ratios are presentation references, not a new CUB displacement claim.",
+  "headline_historical_evidence": [
+    {
+      "experiment": "B/index5",
+      "interpretation": "独立确认的历史 workload-specific gain",
+      "metric": "N=1024 专用 exact-N dispatch",
+      "value": 1.2500000277555765
+    },
+    {
+      "experiment": "B/index5",
+      "interpretation": "历史 independent aggregate evidence",
+      "metric": "Best Single Global（历史 B/index5）",
+      "value": 1.0206382442685693
+    },
+    {
+      "experiment": "B/index10",
+      "interpretation": "latest/final same-run V4 aggregate",
+      "metric": "V4 / CUB Default（B/index10 同轮）",
+      "value": 1.0074968008793828
+    },
+    {
+      "experiment": "B/index10",
+      "interpretation": "confirmed workload-specific Pass-Aware gain",
+      "metric": "V4 N=2^28 Pass-Aware / Default",
+      "value": 1.026853501097165
+    },
+    {
+      "experiment": "C/index8",
+      "interpretation": "empirical reference, not theoretical ceiling",
+      "metric": "D2D aggregate streaming reference (GB/s)",
+      "value": 218.01578773699998
+    }
+  ],
+  "integrity": "Fresh classic CUDA-event measurements, historical canonical CUB NVBench records, and derived presentation metrics remain distinct.",
+  "ncu_runs": 0,
+  "recommended_next_action": "PRESENTATION_AND_REPORT_AUTHORING",
+  "representative_history_N": 16777216,
+  "research_exploration_closed": true,
+  "specialized_runs": 0,
+  "stage": "F_final_validation/index1",
+  "status": "PASS",
+  "tables": [
+    "results/experiments/exp_242468a2709d0259/analysis/classic_reduce_results.csv",
+    "results/experiments/exp_242468a2709d0259/analysis/final_comparison.csv"
+  ]
+}
